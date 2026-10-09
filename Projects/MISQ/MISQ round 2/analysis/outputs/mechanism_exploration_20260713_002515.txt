@@ -1,0 +1,444 @@
+Output listing before: .; ..; .DS_Store; descriptive_table.csv; explore250514_opus47_interaction_table1.html; explore250514_opus47_interaction_table2.html; explore250514_opus47_interaction_table3.html; explore250514_opus47_interaction_table4.html; explore250520_deepseek_interaction_table1.html; explore250520_deepseek_interaction_table2.html; explore250520_deepseek_interaction_table3.html; explore250520_deepseek_interaction_table4.html; explore250520_deepseek_interaction_table5.html; explore250520_deepseek_interaction_table6.html; explore260508_innovation_withAISimWithAccept_allhumananswer.html; explore260508_innovation_withAISimWithAccept_firsthumananswer.html; explore260521_AISimWithXXX_summarization.xlsx; explore260521_SimWithAccept-Setup1.docx; explore260521_SimWithAccept-Setup2.docx; explore260521_SimWithDeepseek-Setup1.docx; explore260521_SimWithDeepseek-Setup2.docx; explore260521_SimWithOpus47-Setup1.docx; explore260521_SimWithOpus47-Setup2.docx; explore260525_AISimWithXXX_summarization (add 1Ans and handle anchor).xlsx; explore260525_SimWithAccept-Setup2.docx; explore260525_SimWithDeepseek-Setup2.docx; explore260525_SimWithOpus47-Setup2.docx; explore260525_handleanchor_SimWithAccept-Setup1.docx; explore260525_handleanchor_SimWithAccept-Setup2.docx; explore260526_AISimWithXXX_summarization (add 1Ans main effect).xlsx; explore260526_SimWithAccept-Setup2.docx; explore260526_SimWithDeepseek-Setup2.docx; explore260526_SimWithOpus47-Setup2.docx; explore260526_handleanchor_SimWithAccept-Setup2.docx; explore260527_selected results and plot.xlsx; explore260530_selected results and plot.xlsx; explore260605_new 3 IV setup 2.docx; explore260707_addtional1.docx; explore260707_addtional2.docx; meeting250515_archive_and_opus47_interaction_results.docx; meeting250520_deepseek_and_lexicon.docx; meeting260505_innovation_allhumananswer.html; meeting260505_innovation_firsthumananswer.html; meeting260509_AISimWithAccept.docx; meeting260509_archive_table1.html; meeting260509_archive_table2.html; meeting260509_archive_table3.html; meeting260520_archive_table1.html; meeting260520_archive_table2.html; summary260609_main results.docx; ~$eting250515_archive_and_opus47_interaction_results.docx; ~$eting250520_deepseek_and_lexicon.docx; ~$eting260509_AISimWithAccept.docx; ~$explore260521_AISimWithXXX_summarization.xlsx; ~$plore260521_SimWithAccept.docx; ~$plore260521_SimWithDeepseek-Setup2.docx
+RUN SUMMARY
+Execution start: 2026-07-13 00:25:13 CST
+Execution end: 2026-07-13 00:25:15 CST
+Git SHA: 4b42ba4e2b86c0e96d104bf2be6e7de5ac7271f9
+Git dirty: TRUE
+Configured enabled/total: 1 / 96
+Success: 1
+Failed: 0
+Skipped: 0
+Question input: /Users/dylanchen/Desktop/geek-community/panel_factory/data/panels/question_panel_MISQ.csv 1164302b48d4e9f605f5bc2ee98337eb
+Answer input: /Users/dylanchen/Desktop/geek-community/panel_factory/data/panels/answer_panel_MISQ.csv 0d41d13bb0f2939e8edc267f80903d76
+Tag input: /Users/dylanchen/Desktop/geek-community/panel_factory/data/raw/tagName_classified_GBK.csv 72005170c677c8ab292555bc3b14d428
+Registry input: /Users/dylanchen/Desktop/geek-community/Projects/MISQ/MISQ round 2/analysis/R/explore mechanism results/mechanism_registry.csv 93356ee2362620cfc88299e7a9de9a9f
+R: R version 4.4.2 (2024-10-31)
+Packages: readr=2.1.5, dplyr=1.1.4, lfe=3.1.0, texreg=1.39.4
+
+FROZEN REGISTRY + FORMULAS
+# A tibble: 96 x 11
+   spec_id                                                                      
+   <chr>                                                                        
+ 1 001_difficulty_score_log_answer_que_within7day_median_inclusive_subgroup     
+ 2 002_difficulty_score_log_answer_que_within7day_median_inclusive_interaction  
+ 3 003_difficulty_score_log_answer_que_within7day_median_strict_subgroup        
+ 4 004_difficulty_score_log_answer_que_within7day_median_strict_interaction     
+ 5 005_difficulty_score_log_answer_que_within7day_mean_inclusive_subgroup       
+ 6 006_difficulty_score_log_answer_que_within7day_mean_inclusive_interaction    
+ 7 007_difficulty_score_log_answer_que_within7day_mean_strict_subgroup          
+ 8 008_difficulty_score_log_answer_que_within7day_mean_strict_interaction       
+ 9 009_difficulty_score_log_answer_que_within7day_quartile_inclusive_subgroup   
+10 010_difficulty_score_log_answer_que_within7day_quartile_inclusive_interaction
+11 011_difficulty_score_log_answer_que_within7day_quartile_strict_subgroup      
+12 012_difficulty_score_log_answer_que_within7day_quartile_strict_interaction   
+13 013_difficulty_score_log_answer_que_within7day_quintile_inclusive_subgroup   
+14 014_difficulty_score_log_answer_que_within7day_quintile_inclusive_interaction
+15 015_difficulty_score_log_answer_que_within7day_quintile_strict_subgroup      
+16 016_difficulty_score_log_answer_que_within7day_quintile_strict_interaction   
+17 017_difficulty_score_log_answer_que_within7day_high_zero_median_inclusive_su~
+18 018_difficulty_score_log_answer_que_within7day_high_zero_median_inclusive_in~
+19 019_difficulty_score_log_answer_que_within7day_high_zero_median_strict_subgr~
+20 020_difficulty_score_log_answer_que_within7day_high_zero_median_strict_inter~
+21 021_difficulty_score_log_answer_que_within7day_high_zero_mean_inclusive_subg~
+22 022_difficulty_score_log_answer_que_within7day_high_zero_mean_inclusive_inte~
+23 023_difficulty_score_log_answer_que_within7day_high_zero_mean_strict_subgroup
+24 024_difficulty_score_log_answer_que_within7day_high_zero_mean_strict_interac~
+25 025_difficulty_score_human1SimWithGT__claude_opus_4_7_median_inclusive_subgr~
+26 026_difficulty_score_human1SimWithGT__claude_opus_4_7_median_inclusive_inter~
+27 027_difficulty_score_human1SimWithGT__claude_opus_4_7_median_strict_subgroup 
+28 028_difficulty_score_human1SimWithGT__claude_opus_4_7_median_strict_interact~
+29 029_difficulty_score_human1SimWithGT__claude_opus_4_7_mean_inclusive_subgroup
+30 030_difficulty_score_human1SimWithGT__claude_opus_4_7_mean_inclusive_interac~
+31 031_difficulty_score_human1SimWithGT__claude_opus_4_7_mean_strict_subgroup   
+32 032_difficulty_score_human1SimWithGT__claude_opus_4_7_mean_strict_interaction
+33 033_difficulty_score_human1SimWithGT__claude_opus_4_7_quartile_inclusive_sub~
+34 034_difficulty_score_human1SimWithGT__claude_opus_4_7_quartile_inclusive_int~
+35 035_difficulty_score_human1SimWithGT__claude_opus_4_7_quartile_strict_subgro~
+36 036_difficulty_score_human1SimWithGT__claude_opus_4_7_quartile_strict_intera~
+37 037_difficulty_score_human1SimWithGT__claude_opus_4_7_quintile_inclusive_sub~
+38 038_difficulty_score_human1SimWithGT__claude_opus_4_7_quintile_inclusive_int~
+39 039_difficulty_score_human1SimWithGT__claude_opus_4_7_quintile_strict_subgro~
+40 040_difficulty_score_human1SimWithGT__claude_opus_4_7_quintile_strict_intera~
+41 041_difficulty_score_human1SimWithGT__claude_opus_4_7_high_zero_median_inclu~
+42 042_difficulty_score_human1SimWithGT__claude_opus_4_7_high_zero_median_inclu~
+43 043_difficulty_score_human1SimWithGT__claude_opus_4_7_high_zero_median_stric~
+44 044_difficulty_score_human1SimWithGT__claude_opus_4_7_high_zero_median_stric~
+45 045_difficulty_score_human1SimWithGT__claude_opus_4_7_high_zero_mean_inclusi~
+46 046_difficulty_score_human1SimWithGT__claude_opus_4_7_high_zero_mean_inclusi~
+47 047_difficulty_score_human1SimWithGT__claude_opus_4_7_high_zero_mean_strict_~
+48 048_difficulty_score_human1SimWithGT__claude_opus_4_7_high_zero_mean_strict_~
+49 049_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_median_in~
+50 050_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_median_in~
+51 051_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_median_st~
+52 052_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_median_st~
+53 053_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_mean_incl~
+54 054_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_mean_incl~
+55 055_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_mean_stri~
+56 056_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_mean_stri~
+57 057_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_quartile_~
+58 058_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_quartile_~
+59 059_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_quartile_~
+60 060_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_quartile_~
+61 061_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_quintile_~
+62 062_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_quintile_~
+63 063_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_quintile_~
+64 064_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_quintile_~
+65 065_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_high_zero~
+66 066_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_high_zero~
+67 067_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_high_zero~
+68 068_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_high_zero~
+69 069_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_high_zero~
+70 070_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_high_zero~
+71 071_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_high_zero~
+72 072_acceptedBefore_within_all_firsthuman_log_answer_que_within7day_high_zero~
+73 073_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_me~
+74 074_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_me~
+75 075_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_me~
+76 076_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_me~
+77 077_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_me~
+78 078_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_me~
+79 079_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_me~
+80 080_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_me~
+81 081_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_qu~
+82 082_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_qu~
+83 083_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_qu~
+84 084_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_qu~
+85 085_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_qu~
+86 086_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_qu~
+87 087_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_qu~
+88 088_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_qu~
+89 089_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_hi~
+90 090_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_hi~
+91 091_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_hi~
+92 092_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_hi~
+93 093_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_hi~
+94 094_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_hi~
+95 095_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_hi~
+96 096_acceptedBefore_within_all_firsthuman_human1SimWithGT__claude_opus_4_7_hi~
+   indicator_var                        indicator_label       
+   <chr>                                <chr>                 
+ 1 difficulty_score                     Question difficulty   
+ 2 difficulty_score                     Question difficulty   
+ 3 difficulty_score                     Question difficulty   
+ 4 difficulty_score                     Question difficulty   
+ 5 difficulty_score                     Question difficulty   
+ 6 difficulty_score                     Question difficulty   
+ 7 difficulty_score                     Question difficulty   
+ 8 difficulty_score                     Question difficulty   
+ 9 difficulty_score                     Question difficulty   
+10 difficulty_score                     Question difficulty   
+11 difficulty_score                     Question difficulty   
+12 difficulty_score                     Question difficulty   
+13 difficulty_score                     Question difficulty   
+14 difficulty_score                     Question difficulty   
+15 difficulty_score                     Question difficulty   
+16 difficulty_score                     Question difficulty   
+17 difficulty_score                     Question difficulty   
+18 difficulty_score                     Question difficulty   
+19 difficulty_score                     Question difficulty   
+20 difficulty_score                     Question difficulty   
+21 difficulty_score                     Question difficulty   
+22 difficulty_score                     Question difficulty   
+23 difficulty_score                     Question difficulty   
+24 difficulty_score                     Question difficulty   
+25 difficulty_score                     Question difficulty   
+26 difficulty_score                     Question difficulty   
+27 difficulty_score                     Question difficulty   
+28 difficulty_score                     Question difficulty   
+29 difficulty_score                     Question difficulty   
+30 difficulty_score                     Question difficulty   
+31 difficulty_score                     Question difficulty   
+32 difficulty_score                     Question difficulty   
+33 difficulty_score                     Question difficulty   
+34 difficulty_score                     Question difficulty   
+35 difficulty_score                     Question difficulty   
+36 difficulty_score                     Question difficulty   
+37 difficulty_score                     Question difficulty   
+38 difficulty_score                     Question difficulty   
+39 difficulty_score                     Question difficulty   
+40 difficulty_score                     Question difficulty   
+41 difficulty_score                     Question difficulty   
+42 difficulty_score                     Question difficulty   
+43 difficulty_score                     Question difficulty   
+44 difficulty_score                     Question difficulty   
+45 difficulty_score                     Question difficulty   
+46 difficulty_score                     Question difficulty   
+47 difficulty_score                     Question difficulty   
+48 difficulty_score                     Question difficulty   
+49 acceptedBefore_within_all_firsthuman First-human reputation
+50 acceptedBefore_within_all_firsthuman First-human reputation
+51 acceptedBefore_within_all_firsthuman First-human reputation
+52 acceptedBefore_within_all_firsthuman First-human reputation
+53 acceptedBefore_within_all_firsthuman First-human reputation
+54 acceptedBefore_within_all_firsthuman First-human reputation
+55 acceptedBefore_within_all_firsthuman First-human reputation
+56 acceptedBefore_within_all_firsthuman First-human reputation
+57 acceptedBefore_within_all_firsthuman First-human reputation
+58 acceptedBefore_within_all_firsthuman First-human reputation
+59 acceptedBefore_within_all_firsthuman First-human reputation
+60 acceptedBefore_within_all_firsthuman First-human reputation
+61 acceptedBefore_within_all_firsthuman First-human reputation
+62 acceptedBefore_within_all_firsthuman First-human reputation
+63 acceptedBefore_within_all_firsthuman First-human reputation
+64 acceptedBefore_within_all_firsthuman First-human reputation
+65 acceptedBefore_within_all_firsthuman First-human reputation
+66 acceptedBefore_within_all_firsthuman First-human reputation
+67 acceptedBefore_within_all_firsthuman First-human reputation
+68 acceptedBefore_within_all_firsthuman First-human reputation
+69 acceptedBefore_within_all_firsthuman First-human reputation
+70 acceptedBefore_within_all_firsthuman First-human reputation
+71 acceptedBefore_within_all_firsthuman First-human reputation
+72 acceptedBefore_within_all_firsthuman First-human reputation
+73 acceptedBefore_within_all_firsthuman First-human reputation
+74 acceptedBefore_within_all_firsthuman First-human reputation
+75 acceptedBefore_within_all_firsthuman First-human reputation
+76 acceptedBefore_within_all_firsthuman First-human reputation
+77 acceptedBefore_within_all_firsthuman First-human reputation
+78 acceptedBefore_within_all_firsthuman First-human reputation
+79 acceptedBefore_within_all_firsthuman First-human reputation
+80 acceptedBefore_within_all_firsthuman First-human reputation
+81 acceptedBefore_within_all_firsthuman First-human reputation
+82 acceptedBefore_within_all_firsthuman First-human reputation
+83 acceptedBefore_within_all_firsthuman First-human reputation
+84 acceptedBefore_within_all_firsthuman First-human reputation
+85 acceptedBefore_within_all_firsthuman First-human reputation
+86 acceptedBefore_within_all_firsthuman First-human reputation
+87 acceptedBefore_within_all_firsthuman First-human reputation
+88 acceptedBefore_within_all_firsthuman First-human reputation
+89 acceptedBefore_within_all_firsthuman First-human reputation
+90 acceptedBefore_within_all_firsthuman First-human reputation
+91 acceptedBefore_within_all_firsthuman First-human reputation
+92 acceptedBefore_within_all_firsthuman First-human reputation
+93 acceptedBefore_within_all_firsthuman First-human reputation
+94 acceptedBefore_within_all_firsthuman First-human reputation
+95 acceptedBefore_within_all_firsthuman First-human reputation
+96 acceptedBefore_within_all_firsthuman First-human reputation
+   outcome_var                      outcome_label                   split_method
+   <chr>                            <chr>                           <chr>       
+ 1 log_answer_que_within7day        Log human answers within 7 days median      
+ 2 log_answer_que_within7day        Log human answers within 7 days median      
+ 3 log_answer_que_within7day        Log human answers within 7 days median      
+ 4 log_answer_que_within7day        Log human answers within 7 days median      
+ 5 log_answer_que_within7day        Log human answers within 7 days mean        
+ 6 log_answer_que_within7day        Log human answers within 7 days mean        
+ 7 log_answer_que_within7day        Log human answers within 7 days mean        
+ 8 log_answer_que_within7day        Log human answers within 7 days mean        
+ 9 log_answer_que_within7day        Log human answers within 7 days quartile    
+10 log_answer_que_within7day        Log human answers within 7 days quartile    
+11 log_answer_que_within7day        Log human answers within 7 days quartile    
+12 log_answer_que_within7day        Log human answers within 7 days quartile    
+13 log_answer_que_within7day        Log human answers within 7 days quintile    
+14 log_answer_que_within7day        Log human answers within 7 days quintile    
+15 log_answer_que_within7day        Log human answers within 7 days quintile    
+16 log_answer_que_within7day        Log human answers within 7 days quintile    
+17 log_answer_que_within7day        Log human answers within 7 days high_zero   
+18 log_answer_que_within7day        Log human answers within 7 days high_zero   
+19 log_answer_que_within7day        Log human answers within 7 days high_zero   
+20 log_answer_que_within7day        Log human answers within 7 days high_zero   
+21 log_answer_que_within7day        Log human answers within 7 days high_zero   
+22 log_answer_que_within7day        Log human answers within 7 days high_zero   
+23 log_answer_que_within7day        Log human answers within 7 days high_zero   
+24 log_answer_que_within7day        Log human answers within 7 days high_zero   
+25 human1SimWithGT__claude_opus_4_7 First-human answer quality      median      
+26 human1SimWithGT__claude_opus_4_7 First-human answer quality      median      
+27 human1SimWithGT__claude_opus_4_7 First-human answer quality      median      
+28 human1SimWithGT__claude_opus_4_7 First-human answer quality      median      
+29 human1SimWithGT__claude_opus_4_7 First-human answer quality      mean        
+30 human1SimWithGT__claude_opus_4_7 First-human answer quality      mean        
+31 human1SimWithGT__claude_opus_4_7 First-human answer quality      mean        
+32 human1SimWithGT__claude_opus_4_7 First-human answer quality      mean        
+33 human1SimWithGT__claude_opus_4_7 First-human answer quality      quartile    
+34 human1SimWithGT__claude_opus_4_7 First-human answer quality      quartile    
+35 human1SimWithGT__claude_opus_4_7 First-human answer quality      quartile    
+36 human1SimWithGT__claude_opus_4_7 First-human answer quality      quartile    
+37 human1SimWithGT__claude_opus_4_7 First-human answer quality      quintile    
+38 human1SimWithGT__claude_opus_4_7 First-human answer quality      quintile    
+39 human1SimWithGT__claude_opus_4_7 First-human answer quality      quintile    
+40 human1SimWithGT__claude_opus_4_7 First-human answer quality      quintile    
+41 human1SimWithGT__claude_opus_4_7 First-human answer quality      high_zero   
+42 human1SimWithGT__claude_opus_4_7 First-human answer quality      high_zero   
+43 human1SimWithGT__claude_opus_4_7 First-human answer quality      high_zero   
+44 human1SimWithGT__claude_opus_4_7 First-human answer quality      high_zero   
+45 human1SimWithGT__claude_opus_4_7 First-human answer quality      high_zero   
+46 human1SimWithGT__claude_opus_4_7 First-human answer quality      high_zero   
+47 human1SimWithGT__claude_opus_4_7 First-human answer quality      high_zero   
+48 human1SimWithGT__claude_opus_4_7 First-human answer quality      high_zero   
+49 log_answer_que_within7day        Log human answers within 7 days median      
+50 log_answer_que_within7day        Log human answers within 7 days median      
+51 log_answer_que_within7day        Log human answers within 7 days median      
+52 log_answer_que_within7day        Log human answers within 7 days median      
+53 log_answer_que_within7day        Log human answers within 7 days mean        
+54 log_answer_que_within7day        Log human answers within 7 days mean        
+55 log_answer_que_within7day        Log human answers within 7 days mean        
+56 log_answer_que_within7day        Log human answers within 7 days mean        
+57 log_answer_que_within7day        Log human answers within 7 days quartile    
+58 log_answer_que_within7day        Log human answers within 7 days quartile    
+59 log_answer_que_within7day        Log human answers within 7 days quartile    
+60 log_answer_que_within7day        Log human answers within 7 days quartile    
+61 log_answer_que_within7day        Log human answers within 7 days quintile    
+62 log_answer_que_within7day        Log human answers within 7 days quintile    
+63 log_answer_que_within7day        Log human answers within 7 days quintile    
+64 log_answer_que_within7day        Log human answers within 7 days quintile    
+65 log_answer_que_within7day        Log human answers within 7 days high_zero   
+66 log_answer_que_within7day        Log human answers within 7 days high_zero   
+67 log_answer_que_within7day        Log human answers within 7 days high_zero   
+68 log_answer_que_within7day        Log human answers within 7 days high_zero   
+69 log_answer_que_within7day        Log human answers within 7 days high_zero   
+70 log_answer_que_within7day        Log human answers within 7 days high_zero   
+71 log_answer_que_within7day        Log human answers within 7 days high_zero   
+72 log_answer_que_within7day        Log human answers within 7 days high_zero   
+73 human1SimWithGT__claude_opus_4_7 First-human answer quality      median      
+74 human1SimWithGT__claude_opus_4_7 First-human answer quality      median      
+75 human1SimWithGT__claude_opus_4_7 First-human answer quality      median      
+76 human1SimWithGT__claude_opus_4_7 First-human answer quality      median      
+77 human1SimWithGT__claude_opus_4_7 First-human answer quality      mean        
+78 human1SimWithGT__claude_opus_4_7 First-human answer quality      mean        
+79 human1SimWithGT__claude_opus_4_7 First-human answer quality      mean        
+80 human1SimWithGT__claude_opus_4_7 First-human answer quality      mean        
+81 human1SimWithGT__claude_opus_4_7 First-human answer quality      quartile    
+82 human1SimWithGT__claude_opus_4_7 First-human answer quality      quartile    
+83 human1SimWithGT__claude_opus_4_7 First-human answer quality      quartile    
+84 human1SimWithGT__claude_opus_4_7 First-human answer quality      quartile    
+85 human1SimWithGT__claude_opus_4_7 First-human answer quality      quintile    
+86 human1SimWithGT__claude_opus_4_7 First-human answer quality      quintile    
+87 human1SimWithGT__claude_opus_4_7 First-human answer quality      quintile    
+88 human1SimWithGT__claude_opus_4_7 First-human answer quality      quintile    
+89 human1SimWithGT__claude_opus_4_7 First-human answer quality      high_zero   
+90 human1SimWithGT__claude_opus_4_7 First-human answer quality      high_zero   
+91 human1SimWithGT__claude_opus_4_7 First-human answer quality      high_zero   
+92 human1SimWithGT__claude_opus_4_7 First-human answer quality      high_zero   
+93 human1SimWithGT__claude_opus_4_7 First-human answer quality      high_zero   
+94 human1SimWithGT__claude_opus_4_7 First-human answer quality      high_zero   
+95 human1SimWithGT__claude_opus_4_7 First-human answer quality      high_zero   
+96 human1SimWithGT__claude_opus_4_7 First-human answer quality      high_zero   
+   threshold_family boundary_rule design      enabled order
+   <chr>            <chr>         <chr>       <lgl>   <dbl>
+ 1 <NA>             inclusive     subgroup    TRUE        1
+ 2 <NA>             inclusive     interaction TRUE        2
+ 3 <NA>             strict        subgroup    TRUE        3
+ 4 <NA>             strict        interaction TRUE        4
+ 5 <NA>             inclusive     subgroup    TRUE        5
+ 6 <NA>             inclusive     interaction TRUE        6
+ 7 <NA>             strict        subgroup    TRUE        7
+ 8 <NA>             strict        interaction TRUE        8
+ 9 <NA>             inclusive     subgroup    TRUE        9
+10 <NA>             inclusive     interaction TRUE       10
+11 <NA>             strict        subgroup    TRUE       11
+12 <NA>             strict        interaction TRUE       12
+13 <NA>             inclusive     subgroup    TRUE       13
+14 <NA>             inclusive     interaction TRUE       14
+15 <NA>             strict        subgroup    TRUE       15
+16 <NA>             strict        interaction TRUE       16
+17 median           inclusive     subgroup    TRUE       17
+18 median           inclusive     interaction TRUE       18
+19 median           strict        subgroup    TRUE       19
+20 median           strict        interaction TRUE       20
+21 mean             inclusive     subgroup    TRUE       21
+22 mean             inclusive     interaction TRUE       22
+23 mean             strict        subgroup    TRUE       23
+24 mean             strict        interaction TRUE       24
+25 <NA>             inclusive     subgroup    TRUE       25
+26 <NA>             inclusive     interaction TRUE       26
+27 <NA>             strict        subgroup    TRUE       27
+28 <NA>             strict        interaction TRUE       28
+29 <NA>             inclusive     subgroup    TRUE       29
+30 <NA>             inclusive     interaction TRUE       30
+31 <NA>             strict        subgroup    TRUE       31
+32 <NA>             strict        interaction TRUE       32
+33 <NA>             inclusive     subgroup    TRUE       33
+34 <NA>             inclusive     interaction TRUE       34
+35 <NA>             strict        subgroup    TRUE       35
+36 <NA>             strict        interaction TRUE       36
+37 <NA>             inclusive     subgroup    TRUE       37
+38 <NA>             inclusive     interaction TRUE       38
+39 <NA>             strict        subgroup    TRUE       39
+40 <NA>             strict        interaction TRUE       40
+41 median           inclusive     subgroup    TRUE       41
+42 median           inclusive     interaction TRUE       42
+43 median           strict        subgroup    TRUE       43
+44 median           strict        interaction TRUE       44
+45 mean             inclusive     subgroup    TRUE       45
+46 mean             inclusive     interaction TRUE       46
+47 mean             strict        subgroup    TRUE       47
+48 mean             strict        interaction TRUE       48
+49 <NA>             inclusive     subgroup    TRUE       49
+50 <NA>             inclusive     interaction TRUE       50
+51 <NA>             strict        subgroup    TRUE       51
+52 <NA>             strict        interaction TRUE       52
+53 <NA>             inclusive     subgroup    TRUE       53
+54 <NA>             inclusive     interaction TRUE       54
+55 <NA>             strict        subgroup    TRUE       55
+56 <NA>             strict        interaction TRUE       56
+57 <NA>             inclusive     subgroup    TRUE       57
+58 <NA>             inclusive     interaction TRUE       58
+59 <NA>             strict        subgroup    TRUE       59
+60 <NA>             strict        interaction TRUE       60
+61 <NA>             inclusive     subgroup    TRUE       61
+62 <NA>             inclusive     interaction TRUE       62
+63 <NA>             strict        subgroup    TRUE       63
+64 <NA>             strict        interaction TRUE       64
+65 median           inclusive     subgroup    TRUE       65
+66 median           inclusive     interaction TRUE       66
+67 median           strict        subgroup    TRUE       67
+68 median           strict        interaction TRUE       68
+69 mean             inclusive     subgroup    TRUE       69
+70 mean             inclusive     interaction TRUE       70
+71 mean             strict        subgroup    TRUE       71
+72 mean             strict        interaction TRUE       72
+73 <NA>             inclusive     subgroup    TRUE       73
+74 <NA>             inclusive     interaction TRUE       74
+75 <NA>             strict        subgroup    TRUE       75
+76 <NA>             strict        interaction TRUE       76
+77 <NA>             inclusive     subgroup    TRUE       77
+78 <NA>             inclusive     interaction TRUE       78
+79 <NA>             strict        subgroup    TRUE       79
+80 <NA>             strict        interaction TRUE       80
+81 <NA>             inclusive     subgroup    TRUE       81
+82 <NA>             inclusive     interaction TRUE       82
+83 <NA>             strict        subgroup    TRUE       83
+84 <NA>             strict        interaction TRUE       84
+85 <NA>             inclusive     subgroup    TRUE       85
+86 <NA>             inclusive     interaction TRUE       86
+87 <NA>             strict        subgroup    TRUE       87
+88 <NA>             strict        interaction TRUE       88
+89 median           inclusive     subgroup    TRUE       89
+90 median           inclusive     interaction TRUE       90
+91 median           strict        subgroup    TRUE       91
+92 median           strict        interaction TRUE       92
+93 mean             inclusive     subgroup    TRUE       93
+94 mean             inclusive     interaction TRUE       94
+95 mean             strict        subgroup    TRUE       95
+96 mean             strict        interaction TRUE       96
+001_difficulty_score_log_answer_que_within7day_median_inclusive_subgroup Low/High: log_answer_que_within7day ~ AI + AI:(log_textLengthCNAI_fillna + AISimWithOpus47_fillna) + log_textLengthCN_ask + IimgNum_ask + IaNum_ask + IblockquoteNum_ask + ItableNum_ask + lingComp_score + techJargon_score + difficulty_score + category1 + category2 + category3 + category4 + category5 + category6 + category7 + category8 + category9 + log_age + log_askBefore + log_resBefore + log_accumRep_ask + accumGold_ask + accumSilver_ask + accumCopper_ask + asker_acceptedBefore_allsite_1m + asker_acceptedBefore_allsite_2m + asker_acceptedBefore_allsite_3m + asker_nActivityBeforeAsk_allsite_1m + asker_nActivityBeforeResp_allsite_1m + asker_nActivityBeforeComment_allsite_1m + asker_nActivityBeforeAsk_allsite_2m + asker_nActivityBeforeResp_allsite_2m + asker_nActivityBeforeComment_allsite_2m + asker_nActivityBeforeAsk_allsite_3m + asker_nActivityBeforeResp_allsite_3m + asker_nActivityBeforeComment_allsite_3m | dayofyear | 0 | 0
+
+SPLIT AUDIT
+001_difficulty_score_log_answer_que_within7day_median_inclusive_subgroup eligible= 2679 low= 886 high= 1793 middle_excluded= 0 cutoff= 5 cutoff_ties= 899 strict_excluded_cutoff_ties= 0 retained_low_share= 0.33072 retained_high_share= 0.66928 boundary= inclusive semantics= low: x < c; high: x >= c
+
+MODEL TABLES
+RUN 001_difficulty_score_log_answer_que_within7day_median_inclusive_subgroup [SUCCESS]
+
+==================================================
+                              Low       High      
+--------------------------------------------------
+AI                              0.065      0.237 .
+                               (0.155)    (0.138) 
+AI:log_textLengthCNAI_fillna   -0.010     -0.048 *
+                               (0.027)    (0.022) 
+AI:AISimWithOpus47_fillna      -0.125     -0.009  
+                               (0.105)    (0.081) 
+--------------------------------------------------
+Num. obs.                     886       1793      
+F statistic (full model)        1.614      1.605  
+F (full model): p-value         0.000      0.000  
+F statistic (proj model)        5.517      3.557  
+F (proj model): p-value         0.000      0.000  
+==================================================
+*** p < 0.001; ** p < 0.01; * p < 0.05; . p < 0.1
+
+
+FAILURES / WARNINGS
+Failures: None
+001_difficulty_score_log_answer_que_within7day_median_inclusive_subgroup the matrix is either rank-deficient or not positive definite
+001_difficulty_score_log_answer_que_within7day_median_inclusive_subgroup the matrix is either rank-deficient or not positive definite
+001_difficulty_score_log_answer_que_within7day_median_inclusive_subgroup the matrix is either rank-deficient or not positive definite
+001_difficulty_score_log_answer_que_within7day_median_inclusive_subgroup the matrix is either rank-deficient or not positive definite
