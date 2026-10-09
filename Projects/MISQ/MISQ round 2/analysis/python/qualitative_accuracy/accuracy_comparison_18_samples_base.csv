@@ -1,0 +1,882 @@
+﻿sample order,questionURL,questionID,question content,AI answer content,Human 1 answer content,Human 1 date,dateID,cmnID,AI cache ansID,Human 1 cache ansID,AI cache filename,Human 1 cache filename,Human 1 cache suffix is 2,suffix-2 cache file exists
+1,https://segmentfault.com/q/1010000044609676,1010000044609676,"大佬们，请问在 Vue3 + Element Plus 网页开发中，使用 el-table 表格组件能否实现如下图所示的复杂表格。
+横、列都是动态，而且都含有2级（固定2级），且有单元格合并（如图），希望前端界大牛帮忙看一下！谢谢了！感谢！
+
+数据结构毫无思路。","Vue3 + Element Plus ， el-table 。，：
+
+， Vue3  Element Plus。， el-table 。
+
+
+
+
+<el-table-column label="""" prop=""date"" width=""180""></el-table-column>
+<el-table-column label="""" prop=""name"" width=""180""></el-table-column>
+<el-table-column label="""" prop=""address""></el-table-column>
+
+
+
+， el-table， `prop` 。， `prop`  `label` 。
+
+， `tableData` 。：
+
+
+
+const tableData = ref([  {
+date: '2023-06-20',
+name: '',
+address: {
+  street: '',
+  suburb: '1518 '
+}
+
+},  {
+date: '2023-06-21',
+name: '',
+address: {
+  street: '',
+  suburb: '1517 '
+}
+
+},  // 其他数据...]);
+， `el-table-column`  `span-method` 。，，，。：","多级表头和表格合并都是有的。但是性能一般都会有瓶颈。
+解决办法就是虚拟列表。
+但是 Element 好像没支持虚拟化。所以你这里可以直接换一个其他库
+
+比如 vxe-table ，但是我没用过这个库",2024-02-01 11:07:39+00:00,1,2,1,3,1010000044609676_1.json,1010000044609676_3.json,False,True
+2,https://segmentfault.com/q/1010000044538346,1010000044538346,"今天偶然被朋友问到一个问题，推翻了自己以往的认知。
+const a= [1,2,3];
+function test(x){
+   console.log(x===a)//  true
+    x=[2,3,4]   
+    console.log(a); // [1,2,3]
+    console.log(x); //[2,3,4]
+};
+test(a);
+
+问题：
+
+为什么变量 a 没有被更改为 [2,3,4]呢?
+函数在执行的时候 形参 x 和实参 a 是什么关系呢？","**1：**
+JavaScript，（），，。，`x`，`a`。`a``[2,3,4]`。
+
+**2：**
+，`x``a`。。`x``a`。，，。","因为 a  是 [1,2,3]  的引用，所以函数的实参 x  也是 [1,2,3]  的引用。你把 x  赋值为 [2,3,4]  是修改了 x  的指向，而没有修改 a  的指向。
+
+如果你是在函数内直接修改原对象的属性，那么就会同时更改两者的值：
+const a= [1,2,3];
+function test(x){
+    x.splice(1, 1)
+    console.log(a); // [1,3]
+    console.log(x); //[1,3]
+};
+test(a);",2024-01-09 03:50:14+00:00,1,4,1,5,1010000044538346_1.json,1010000044538346_5.json,False,True
+3,https://segmentfault.com/q/1010000044567334,1010000044567334,"let arr1 = [333,555,222]let arr2 = [100,200,300]
+arr1 和 arr2 中的每项是对应关系， 请问如何比较 arr1中 最大值的那项，必须对应arr2中的最小值
+意思就是说，按正常情况，arr1和arr2的对应关系应为：
+let arr1 = [333,555,222]let arr2 = [200,100,300]
+请问如何去写判断？实际场景如：
+
+需要满足，起订量越多的 价格要越便宜","要比较两个数组，并确保 arr1 中的最大值对应的元素是 arr2 中的最小值，可以使用循环和条件语句来完成。下面是一个可能的解决方案：
+let arr1 = [333, 555, 222];
+let arr2 = [100, 200, 300];
+
+//  arr1 
+let maxValue = Math.max(...arr1);
+let maxIndex = arr1.indexOf(maxValue);
+
+//  arr2 
+let minValue = Math.min(...arr2);
+let minIndex = arr2.indexOf(minValue);
+
+// 
+if (maxIndex === minIndex) {
+  console.log(""：arr1arr2"");
+} else {
+  console.log(""：arr1arr2"");
+}
+
+这个解决方案首先使用 Math.max  和 Math.min  函数找到 arr1 和 arr2 中的最大值和最小值，然后使用 indexOf  方法获取它们在数组中的索引。最后，通过比较这两个索引是否相等，可以判断最大值是否对应最小值。
+注意，如果存在多个最大值或最小值的情况，上述代码将检查第一个匹配的索引。如果需要检查所有匹配的索引，请使用循环来遍历数组。","function everyOrderMatch(arr1, arr2) {
+  var list1 = [...arr1].sort((a,b) =&gt; a-b);
+  var list2 = [...arr2].sort((a,b) =&gt; a-b);
+  return arr1.every((n,i) =&gt; arr2[i] === list2[list2.length-1-list1.indexOf(n)])
+}
+
+把两个数组从小到大排序，list1.indexOf(n) 取出arr1 的数值的排序值,list2.length-1-list1.indexOf(n) 是1中的排序值对应的2中的排序值（最小对应最大），arr2[i] === m 判断该值是否等于arr2 中相同索引的数值",2024-01-18 08:23:20+00:00,1,1,1,2,1010000044567334_1.json,1010000044567334_2.json,True,True
+4,https://segmentfault.com/q/1010000044541860,1010000044541860,"var newArr = [
+{
+    ""imgUrl"":""http://jcyj.mem.cegn.cn/gw/dwa-micro-file-simple/api/file/download/ae8dbd89-252d-4fd7-9cb2-098fb92e454b"",
+    ""arr"":[[39.867638888888884,116.39333333333333],[50.97152777777777,110.31527777777778]]
+},
+{
+    ""imgUrl"":""http://jcyj.mem.cegn.cn/gw/dwa-micro-file-simple/api/file/download/ae8dbd89-252d-4fd7-9cb2-098fb92e454b"",
+    ""arr"":[[40.867638888888884,115.39333333333333],[40.97152777777777,120.31527777777778]]
+},
+{
+""imgUrl"":"""",
+""arr"":[[],[]]
+},{
+""imgUrl"":"""",
+""arr"":[[],[]]
+},
+{
+""imgUrl"":"""",
+""arr"":[[],[]]
+},
+{
+""imgUrl"":"""",
+""arr"":[[],[]]
+}
+];
+
+计算newArr数组所有对象中arr二维数组，比较后返回其中的[[最小值，最小值],[最大值，最大值]]；要这种结果[[39.867638888888884, 115.39333333333333], [50.97152777777777, 120.31527777777778]]","在JavaScript中，可以使用Math对象的min 和max 方法以及apply 函数来找出数组中的最小值和最大值。然后，你可以使用这些最小值和最大值来创建一个新的二维数组。
+以下是一个可能的解决方案：
+var newArr = [
+    {
+        ""imgUrl"":""http://jcyj.mem.cegn.cn/gw/dwa-micro-file-simple/api/file/download/ae8dbd89-252d-4fd7-9cb2-098fb92e454b"",
+        ""arr"":[[39.867638888888884,116.39333333333333],[50.97152777777777,110.31527777777778]]
+    },
+    {
+        ""imgUrl"":""http://jcyj.mem.cegn.cn/gw/dwa-micro-file-simple/api/file/download/ae8dbd89-252d-4fd7-9cb2-098fb92e454b"",
+        ""arr"":[[40.867638888888884,115.39333333333333],[40.97152777777777,120.31527777777778]]
+    },
+    {
+        ""imgUrl"":"""",
+        ""arr"":[[],[]]
+    },
+    {
+        ""imgUrl"":"""",
+        ""arr"":[[],[]]
+    },
+    {
+        ""imgUrl"":"""",
+        ""arr"":[[],[]]
+    },
+    {
+        ""imgUrl"":"""",
+        ""arr"":[[],[]]
+    }
+];
+
+// ，，。
+var minArr = newArr[0].arr[0].map(function(item) { 
+    return Math.min.apply(null, newArr.map(function(obj) { return obj.arr[0].map(function(val) { return val[0]; }) })); 
+}); 
+var maxArr = newArr[0].arr[0].map(function(item) { 
+    return Math.max.apply(null, newArr.map(function(obj) { return obj.arr[0].map(function(val) { return val[1]; }) })); 
+}); 
+
+// 。
+var result = [[minArr, maxArr]];
+console.log(result); // [[[39.867638888888884, 115.39333333333333], [50.97152777777777, 120.31527777777778]]]
+
+这段代码首先获取每个数组中的最小值和最大值，然后找到全局的最小值和最大值。最后，使用这些最小值和最大值创建一个新的二维数组。","const allArr = newArr.flatMap(({ arr }) =&gt; arr);
+const allX = allArr.map(([x]) =&gt; x);
+const allY = allArr.map(([_, y]) =&gt; y);
+const result = [[Math.min(...allX), Math.min(...allY)], [Math.max(...allX), Math.max(...allY)]];
+
+或者用 lodash
+const result = _(newArr).flatMap(({ arr }) =&gt; arr)
+    .unzip()
+    .map(list =&gt; [_.min(list), _.max(list)])
+    .unzip()
+    .value();
+
+
+下面是原答案，理解错了，以为是要分别计算每组里的最大/最小。留着供参考
+看原数据 arr 中只有两个点坐标，其实是不需要遍历的。但是既然要遍历，可以先把所有横坐标和纵坐标分别分组，方便计算最大最小值
+const result = newArr.map(({ imgUrl, arr }) =&gt; {
+    const xx = arr.map(([x]) =&gt; x);
+    const yy = arr.map(([_, y]) =&gt; y);
+
+    return {
+        imgUrl,
+        arr: [
+            [Math.min(...xx), Math.min(...yy)],
+            [Math.max(...xx), Math.max(...yy)]
+        ]
+    };
+});
+
+当然，计算 xx 和 yy 分别遍历了两次，可以用一个 reduce 来完成一次遍历，但这不一定会更快
+    const [xx, yy] = arr.reduce(([xx, yy], [x, y]) =&gt; {
+        xx.push(x);
+        yy.push(y);
+        return [xx, yy];
+    }, [[], []]);
+
+也可以把后面的最大小最值一并算出来，在一个 reduce/for 完成
+const result = newArr.map(({ imgUrl, arr }) =&gt; {
+    let [minx, miny] = arr[0];
+    let [maxx, maxy] = arr[0];
+    for (let i = 1; i &lt; arr.length; i++) {
+        const [x, y] = arr[i];
+        if (x &lt; minx) { minx = x; }
+        if (x &gt; maxx) { maxx = x; }
+        if (y &lt; miny) { miny = y; }
+        if (y &gt; maxy) { maxy = y; }
+    }
+
+    return {
+        imgUrl,
+        arr: [[minx, miny], [maxx, maxy]]
+    };
+});
+
+如果每组数据的 arr 都只有两个坐标（我就当是坐标了），那就不用去遍历，直接给值就好
+const result = newArr.map(({ imgUrl, arr }) =&gt; {
+    const [p1, p2] = arr;
+
+    return {
+        imgUrl,
+        arr: [
+            [Math.min(p1[0], p2[0]), Math.min(p1[1], p2[1])],
+            [Math.max(p1[0], p2[0]), Math.max(p1[1], p2[1])],
+        ]
+    };
+});
+
+甚至可以应用更复杂一点的解构：
+const result = newArr.map(({ imgUrl, arr }) =&gt; {
+    const [[x1, y1], [x2, y2]] = arr;
+
+    return {
+        imgUrl,
+        arr: [
+            [Math.min(x1, x2), Math.min(y1, y2)],
+            [Math.max(x1, x2), Math.max(y1, y2)],
+        ]
+    };
+});",2024-01-10 05:22:41+00:00,1,1,1,2,1010000044541860_1.json,1010000044541860_2.json,True,True
+5,https://segmentfault.com/q/1010000044481343,1010000044481343,我使用阿里云函数计算服务部署了一个函数实例（触发器类型为HTTP）客户端通过发起HTTP请求来调用该服务，该服务返回给客户端token用来进行其它操作。那么我这个接口是否会存在被恶意调用导致费用激增的风险？那么延伸一步，该如何防范呢？,"在阿里云函数计算中，防止恶意调用是非常重要的。以下是一些建议来防止您的函数实例被恶意调用：
+
+访问频率限制：
+* ，。，IP。
+* ，，DDoS。
+
+
+身份验证和授权：
+* ，，API、OAuth。。
+* 。。
+
+
+限流和熔断：
+* IP。。
+* ，，，。
+
+
+日志记录和监控：
+* ，、、。。
+* ，、，。
+
+
+参数验证：
+* ，。，。
+
+
+使用安全库和框架：
+* 。，。
+
+
+定期更新和修补：
+* 、。，。
+
+
+使用阿里云的安全服务：
+* ，WAF（Web）、CDN（）。。
+
+
+其他措施：
+* HTTPSAPI，。
+* 。
+* ，。
+
+
+总之，防止恶意调用需要多层次的安全措施。通过结合上述建议，您可以大大降低您的函数计算实例被恶意调用的风险。","其实所有的服务都面临被恶意调用的风险，换句话说，有人想搞你，没法 100% 避免。
+我阿里云的经验不多，提供一些思路吧：
+
+复杂的逻辑、消耗比较大的逻辑，尽量在前面加一层屏障。比如用户身份校验、一些防机器人的 token 之类的。
+限制函数功能，让它只能满足你的需求，这样别人可能用不上。
+设置一些费用上限。
+看看有没有网关服务可以配置访问频率、IP 限制之类的。",2023-12-18 10:21:47+00:00,1,2,1,3,1010000044481343_1.json,1010000044481343_3.json,False,True
+6,https://segmentfault.com/q/1010000044462074,1010000044462074,"我试了一下A,B,C都正确，大家看一下是这样吗
+B,C是否都正确","。，A、B、C，。
+
+，A、B、C，，。
+
+，，，。","B不正确person属性就变成了{18: '18'}
+A,C 正确的",2023-12-11 09:43:14+00:00,1,3,1,4,1010000044462074_1.json,1010000044462074_4.json,False,False
+7,https://segmentfault.com/q/1010000044429419,1010000044429419,"谷歌浏览器调用打印预览，如果去除另存为pdf选项？
+希望目标打印机列表 只能选择打印机","这是一个与浏览器打印设置相关的问题。在谷歌浏览器中，当你调用打印预览时，默认情况下会显示一个打印选项列表，其中包括另存为PDF选项。
+要去除另存为PDF选项，你可以通过修改浏览器的打印设置来实现。以下是一般步骤：
+
+在浏览器中打开需要打印的网页。
+点击浏览器工具栏中的""打印""按钮，或者使用快捷键Ctrl+P（Windows/Linux）或Command+P（Mac）。
+在弹出的打印预览窗口中，你会看到一个打印选项列表，包括""另存为PDF""选项。
+要去除""另存为PDF""选项，请按照以下步骤操作：
+
+* （）。
+* ，""PDF""。
+* """"，。
+
+现在，打印预览窗口中应该不再显示""另存为PDF""选项。
+请注意，具体操作步骤可能会因浏览器版本和操作系统而有所不同。以上步骤是基于常见的谷歌浏览器版本和操作系统提供的指导。如果遇到任何差异，请参考谷歌浏览器的帮助文档或在线支持以获取准确的指导。",超过网页范围的东西，如果浏览器没有提供 API，就没法控制，所以我觉得你的要求没法达到。,2023-11-30 01:39:41+00:00,1,1,1,2,1010000044429419_1.json,1010000044429419_2.json,True,True
+8,https://segmentfault.com/q/1010000044402846,1010000044402846,vue3怎么封装一个显示代码的组件？,"为了在 Vue3 中创建一个显示代码的组件，你可以按照以下步骤进行操作：
+首先，创建一个名为 CodeDisplay.vue  的新文件，并在其中添加以下模板代码：
+<template>
+  <div class=""code-display""> {
+  name: 'CodeDisplay',
+  props: {
+    code: {
+      type: String,
+      required: true,
+    },
+  },
+};
+
+<p> <code>CodeDisplay</code>  Vue ， <code>code</code> ，，。 <code>pre</code>  <code>code</code> 。</p>
+<ol start=""3""><li> <code>CodeDisplay.vue</code>  <code><style></code> ：</li></ol>
+<pre><code class=""css""><style scoped>
+.code-display {
+  background-color: #f0f0f0;
+  padding: 10px;
+  border-radius: 4px;
+}
+</style></code>
+<p> <code>code-display</code> ，、。</p>
+<p>， Vue  <code>CodeDisplay</code> 。， <code>App.vue</code>  <code>CodeDisplay</code> ，：</p>
+<ol><li> <code>App.vue</code>  <code><template></template></code> ：</li></ol>
+<pre><code class=""html""><template>
+  <div id=""app"">
+    <codedisplay :code=""myCode""></codedisplay>
+  </div>
+</template></code></pre>
+</li></ol></div></template>","可以这样实现丐版的代码显示：
+<script setup="""">
+const props = defineProps({
+  code: String
+});
+</script>
+<template>
+<pre>
+  <code>{{ code }}</code>
+</pre></template>
+
+
+这样的组件可以用来显示代码，不过不会自动高亮代码，高亮代码其实是一件非常繁琐的事情，哪怕只是匹配关键词也相当繁琐，建议使用成熟的开源方案。不过咱也没用 Vue 做过代码高亮，可以 github 搜一下。",2023-11-20 08:40:34+00:00,1,1,1,2,1010000044402846_1.json,1010000044402846_2.json,True,True
+9,https://segmentfault.com/q/1010000044337840,1010000044337840,python 如何分批查询Oracle 就是比如数据库有几万数据第一次查询前100以此类推一直到查询到所有数据,"在Python中，你可以使用cx_Oracle 库来查询Oracle数据库，并使用循环来分批查询数据。cx_Oracle 是一个用于连接Oracle数据库的Python扩展模块。
+下面是一个示例代码，演示如何使用cx_Oracle 库分批查询Oracle数据：
+import cx_Oracle
+
+# Oracle
+connection = cx_Oracle.connect(""username/password@host:port/service_name"")
+
+# 
+batch_size = 100
+
+# SQL
+sql_query = ""SELECT * FROM your_table""
+
+# 
+cursor = connection.cursor()
+
+# ，
+start_id = 0
+end_id = batch_size
+while start_id &lt; end_id:
+    # SQL，
+    cursor.execute(sql_query, (start_id, end_id))
+    
+    # 
+    rows = cursor.fetchall()
+    
+    # ...
+    for row in rows:
+        # ...
+        print(row)
+    
+    # ID
+    start_id += batch_size
+    end_id += batch_size
+    
+# 
+cursor.close()
+connection.close()
+
+在上面的代码中，我们首先使用cx_Oracle.connect() 方法连接到Oracle数据库。然后，我们定义了查询的批次大小，并使用cursor() 方法获取一个游标对象。接下来，我们使用一个循环来分批查询数据。在每次循环中，我们执行SQL查询并使用游标对象的fetchall() 方法获取查询结果。然后，我们可以对每一行数据进行处理。最后，我们更新起始和结束的ID，继续下一次循环，直到所有数据都被检索完毕。最后，我们关闭游标和连接。","import cx_Oracle
+
+# 
+dsn = cx_Oracle.makedsn('hostname', 'port', 'dbname')
+connection = cx_Oracle.connect('username', 'password', dsn)
+
+# 
+cursor = connection.cursor()
+
+# 
+batch_size = 100
+page_num = 1
+while True:
+    start = (page_num - 1) * batch_size + 1
+    end = page_num * batch_size
+    query = f""""""
+    SELECT * FROM (
+        SELECT t.*, ROWNUM r FROM (SELECT * FROM your_table ORDER BY some_column) t
+        WHERE ROWNUM &lt;= {end}
+    ) WHERE r &gt;= {start}
+    """"""
+    cursor.execute(query)
+
+    rows = cursor.fetchall()
+    if not rows:
+        break
+
+    for row in rows:
+        print(row)
+
+    page_num += 1
+
+# 
+cursor.close()
+connection.close()",2023-11-02 13:16:44+00:00,1,1,1,2,1010000044337840_1.json,1010000044337840_2.json,True,True
+10,https://segmentfault.com/q/1010000044302152,1010000044302152,"网站搭建萌新，有些疑惑希望大佬们可以解答：
+
+nginx、tomcat与云服务器（如阿里云、腾讯云等）、机房实体服务器有啥区别？
+搭建网站的时候什么时候用nginx和tomcat，以及详细原因（比如为啥tomcat大多用于前端到后端的中间件，而nginx为啥大多用于用户到浏览器的中间件？）
+搭建网站，前后端分别部署在不同云服务器上，以前端访问后端为例，在已实现跨域的前提下，能否通过 前端向后端云服务器的公网ip发生http请求 实现将前端数据（如登陆表单等）发送到后端
+为啥阿里云、腾讯云的服务器公网ip不能直接访问？（即：在浏览器url栏输入公网ip通常无法连接，而必须通过软件等实现？）
+
+ps：萌新一枚，勿喷勿喷","nginx和Tomcat都是非常常见的Web服务器软件，它们在网站搭建过程中起着非常重要的作用。
+nginx、tomcat与云服务器（如阿里云、腾讯云等）、机房实体服务器的区别
+* **nginx**  Web /， HTTP ，。
+* **Tomcat**  Java Web ， Java Web ， HTTP  HTTPS ， Servlet  JSP 。
+* **（、）** ，，、。，。
+* **** ，，。
+
+什么时候使用nginx和Tomcat，以及详细原因
+* **nginx** 。 Web （ Tomcat），nginx ， Web 。，nginx 、SSL ， SSL 。
+* **Tomcat**  Java Web 。 Java ， Tomcat  Web 。Tomcat  HTTP  HTTPS ， Servlet  JSP ，。
+
+前后端分别部署在不同服务器上，以前端访问后端为例，在已实现跨域的前提下，能否通过前端向后端服务器的公网ip发生http请求实现将前端数据（如登陆表单等）发送到后端
+在已经实现跨域的前提下，可以通过前端向后端服务器的公网 IP 发送 HTTP 请求来实现前端数据（如登陆表单等）发送到后端。但是需要注意以下几点：
+* ， CORS（）。
+* ，。
+*  IP ，，。
+
+为啥服务器公网ip不能直接访问？
+直接通过服务器的公网 IP 访问网站通常会失败，原因可能有以下几点：
+* ****： IP ， IP 。，。。
+* ****： IP ，。， Tomcat ，。","1：  就好比自己电脑， 就好比电脑上的网络邻居给你共享了一个存放文件的地方，  和   属于同一个东西，搭建网站必须。tomcat  就是一个软件，一般 java  开发的网站（一般说后端程序），才用就用他来做WEB服务，比如还有 nginx ，Apache 等，而 nginx  一般用来做转发用，一般用在最前面
+比如一个 多个网站，java开发的情况下一般这样
+首先用 tomcat  WEB服务来启动比如网站一：http://127.0.0.1:8081比如网站二：http://127.0.0.1:8082
+然后用 nginx  转发，那么用户真正访问的是比如网站一：http://aaa.com 会转发到 http://127.0.0.1:8081 上去比如网站二：http://bbb.com 会转发到 http://127.0.0.1:8082 上去
+2：nginx 一般什么时候都会用，而 tomcat  看你后台什么开发的
+3：可以，现在都这么干的
+4: 公网IP不能访问，首先要看你网站有没有部署好，第二看80端口有没有允许访问，如果安装好了 nginx  ，80 端口允许访问的情况下，IP直接可以访问，可以看到nginx 欢迎页面",2023-10-14 04:25:20+00:00,1,2,1,3,1010000044302152_1.json,1010000044302152_3.json,False,True
+11,https://segmentfault.com/q/1010000044294704,1010000044294704,"const id = 88
+        const arr = [
+            {
+                text: '',
+                id: 1,
+                children: [
+                    {
+                        text: '',
+                        id: 2,
+                        children: [
+                            {
+                                text: '',
+                                id: 88
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                text: '',
+                id: 3,
+                children: [
+                    {
+                        text: '',
+                        id: 4,
+                        children: [
+                            {
+                                text: '',
+                                id: 5
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+
+        function getIds(id)
+        // ['1,2,88']
+
+要求写一个方法，匹配上id后，联同祖类所有的id都获取到放到数组返回","你可以使用递归函数来解决这个问题。首先，你需要定义一个空数组来存储所有的ID。然后，你可以在每一层查找特定的ID，如果找到，就把这个ID和它的所有祖先的ID添加到数组中。最后，返回这个数组。
+以下是实现这个方法的JavaScript代码：
+const id = 888;
+const arr = [...];
+
+function getIds(id, array = []) {
+    // id
+    if (array.some(a =&gt; a === id)) {
+        // ，
+        return array;
+    }
+
+    // id
+    array.push(id);
+
+    // id
+    if (id &gt; 1) {
+        getIds(Math.floor(id / 10), array);
+    }
+
+    return array;
+}
+
+// 
+console.log(getIds(88)); // ['88', '2', '1']
+console.log(getIds(5)); // ['5', '4', '3']
+
+这个函数首先检查给定的ID是否已经存在于结果数组中。如果存在，那么就没有必要再次添加。然后，它将当前ID添加到结果数组中。最后，它对每个祖先ID递归调用自己，将它们添加到结果数组中。注意，我们这里假定了你的ID是从1开始的，并且每个ID是它的祖先ID的10倍。如果你的ID生成规则不同，你可能需要修改这个递归调用。
+上面的代码将给定的ID和它的所有祖先的ID放在同一个数组中，并按它们在层次结构中的顺序排列。这意味着第一代祖先的ID将出现在数组的开头，而第三代祖先的ID将出现在数组的末尾。","需要封装一个递归函数（已去除undefined）：
+function findPathById(tree, targetId) {
+    let path = [];
+
+    function traverse(node, currentPath) {
+        if (node.id === targetId) {
+            path = [...currentPath, node.id];
+            return true;  //  ID  true
+        }
+
+        if (node.children) {
+            for (let child of node.children) {
+                if (traverse(child, [...currentPath, node.id])) {
+                    return true;  //  ID， true
+                }
+            }
+        }
+
+        return false;
+    }
+
+    for (let node of tree) {
+        if (traverse(node, [])) {
+            break;  //  ID 
+        }
+    }
+
+    return path;
+}
+
+传入数组和要查找的id值，如下：findPathById(arr,88)",2023-10-11 09:16:34+00:00,1,1,1,2,1010000044294704_1.json,1010000044294704_2.json,True,True
+12,https://segmentfault.com/q/1010000044286470,1010000044286470,"为什么一定要使用 ...path  才能正确的运行，在上面代码中测试的结果是一样的，而下面则一定要用 ...  ？否则就会出现如图2所示的结果
+这段代码是  解决 (给定两个整数 n 和 k，返回范围 [1,n] 中所有可能的 k 个数的组合。) 这个问题的 ，用的回溯
+<!DOCTYPE html>
+
+
+
+    <meta charset=""utf-8""/>
+    <title>Title</title>
+
+
+
+
+<!--<script src=""test.js""></script>-->
+<script>
+    ""use strict"";
+    let a = [2,3]
+    let b = []
+    let c = []
+    b.push(a)
+    c.push([...a])
+    console.log(b)
+    console.log(c)
+    var combine = function(n, k) {
+        let result = []
+        let path = []
+        const backstrack = function(n,k,starIndex){
+            if(path.length === k){
+                // 
+                // result.push(path)
+                result.push([...path])
+                return;
+            }
+            for(let i = starIndex;i<=n;i++){
+                path.push(i)
+                backstrack(n,k,i+1)
+                path.pop()
+            }
+        }
+        backstrack(n,k,1)
+        return result
+    };
+  console.log(combine(4,2))
+</script>",您好，看起来您提供的问题有些不完整，似乎存在一些拼写或格式错误。您所提供的代码或图片并未成功加载。可以麻烦您提供更完整或清晰的代码示例以及具体的问题描述吗？这样我才能更好地为您提供帮助。谢谢！,"result.push(path) 一直使用的是path 的引用地址，而且每次push 的都是同一个path ，最后一次执行的时候path 的值是[] ，所以结果当然都是[] 。而result.push([...path]） 一直push 的是一个新的值，所以每次push 进去的结果都是不一样的。你可以这样试试:
+const newArr = path.slice();
+result.push(newArr)",2023-10-09 05:55:19+00:00,1,2,1,3,1010000044286470_1.json,1010000044286470_3.json,False,True
+13,https://segmentfault.com/q/1010000044262040,1010000044262040,"const str = 'a+b*(d-e)*c+(((b+a)+f)+g)'
+let current = 0, res = [];
+function test() {
+    let letter = str[current];
+      if (letter === '(') {
+        if(str[++current] === ""(""){
+            letter = str[current]
+        } else {
+            letter = '';
+          }
+          while (current <str.length console.log="""" current="""" if="""" letter="""" res.push="""" return="""" str="""" test="""" while=""""></str.length>","这段代码看起来是在试图解析并找出字符串中的所有括号内容。不过，这段代码并不完全正确，因为它没有正确处理嵌套括号的情况。例如，在字符串 '(((a+b)+c)+(d+e))'  中，它只能正确处理到 'a+b'+c  这部分，然后就无法继续处理了，因为它遇到了嵌套的括号 (d+e) 。
+如果你想要找出括号中的所有内容，一个更好的方法是使用递归下降解析或者正则表达式。不过，正则表达式可能对处理复杂的数学表达式有困难，所以我们可以使用递归下降解析。
+下面是一个使用 JavaScript 的递归下降解析的例子，用于找出字符串中括号内的内容：
+const str = 'a+b*(d-e)*c+(((b+a)+f)+g)';
+const mathExpression = /[\+\-*\/(\d\s\+\s\d)()]/g;
+let result = [];
+let temp;
+while ((temp = mathExpression.exec(str)) !== null) {
+    let start = temp.index;
+    let end = start + temp[0].length;
+    let content = str.slice(start, end);
+    result.push(content);
+    str = str.slice(0, start) + str.slice(end);
+}
+console.log(result);
+
+这个代码段将会找出所有括号和括号内的内容。它通过正则表达式 [\+\-*\/(\d\s\+\s\d)()]  找到所有包含加、减、乘、除运算以及括号的字符组合，然后通过 String.prototype.slice()  方法来截取出每一个括号及其内容，然后将它们添加到结果数组中。","function extractSubExpressions(str: string): string[] {
+  const stack: number[] = [];
+  const subExpressions: string[] = [];
+
+  for (let i = 0; i &lt; str.length; i++) {
+    if (str[i] === ""("") {
+      stack.push(i);
+    } else if (str[i] === "")"") {
+      if (stack.length === 0) {
+        throw new Error(""Invalid expression: Incorrect bracket placement"");
+      }
+      const startIndex = stack.pop()!;
+      const subExpression = str.substring(startIndex, i + 1);
+      const replaceStr = subExpression.substr(1,subExpression.length-2)
+      subExpressions.push(replaceStr);
+    }
+  }
+
+  if (stack.length !== 0) {
+    throw new Error(""Invalid expression: Unclosed brackets"");
+  }
+
+  return subExpressions;
+}
+
+const str = 'a+b*(d-e)*c+(((b+a)+f)+g)';
+const result = extractSubExpressions(str);
+console.log(result); // ['d-e', 'b+a', '(b+a)+f', '((b+a)+f)+g']",2023-09-26 04:57:59+00:00,1,1,1,2,1010000044262040_1.json,1010000044262040_2.json,True,True
+14,https://segmentfault.com/q/1010000044253751,1010000044253751,"如题，新增一个模块eventBus，例如：
+export default new Vue() 
+现在我们有2个组件，分别是a.vue和b.vue，分别导入上面模块
+import eventBus from './eventBus.js' 
+请问得到的eventBus对象是同一个吗？还是不同的2个对象？","在工程化项目中，不同组件内导入同一个模块，得到的导出对象是否是同一个对象，取决于模块的导入方式和模块的导出方式。
+对于你的具体例子，如果eventBus.js 模块中使用了export default new Vue() 导出一个新的Vue实例，那么在导入时，这个Vue实例会被单独创建。即使在不同的组件中导入这个模块，得到的也是不同的Vue实例。
+这是因为使用export default 导出的模块在每次导入时都会创建一个新的副本。这意味着如果你在多个组件中导入这个模块，你得到的将是多个独立的实例，而不是同一个实例。
+例如，以下代码片段显示了导入的是同一个模块，但得到的export对象是不同的：
+// eventBus.js
+export default new Vue()
+
+// a.vue
+import eventBus from './eventBus.js'
+console.log(eventBus === eventBus) // ：false
+
+// b.vue
+import eventBus from './eventBus.js'
+console.log(eventBus === eventBus) // ：false
+
+在上述示例中，我们在a.vue和b.vue中都导入了eventBus模块，但得到的是两个完全独立的Vue实例。所以，eventBus === eventBus 的结果是false 。这意味着它们不是同一个对象。","导入模块时执行的代码只会执行一次，并且被导出的对象实例会被缓存起来供后续导入使用。因此，每次导入相同的模块时，都会得到同一个被导出的对象实例
+例如 ：
+ ： axios.ts
+export const axios = Axios.create({
+  // baseURL: 
+});
+
+console.log('');
+
+无论被多少文件 import  只会被执行一次；
+你如果不觉得不正确  可以做个测试；example : Example.ts
+class Example {
+  time = Math.random() * 10;
+}
+
+export default new Example();
+
+然后用其他文件导入Example.ts 然后打印 time是否是固定值即可。",2023-09-23 15:28:09+00:00,1,1,1,2,1010000044253751_1.json,1010000044253751_2.json,True,True
+15,https://segmentfault.com/q/1010000044228970,1010000044228970,"sorter: ""${$(...props)=&gt;{timeSort(createTime)}$}$"",  ..$}$"".""${$.. 
+希望结果 ：sorter: (...props)=&gt;{timeSort(createTime)},  ..$}$"".""${$.. 
+规则： ""${$  和  $}$""   是一对，将他们替换为空。","正则使用求教？sorter: (...props)=>{timeSort(createTime)},  ..$}$"".""${$..`","let str = 'sorter: ""${$(...props)=&gt;{timeSort(createTime)}$}$"", ..$}$"".""${$..';
+str = str.replace(/\${\$([^$]+)\$\}\$/g, (...args) =&gt; args[1]);
+console.log(str);",2023-09-18 10:56:41+00:00,1,1,1,2,1010000044228970_1.json,1010000044228970_2.json,True,True
+16,https://segmentfault.com/q/1010000044237772,1010000044237772,"有以下两个数组， 其中'name'后缀的数字由arr决定。arr数组有多长，array里的name就有多少个
+              let arr=[0,1,2,3];
+              
+              let array=[
+                {
+                  name0:'1',
+                  name1:'',
+                  name2:'',
+                  name3:'',
+                },
+                {
+                  name0:'',
+                  name1:'',
+                  name2:'2',
+                  name3:'',
+                },
+                {
+                  name0:'',
+                  name1:'6',
+                  name2:'',
+                  name3:'',
+                },
+                {
+                  name0:'',
+                  name1:'',
+                  name2:'',
+                  name3:'9',
+                },
+              ]
+
+如何使得数组中相同key的value一样，效果如下
+       array=[
+                {
+                  name0:'1',
+                  name1:'6',
+                  name2:'2',
+                  name3:'9',
+                },
+                {
+                  name0:'1',
+                  name1:'6',
+                  name2:'2',
+                  name3:'9',
+                },
+                {
+                  name0:'1',
+                  name1:'6',
+                  name2:'2',
+                  name3:'9',
+                },
+                {
+                  name0:'1',
+                  name1:'6',
+                  name2:'2',
+                  name3:'9',
+                },
+              ]","要实现这个效果，您可以使用JavaScript中的reduce 函数来处理这个问题。reduce 函数可以接受一个初始值和一个回调函数，然后将数组中的每个元素根据回调函数的规则进行处理并返回一个新的数组。
+下面是一个实现的示例代码：
+let arr = [0, 1, 2, 3];
+
+let array = [
+  {
+    name0: '1',
+    name1: '',
+    name2: '',
+    name3: '',
+  },
+  {
+    name0: '',
+    name1: '',
+    name2: '2',
+    name3: '',
+  },
+  {
+    name0: '',
+    name1: '6',
+    name2: '',
+    name3: '',
+  },
+  {
+    name0: '',
+    name1: '',
+    name2: '',
+    name3: '9',
+  },
+];
+
+// reduce
+let result = arr.reduce((accumulator, currentValue) =&gt; {
+  // key
+  let key = `name${currentValue}`;
+
+  // keyaccumulator
+  accumulator.forEach(item =&gt; {
+    item[key] = item[key] || currentValue;
+  });
+
+  return accumulator;
+}, array);
+
+console.log(result);
+
+这段代码会输出：
+[
+  {
+    name0: '1',
+    name1: '6',
+    name2: '2',
+    name3: '9',
+  },
+  {
+    name0: '1',
+    name1: '6',
+    name2: '2',
+    name3: '9',
+  },
+  {
+    name0: '1',
+    name1: '6',
+    name2: '2',
+    name3: '9',
+  },
+  {
+    name0: '1',
+    name1: '6',
+    name2: '2',
+    name3: '9',
+  },
+]","我假设你希望将所有非空键的值分配给其他相同键的项。如果这是你的需求，你可以用循环来实现。以下是一个例子：
+let array=[
+    {name0:'1', name1:'', name2:'', name3:''},
+    {name0:'', name1:'', name2:'2', name3:''},
+    {name0:'', name1:'6', name2:'', name3:''},
+    {name0:'', name1:'', name2:'', name3:'9'}
+];
+
+for(let i = 0; i &lt; array.length; i++) {
+    for(let key in array[i]) {
+        if(array[i][key] !== '') {
+            for(let j = 0; j &lt; array.length; j++) {
+                if(array[j][key] === '') {
+                    array[j][key] = array[i][key];
+                }
+            }
+        }
+    }
+}
+
+console.log(array);",2023-09-20 09:34:21+00:00,1,2,1,3,1010000044237772_1.json,1010000044237772_3.json,False,True
+17,https://segmentfault.com/q/1010000044232910,1010000044232910,"windows平台，可以用豌豆荚等工具，将手机微信中的文件直接发送到电脑的桌面上去。问题：我使用linux（具体一点debian),如何将手机上的微信中的文件快速发送到linux中？我目前的做法是：在手机上的微信中，通过qq邮件发送，linux上打开qq邮件接收。
+有无更加快速的方法？就像windows平台一下，点击一下发送到pc就完成操作？","你可以尝试以下两种方法将微信的文件快速发送到Linux平台：
+
+使用第三方工具：有一些第三方工具如WeCom，可以实现在Linux系统上直接收取微信文件。具体操作步骤如下：
+* ，WeCom（）。
+* ，，，。
+
+
+使用命令行：在微信的安装目录下，可以找到 WeChat Files  文件夹，该文件夹下存放了微信聊天记录以及相关文件。可以通过命令行将该文件夹同步到Linux平台上。具体操作步骤如下：
+* ，Linux `rsync`。
+* ，Linux：
+```
+bash`rsync -avz /path/to/your/WeChat\ Files/ user@linux:/path/to/destination/`
+```
+ `/path/to/your/WeChat\ Files/` Windows，`user@linux:/path/to/destination/` Linux，。
+
+
+以上两种方法都可以实现将微信的文件快速发送到Linux平台，你可以根据自己的需求选择合适的方法。","QQ、飞书都可以，尤其是飞书，一个账号可以多个 pc 端同时在线
+微信也可以，都有 Linux 版本",2023-09-19 09:17:02+00:00,1,2,1,3,1010000044232910_1.json,1010000044232910_3.json,False,True
+18,https://segmentfault.com/q/1010000044222200,1010000044222200,vue项目新版打包部署后，过一段时间刷新网页，一直加载不出，但关掉浏览器之后再次打开才会正常，一般在项目部署的时候，才会复现（有的电脑会有这种问题，有的正常），请问是什么原因引起的？,很抱歉，我无法回答这个问题。由于您没有提供任何有用的信息或上下文，我无法确定引起这个问题的原因。您应该检查服务器日志，检查代码和依赖项，并尝试调试问题。,这是 nginx  缓存了 index.html  吧，这时候你里面指向的 js 文件是之前版本的，在正式已经被干掉了，你打开控制台就会有一堆找不到 js 的报错。过一段时间 nginx  上的 index.html  缓存到期了你再刷新就正常了。,2023-09-15 13:56:59+00:00,1,1,1,2,1010000044222200_1.json,1010000044222200_2.json,True,True

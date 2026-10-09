@@ -1,0 +1,3178 @@
+﻿sample_id,sample_order,random_seed,source_row_number,questionURL,ansID,is_ai_answer,question_title,question_text,question_text_source,answer_text
+V001,1,233,5622,https://segmentfault.com/q/1010000044272788,3,0,请问elementui内el-select中的on-input是什么?,"在el-pagination分页组件中,Size子组件渲染函数中使用了el-select,该select中使用了on-input这一属性,但是el-select源码中并没有看到on-input这一prop,请问on-input是什么?el-pagination中的el-selecthttps://github.com/ElemeFE/element/blob/dev/packages/pagination/src/pagination.jshttps://github.com/ElemeFE/element/blob/dev/packages/select/src/select.vue",content_full_text_question,楼上说的对，这是 jsx语法
+V002,2,233,5176,https://segmentfault.com/q/1010000044321958,3,0,使用http-server库开启的服务器能否配置反向代理 ？,如题：我前端项目是vue-cli搭建的，开发完成后，打包生成dist目录后，我想使用http-server库给打包后dist目录开启一个服务器来测试下，由于请求后端接口需要服务器做为反向代理来避免跨域问题，现在http-server不知如何配置反向代理地址？我有配置2个规则需要配置，该如何做呢？求大神指点下，我不想使用nginx,content_full_text_question,"安装 http-proxy-middleware中间件,参考如下代码实现即可"
+V003,3,233,1430,https://segmentfault.com/q/1010000044294266,1,1,在set了useState之后，如何保证代码在由set引发的useEffect之后执行?,"有父子两个组件 父子都有一个数组 父组件的数组list更新, 子组件的数组tableData会跟着更新,并显示在表格上. 现在有个新增的按钮, 要求在新增时 先更新一下表格 再插入新的一行. 但是更新表格是在父组件请求,子组件通过useEffect跟着更新,导致新增时插入的一行被覆盖了(useEffect更新的逻辑比插入逻辑晚导致被覆盖),要怎么处理.
+// 
+const Father = () =&gt; {
+    const [list, setList] = useState([])
+
+    const getListData = async () =&gt; {
+        // list
+        const res = await getList().catch(() =&gt; {})
+        setList(res.data)
+    }
+
+    return (<son getlistdata=""{getListData}"" list=""{list}""></son>)
+}
+
+// 
+const Son = ({list, getListData}) =&gt; {
+    const [tableData, setTableData] = useState([])
+    //  
+    useEffect(() =&gt; {
+        setTableData(list)
+    }, [list])
+
+    // 
+    const onAdd = async () =&gt; {
+        // list  useEffect tableData
+        await getListData()
+        // () useEffect  
+        setTableData([{}, ...tableData])
+    }
+
+    return (
+        <div>
+            <table datasource=""{tableData}""></table>
+            <button onclick=""{onAdd}""></button>
+        </div>
+    )
+}
+
+一个办法是把新增一行的逻辑移到useEffect处,加上判断来执行. 但明显这么写很不友好.",content_full_text_question,"你可以通过将更新表格数据的操作放在 useEffect  内部来解决这个问题。这样的话，当表格数据更新后，新增的行也会被正确显示出来。以下是你可以尝试的修改后的代码：
+父组件代码不变：
+// 
+const Father = () =&gt; {
+ const [list, setList] = useState([]);
+
+ const getListData = async () =&gt; {
+ // list
+ const res = await getList().catch(() =&gt; {});
+ setList(res.data);
+ };
+
+ return (<son getlistdata=""{getListData}"" list=""{list}""></son>);
+};
+
+子组件的代码如下：
+// 
+const Son = ({list, getListData}) =&gt; {
+ const [tableData, setTableData] = useState([]);
+
+ //  
+ useEffect(() =&gt; {
+ setTableData(list);
+ }, [list]);
+
+ // 
+ const onAdd = async () =&gt; {
+ // list  useEffect tableData
+ await getListData();
+ };
+
+ useEffect(() =&gt; {
+ // ，，
+ const newTableData = [...tableData, {}];
+ setTableData(newTableData);
+ }, []);  // ，useEffect，onAdd
+
+ return (
+ <div>
+ <table datasource=""{tableData}""></table>
+ <button onclick=""{onAdd}""></button>
+ </div>
+ );
+};
+
+在这个修改后的代码中，新增的数据是通过 useEffect  插入的，而不是在 onAdd  函数中插入的。这样就保证了在 useEffect  更新表格数据后，新增的行会被正确显示出来。注意在 useEffect  中我们使用的是 [tableData] ，这样每次 tableData  更新时，useEffect  就会执行。在 useEffect  中我们获取新的数据并将新的空行添加进去，然后设置新的 tableData 。"
+V004,4,233,4327,https://segmentfault.com/q/1010000044379508,5,0,有种效果用css怎么实现？,如上图红圈中布局，怎么实现1：如果三个都存在就如这样显示。2：如果“开卡建档”不存在就这样显示。3：如果“门诊充值”不存在就这样显示。4：如果“缴费”不存就这样显示。5：如果“门诊充值”和“缴费”都不存在就这样显示。方位不错就行，宽度不一定按画的。这样画是为了省劲儿。,content_full_text_question,最费时的方法，这几种情况分别判断写不同的样式
+V005,5,233,1895,https://segmentfault.com/q/1010000044608893,3,0,如何解决移动端页面出现滑动条和空白条问题？,"为什么移动端设置了宽度为430px，且所有的内容的宽度也都在430px以内，还是会出现手机端左右滑动条？且还会出现右边有一长条竖着的空白条无法删除。网址：www.ugug.com
+希望能够将这个竖条以及横向左右滑动条删除",content_full_text_question,一个是楼上的图片溢出，最关键的是，容器左侧设置的margin-left。你把整个footer设置overflow:hidden的话，就看不见白边了。
+V006,6,233,3986,https://segmentfault.com/q/1010000044416297,1,0,jsp中await特性使用？,"背景:一个老项目。jsp写的，逻辑修改后需要使用到await的特性也就是希望阻塞js执行我想的是直接在js代码中:""await 异步函数()""然后执行后续的登录逻辑啥的，这个是可以实现的吗，我在nodejs中使用ejs模板进行测试发现没问题，但是不太了解jsp，希望得到解答",content_full_text_question,引入babel 和polyfill ，具体可以看看这个
+V007,7,233,4538,https://segmentfault.com/q/1010000044369444,3,0,怎么优化退差价时需要执行大量 SQL 的情况？,"假设有以下情况，有一个虚拟商品A，订阅价格 100 元/月，
+按照规则，如果商品降价，则系统需要自动退还本月差价，
+退差价的逻辑是，将本月的付款退款，然后重新按新的价格扣款，
+那么，假设此时有 100 个用户订阅了此商品，商品降价一次，则需要分别执行退款和重新扣除的sql，大约 300 条sql来处理订阅者的退款数据，执行 300 条 SQL 需要耗费大量时间
+有没有办法优化这种情况？",content_full_text_question,"这个理论对数据库压力不会特别大,如果真的特别大,你可以选择弄个定时任务,每天晚上业务低峰执行,并且批量操作,这样可以减少数据库与服务器的压力"
+V008,8,233,1677,https://segmentfault.com/q/1010000044230019,1,1,bat脚本，使用中文进行注释，连续注释现行，运行时就乱码，什么原因？,"如题，我有一个bat脚本，这个脚本的内容如下：
+::total，cmd
+::
+
+@echo off
+set srcDir=%~s1
+
+:: my script is here
+
+echo.
+pause
+
+如👆，这个脚本开始位置有连续现行注释，这个脚本在双击运行时，或者在cmd窗口调用时，会出现如下提示：
+但如果我把开头的两行注释中间在插入一个空行，改成如下样子：
+::total，cmd
+
+::
+
+@echo off
+set srcDir=%~s1
+
+:: my script is here
+
+echo.
+pause
+
+如👆的脚本再运行时，就正常了，如👇。我尝试也发现，如果把第一行的注释后面加一个空格，也可以让程序正常（消除乱码）
+好头大啊，为什么注释不能放一起，要隔开放？
+我的bat文档以utf8编码保存的，如👇：
+我的cmd窗口页面是 65001 和编码，如👇:
+求有知道的解惑。",content_full_text_question,"这个问题的原因是Windows的批处理脚本在解析注释时，如果发现一个换行符，就会停止注释当前行的内容，并开始注释下一行的内容。所以，如果你在注释中间插入一个换行符，批处理就会认为你取消了之前的注释，开始注释下一行。
+然而，在批处理中，注释符号 ::  后面不能直接跟空格，否则批处理会认为你取消了之前的注释，开始注释下一行。所以，如果你想让批处理认为你取消了之前的注释，并在当前行继续注释，你可以使用 ::  符号后面跟一个空格的方式。
+此外，Windows的批处理脚本默认使用的是 GBK 编码，如果你保存的文件是 UTF-8 编码，可能会导致在某些情况下出现乱码问题。建议使用 UTF-8 编码保存文件，或者在运行批处理脚本时指定正确的编码格式。"
+V009,9,233,684,https://segmentfault.com/q/1010000044455468,1,1,"在 wsl 中启动容器实例,相关资源默认存储在什么地方?","目前在 window 系统下使用了 wsl2,使用了默认的发行版 Ubuntu。然后安装了 docker desktop,并集成了 Ubuntu。然后在 Ubuntu 中启用了多个容器实例,这个时候发现 C 盘的磁盘容量几乎没有了。
+请问一下像发行版 Ubuntu 系统中的内容是保存在什么地方,还有对于容器使用的镜像和容器实例内使用的资源是保存到什么地方?",content_full_text_question,"在WSL中启动容器实例，相关资源默认存储在Windows文件系统的DockerDesktopApp/DockerDesktop/WSL2转发目录。
+你可以在WSL2下运行以下命令查看Docker Desktop配置信息：
+docker desktop --version
+
+该命令会显示Docker Desktop的配置信息，包括WSL2转发目录的路径。
+对于容器使用的镜像和容器实例内使用的资源，它们会被保存在Docker Desktop的WSL2转发目录中。这个目录通常位于Windows文件系统的C:\Users\YourUserName\AppData\Local\DockerDesktopApp\DockerDesktop\WSL2 下。
+如果你发现C盘的磁盘容量几乎没有了，可能是因为这些文件占用了大量的磁盘空间。你可以通过清理Docker的镜像、容器和卷来释放一些磁盘空间。你也可以尝试将Docker Desktop的WSL2转发目录更改到其他磁盘分区，以扩展可用磁盘空间。"
+V010,10,233,840,https://segmentfault.com/q/1010000044427970,1,1,如何用纯样式实现CSS的n%3颜色交替效果?,"<div class=""c"">
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+  </div>
+
+.c {
+  --color1: #fff;
+  --color2: #da3838;
+  --color3: rgb(49, 196, 23);
+  p {
+      ...
+  }
+}
+
+我希望 p:nth-child(n%3)  对应 --color(n%3) , 能否用纯css样式实现?
+
+补充：是n%3 ,不是3n 
+p:nth-child(1)  --&gt;  --color1
+p:nth-child(2)  --&gt;  --color2
+p:nth-child(3)  --&gt;  --color3
+p:nth-child(4)  --&gt;  --color1
+p:nth-child(5)  --&gt;  --color2
+p:nth-child(6)  --&gt;  --color3
+
+...",content_full_text_question,"您可以使用 CSS 的 :nth-child  伪类来实现这个效果，然后使用 CSS 变量来定义不同的颜色。不过在这种情况下，您需要使用 JavaScript 或服务器端脚本来计算并设置正确的颜色。CSS 本身无法确定元素的索引。
+以下是一个简单的例子，这个例子使用 JavaScript 来为元素设置颜色：
+<!DOCTYPE html>
+
+
+
+    <style>
+        .c {
+            --color1: #fff;
+            --color2: #da3838;
+            --color3: rgb(49, 196, 23);
+        }
+        .c p {
+            background-color: var(--color1);
+        }
+    </style>
+
+
+    <div class=""c"">
+        <p></p>
+        <p></p>
+        <p></p>
+        <p></p>
+        <p></p>
+        <p></p>
+    </div>
+    <script>
+        var colorIndex = 1;
+        var pEls = document.querySelectorAll('.c p');
+        for (var i = 0; i < pEls.length; i++) {
+            if (i % 3 === 0) {
+                pEls[i].style.backgroundColor = 'rgb(' + (Math.floor(i / 3) + 1) * 100 + ',0,0)';
+            } else {
+                pEls[i].style.backgroundColor = 'rgb(0,' + (Math.floor(i / 3) + 1) * 100 + ',0)';
+            }
+        }
+    </script>
+
+
+
+这个例子中的 JavaScript 部分会将颜色交替应用于每三个元素。当然，这个示例只使用了简单的红色和绿色，您可以根据需要更改颜色。"
+V011,11,233,2208,https://segmentfault.com/q/1010000044577324,4,0,css中的用户代理样式表和注册样式表是什么?,"我写了个最简单的ul,li。默认的样式应该是li的前面有个实心圆的，但是浏览器打开并没有出现，然后我用开发者工具检查了下它，发现有个注入样式表和用户代理样式表覆盖了我的样式。于是我上网查了下，这是我自己的迷糊理解：用户代理样式表是浏览器自带的，doctype也写了，目前我也找不到它在哪里就代入了，注入样式表可能是我的某个浏览器插件影响了页面，但是我关掉了所有的插件，还是没有解决。于是，我尝试给ul使用id选择器，想着权重会高一点，但是还是被覆盖了，然后我又加了!important，还是无济于事。下图是加了id选择器之后的调试工具显示的页面。
+我的问题如下：1.用户代理样式表是什么？可以关掉吗？2.注入样式表是什么，怎么关掉？3.动态样式的优先级比!important还要高吗？4.怎么来的莫名其妙的继承，明明没有写啊，另外这里的继承是什么意思？5.为什么这里的#list的id权重不足以覆盖掉注入样式表里的ul元素权重",content_full_text_question,"根据回答的整理：问题1：用户代理样式表是由浏览器决定的默认样式问题2：注入的样式表是由浏览器的拓展脚本导致的，经过再一次排查之后，发现是一个名为epub reader的脚本导致的问题3：有可能，注入样式表可能是通过修改元素的style属性，从而优先级比较高问题4：有li是ul的子元素，所以li中list-style确有可能需要继承ul下的list-style问题5：后来才发现，设置list-style-type和设置list-style-none是不一样的，后者能够覆盖前者
+新问题：在以下的情况下，disc实心圆应该是生效的，也没有被其他样式覆盖，为什么没有显示呢？"
+V012,12,233,1921,https://segmentfault.com/q/1010000044610915,2,0,如何在Vue中使用path模块不报错？,"在vue中使用path模块提示“...resolve is not a function”?我在vue中引入了path模块，使用了 path.resolve(...)函数，代码和浏览器控制台提示如下：
+这些代码我其实是参开了开源项目vue-element-admin，人家的代码也是这么写的，可我写的为什么就是报错？",content_full_text_question,"path  是 Node 内置模块，无法在浏览器里运行、也无法被 polyfill。
+如果你只是想用来解析拼接下相对路径，可以换成 path-browserify  这个模块。
+而你贴的这个项目里它能导入是因为它用的 3.x 低版本的 Webpack，此版本的 Webpack 会自动把部分 Node 内置模块在构建时替换成相应的 shims（像 path  就是替换成 path-browserify ）。但从 4.x 开始只有少部分模块才会被默认自动替换，path  模块已不在此列；从 5.x 开始该特性直接被移除了。但你仍然可以选择向我上面提到的那样自己手动替换，具体哪些内置模块可以这么干，可以看下面的文档：
+https://webpack.js.org/configuration/resolve/#resolvefallback"
+V013,13,233,5712,https://segmentfault.com/q/1010000044276658,2,0,安装扩展swoole失败，怎么处理这个？,"clarations -std=c++11 -c /tmp/swoole-4.8.6/src/protocol/websocket.cc -fPIC -DPIC -o src/protocol/.libs/websocket.o
+Assembler messages:
+Error: can't open /tmp/ccz3gtNM.s for reading: No such file or directory
+In file included from /tmp/swoole-4.8.6/src/protocol/ssl.cc:19:0:
+/tmp/swoole-4.8.6/include/swoole_socket.h:34:27: fatal error: swoole_buffer.h: No such file or directory
+compilation terminated.
+make: *** [src/protocol/socks5.lo] Error 1
+make: *** Waiting for unfinished jobs....
+In file included from /tmp/swoole-4.8.6/src/protocol/websocket.cc:17:0:
+/tmp/swoole-4.8.6/include/swoole.h:134:27: fatal error: swoole_config.h: No such file or directory
+compilation terminated.
+make: *** [src/protocol/ssl.lo] Error 1
+make: *** [src/protocol/websocket.lo] Error 1
+mkdir src/reactor/.libs
+g++ -DENABLE_PHP_SWOOLE -I. -I/tmp/swoole-4.8.6 -DPHP_ATOM_INC -I/tmp/swoole-4.8.6/include -I/tmp/swoole-4.8.6/main -I/tmp/swoole-4.8.6 -I/usr/local/php-7.4/include/php -I/usr/local/php-7.4/include/
+php/main -I/usr/local/php-7.4/include/php/TSRM -I/usr/local/php-7.4/include/php/Zend -I/usr/local/php-7.4/include/php/ext -I/usr/local/php-7.4/include/php/ext/date/lib -I/tmp/swoole-4.8.6 -I/tmp/swoo
+le-4.8.6/include -I/tmp/swoole-4.8.6/ext-src -I/tmp/swoole-4.8.6/thirdparty -I/tmp/swoole-4.8.6/thirdparty/hiredis -DHAVE_CONFIG_H -g -O2 -Wall -Wno-unused-function -Wno-deprecated -Wno-deprecated-de
+clarations -std=c++11 -c /tmp/swoole-4.8.6/src/reactor/base.cc -fPIC -DPIC -o src/reactor/.libs/base.o
+/tmp/swoole-4.8.6/src/reactor/base.cc:17:20: fatal error: swoole.h: No such file or directory
+#include ""swoole.h""
+^
+compilation terminated.
+make: *** [src/reactor/base.lo] Error 1
+/tmp/swoole-4.8.6/libtool: line 1283: src/reactor/epoll.loT: No such file or directory
+mkdir src/reactor/.libs
+mkdir: cannot create directory 'src/reactor/.libs': No such file or directory
+make: *** [src/reactor/epoll.lo] Error 1
+Assembler messages:
+Fatal error: can't create src/protocol/.libs/mime_type.o: No such file or directory
+make: *** [src/protocol/mime_type.lo] Error 1
+Assembler messages:
+Fatal error: can't create src/protocol/.libs/http.o: No such file or directory
+make: *** [src/protocol/http.lo] Error 1
+Assembler messages:
+Fatal error: can't create src/protocol/.libs/redis.o: No such file or directory
+make: *** [src/protocol/redis.lo] Error 1
+make: getcwd: No such file or directory
+make: *** No rule to make target `install'. Stop.
+mv: cannot stat '/usr/local/php-7.4/lib/php/extensions/no-debug-non-zts-20190902/swoole.so': No such file or directory",content_full_text_question,这个问题已经有解决了，题主是有在任务计划加了每分钟清除临时文件的原因。安装的临时文件被自动删除了，无法正常安装。
+V014,14,233,5899,https://segmentfault.com/q/1010000044261755,4,0,使用 window.btoa()加密文件，并且把文件名字当作url打开文件，如何处理文件名中的空格问题？,"使用 window.btoa() 对文件名字进行加密处理，处理成功后放在URL上打开文件，如果文件名字含有空格会打不开文件（空格会含有的），这个空格如何处理？
+解决了 谢谢大家",content_full_text_question,"不是很理解你说的因为文件名有空格，即使因为你文件名有空格，经过 base64 处理后，空格也会编码成其他的字符呐，而不是原本的空格。
+不过，base64 后确实存在一些特别的字符，对于 URL 不友好，比如：+ 、/ ，其中 +  在，过去的标准中，是可以被转为空格的（RFC 3986 中为 %20），而 /  则是路径分隔符。
+主要问题焦点在于 +  的话，那可能就要看后端对于这个的处理，有可能能是后端直接处理原始字符，也可能 web 服务器处理过，那就有可能是可以正确解析的，但是也有例外情况，就是后端没有处理，把代表空格的 +  ，直接当成 +  处理了，这种情况下，也应该是在 base64 解码的时候就应该出现异常。
+当然，还有一种常见的作法，urlsafe base64  这种编码规则，会把编码后的 base64 部分非 URL 友好的字符替换为 URL 友好的，其中会把 +  => - 、/  => _ 、移除 = 。这样在解码前再做反向操作即可。"
+V015,15,233,119,https://segmentfault.com/q/1010000044596424,1,1,如何统计转换列转数据?,"我有一个比较大的dfdate    type2024-01-01    12024-01-01    22024-01-01    12024-01-02    32024-01-02    22024-01-02    32024-01-02    12024-01-02    12024-01-03    12024-01-03    42024-01-03    22024-01-03    5...
+如何恰当地完成如下的统计转换date    type1    type2    type3    type4    type52024-01-01    2    1    0    0    02024-01-02    2    1    2    0    02024-01-03    1    0    1    1    1...
+谢谢高人指定。",content_full_text_question,"为了完成这个任务，你可以使用Pandas库中的get_dummies() 函数，该函数可以将分类变量转换为虚拟变量（也称为独热编码）。以下是一个示例代码：
+import pandas as pd
+
+# 
+data = {
+    'date': ['2024-01-01', '2024-01-01', '2024-01-01', '2024-01-02', '2024-01-02', '2024-01-02', '2024-01-02', '2024-01-02', '2024-01-03', '2024-01-03', '2024-01-03', '2024-01-03'],
+    'type': [1, 2, 1, 3, 2, 3, 1, 1, 1, 1, 4, 2, 5]
+}
+
+df = pd.DataFrame(data)
+
+# get_dummies()
+df_dummies = pd.get_dummies(df, columns=['type'])
+
+# 
+print(df_dummies)
+
+输出结果如下：
+css `date  type_1  type_2  type_3  type_4  type_5
+0   2024-01-01      1       1       0       0       0
+1   2024-01-01      1       0       0       0       0
+2   2024-01-01      1       1       0       0       0
+3   2024-01-02      0       1       1       0       0
+4   2024-01-02      0       1       1       0       0
+5   2024-01-02      0       1       1       0       0
+6   2024-01-02      1       1       1       0       0
+7   2024-01-02      1       1       1       0       0
+8   2024-01-03      1       0       1       1       1`
+
+这样，你就可以得到按日期和类型统计的虚拟变量矩阵。你可以使用groupby() 和sum() 函数来进一步处理这些数据，例如计算每天每种类型的数量。"
+V016,16,233,632,https://segmentfault.com/q/1010000044471138,1,1,如何比较Kaggle上late submission与leaderboard的分数？,"kaggle上late submission获得的分数药怎么跟leaderboard的分数比较？
+下面是leaderboard的分数，该用什么分数跟什么分数比？
+搜过，没有解答",content_full_text_question,"在Kaggle比赛中，比较Late Submission与Leaderboard的分数通常需要按照以下步骤进行：
+
+
+查看Late Submission的分数：首先，你需要查看你的Late Submission的分数。这个分数是你提交的最后模型在验证集上的表现。
+
+查看Leaderboard的分数：接下来，你需要查看Kaggle的Leaderboard。这个分数是所有提交的模型在测试集上的平均表现。
+
+比较分数：比较这两个分数通常没有直接的意义，因为它们是在不同的数据集上评估的。但是，你可以通过以下方式来理解你的模型在比赛中的表现：
+
+* Late SubmissionLeaderboard，。
+* Late SubmissionLeaderboard，。
+
+
+需要注意的是，Late Submission的分数只是你最后一次提交的模型的表现，而Leaderboard的分数是所有提交的模型在测试集上的平均表现。因此，仅仅通过比较这两个分数来判断模型的优劣是不准确的。你应该同时关注其他提交的模型在测试集上的表现，以及你的模型在验证集上的历史表现，来更全面地评估你的模型在比赛中的性能。"
+V017,17,233,5574,https://segmentfault.com/q/1010000044290198,2,0,格式化json，发现格式化前和后不一样？,"例子：`{
+""total"": 12,
+""rows"": [
+
+    {
+        ""createBy"": null,
+        ""createTime"": ""2023-10-10 11:33:15"",
+        ""updateBy"": null,
+        ""updateTime"": ""2023-10-10 11:33:14"",
+        ""remark"": null,
+        ""id"": 9,
+        ""liquidName"": ""2#MBR"",
+        ""liquidBoxno"": ""xxx"",
+        ""liquidMonitorId"": 273003152665484863,
+        ""liquidWarningValue"": ""0""
+    },
+    {
+        ""createBy"": null,
+        ""createTime"": ""2023-10-10 11:32:03"",
+        ""updateBy"": null,
+        ""updateTime"": ""2023-10-10 11:32:03"",
+        ""remark"": null,
+        ""id"": 8,
+        ""liquidName"": ""1#MBR"",
+        ""liquidBoxno"": ""xxx"",
+        ""liquidMonitorId"": 273003152665484865,
+        ""liquidWarningValue"": ""0""
+    }
+],
+""code"": 200,
+""msg"": """"
+
+}`看图
+这也没超出什么位数吧 看了下long的最大是19位 这个是18位 再者说 这json解析没有位数限制吧 不懂
+long的长度",content_full_text_question,"在js中number类型有个最大安全值，为9007199254740992，是2的53次方，可以使用Number.MAX_SAFE_INTEGER获取，如果超过这个值，会出现不精确的问题
+后台返回的可能没问题，但是在前台展示，走前台的逻辑，可能就会改变"
+V018,18,233,1958,https://segmentfault.com/q/1010000044607588,2,0,ts 类型推断疑惑？,"function setDictionary<t>(
+  data: T,
+  label: keyof T,
+  dictionaryOptions: { [key in keyof T]: { [key: string | number]: any }[] }
+) {
+  const options = dictionaryOptions[label];
+}
+</t>
+
+
+options  怎么会是这个类型？应当是{ [key: string | number]: any }[]  才对啊。是哪里出了问题？如何解决呢？
+    ""vue-tsc"": ""^1.8.27""",content_full_text_question,"看了下如果这里是一个精确类型就能推导出来
+type Data = { name: string, age: string }
+
+function setDictionary(
+    data: Data,
+    label: keyof Data,
+    dictionaryOptions: { [key in keyof Data]: { [key: string | number]: any }[] }
+) {
+    const options = dictionaryOptions[label];
+}
+
+
+但如果是泛型就不行，不知道是刻意没有处理这种情况还是 vscode 插件的问题"
+V019,19,233,4987,https://segmentfault.com/q/1010000044336404,1,0,腾讯地图，显示地名太多，怎么设置？,如图，需要显示地名，但是太密太多了，怎么设置显示少一点？设置zoom不行，会到一个市的视角，就想目前这个样子的视角去看，但是地名太多了,content_full_text_question,使用定制地图样式：腾讯地图允许你自定义地图的样式，包括地名的显示方式。你可以创建自定义地图样式，以控制哪些地名显示，哪些不显示，以及它们的显示样式。这可以通过腾讯地图的开发者工具来实现。根据你的需求，可以减少地名的显示数量，以提高地图的可读性。
+V020,20,233,5804,https://segmentfault.com/q/1010000044267909,1,0,vue/uniapp中，关于数组push的问题？,"正常的push数组，退出这个页面后，再进去(前后没超过10秒吧)，再push(同样的方法)，也能打印的出来，但是实际上就是没push进去。watch也没反应，也不是watch的问题，因为watch关了或watch监听以外的数组都没有push进去。
+把数组打印在页面里，第一次正常显示，第二次如上所述后，啥都没显示，请问下大神们该怎么解决这个问题？环境是在微信小程序里
+小弟在这里先感谢各位大神们，感激不尽，祝大神们发财祝大神们取漂亮老婆
+附代码，buleFound()这个方法放在onload
+buleFound() {
+  let that = this
+  uni.onBluetoothDeviceFound((devices) =&gt; {
+    devices.devices.forEach(item =&gt; {
+    if(item.localName || item.name){
+      console.log('item',item)
+      if(item.localName &amp;&amp; (item.localName).search(""YiChairSmart"") != -1){
+
+      if (item.advertisData) {
+          //advertisDatamac
+          let buleMac = this.ab2hex(item.advertisData);
+          that.chairBuleMac = buleMac.substring(buleMac.length - 12);
+
+      }
+      this.deviceList.push({buleMac:item.buleMac?item.buleMac:that.chairBuleMac,localName:item.localName,nickName:'',deviceId:item.deviceId,bindLoading:false})
+      console.log('this.deviceList',this.deviceList)
+      //this.deviceListpush，
+      }
+    });
+  })
+
+},",content_full_text_question,"正常的push数组，退出这个页面后，再进去(前后没超过10秒吧)，再push(同样的方法)，也能打印的出来，但是实际上就是没push进去。
+按照这个描述来看，应该是有一个地方的业务代码修改了源数据，所以你在log里面能看到，但是实际上没有。你尝试展开log快照看看是否还有对应的数据在数组中。或者尝试在一个新页面里面进行同样的操作看看是否能够复现这样的情况。
+当然最好是能够提供一部分的业务代码这样我们才能回复更有价值的回答。不过如果是修改了源数据这样的情况，很有可能没办法在脱敏后的代码里面体现。"
+V021,21,233,5838,https://segmentfault.com/q/1010000044265975,3,0,ts 提示在赋值前使用了变量 startTime 那我要判断startTime是否赋值怎么判断？,"比如
+let startTime: number
+
+然后在循环中判断是否赋值
+if (!startTime) { // ：""startTime""
+    startTime = xxx
+} else {
+    xxx
+}",content_full_text_question,"let startTime;//
+if (typeof startTime !== ""undefined"") {
+  startTime = 1; // 
+} else {
+  // 
+  console.log("""");
+}
+
+或者
+let startTime: number | undefined;
+// ts，undefined
+if (startTime !== undefined) {
+  startTime = 1; // 
+} else {
+  // 
+  console.log("""");
+}"
+V022,22,233,1866,https://segmentfault.com/q/1010000044614594,3,0,谷歌搜索首页里搜索框中的数据列表是在哪里写的？,"谷歌搜索首页里搜索框中的数据列表是在哪里写的，右键检查中的源码中没有看到datalist的踪影
+如果是发请求的话，应该怎么找到？",content_full_text_question,你是问这个东西在对应的源代码？
+V023,23,233,6180,https://segmentfault.com/q/1010000044232251,1,0,请教一下，uniapp项目断网或者连的不是指定的网络？该怎么判断？,我现在有几种可能性：1、断网的情况 2、连接的不是指定的网络，这两张情况都不能访问项目，当用户正在处理的时候，突然出现这两种情况，怎么给他友好提示？当用户没有任何操作的时候，突然断网或者服务挂了或者不是指定的网络，怎么才能给他提示？,content_full_text_question,"断网情况：
+uni.getNetworkType({
+  success: function (res) {
+    console.log(res.networkType);
+    if (res.networkType === 'none') {
+      uni.showToast({
+        title: '，',
+        icon: 'none'
+      });
+    }
+  }
+});
+
+uni.onNetworkStatusChange(function (res) {
+  console.log(res.isConnected);
+  console.log(res.networkType);
+  if (!res.isConnected) {
+    uni.showToast({
+      title: '',
+      icon: 'none'
+    });
+  }
+});
+
+
+服务挂了的情况：
+
+setInterval(() =&gt; {
+  uni.request({
+    url: 'API', 
+    success: (res) =&gt; {
+      console.log(res.data);
+    },
+    fail: (err) =&gt; {
+      console.log('', err);
+      uni.showToast({
+        title: '，',
+        icon: 'none'
+      });
+    }
+  });
+}, ); //30"
+V024,24,233,2343,https://segmentfault.com/q/1010000044565574,1,0,中间的有突出效果是怎么实现的啊CSS?,中间的有突出效果是怎么实现的啊CSS,content_full_text_question,"看你想怎么实现，最简单的做法，在上面覆盖一个白色透明渐变就好。可以用伪元素，比如：
+.progress-bar {
+  position: relative;
+}
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 1rem;
+  background: linear-gradient(to right #fff0, #ffff);
+}
+
+代码没调试，指个大方向。"
+V025,25,233,960,https://segmentfault.com/q/1010000044397991,1,1,层层嵌套的对象，如何拿到最底层的值？,"比如有对象
+a: {
+    b: {
+        c: {
+            d: {
+                f: 123
+            }
+        }
+    }
+}
+
+我只能按照顺序拿到数组['a', 'b', 'c', 'd', 'f']如果想给f赋值，只能
+expression[0][expression[1][expression[2][expression[3][expression[4]....]]]] = 456
+
+如果想要写上面这个表达式的通用函数，要怎么写。",content_full_text_question,"这个问题可以通过使用 JavaScript 中的递归函数来解决。以下是一个可能的解决方案：
+function accessNestedObject(obj, path, value) {
+    let keys = path.split('.');
+    let key = keys[0];
+    if (keys.length &gt; 1) {
+        obj[key] = {};
+        accessNestedObject(obj[key], keys.slice(1).join('.'), value);
+    } else {
+        obj[key] = value;
+    }
+    return obj;
+}
+
+let expression = { a: { b: { c: { d: { f: 123 } } } } };
+accessNestedObject(expression, 'a.b.c.d.f', 456);
+console.log(expression); // { a: { b: { c: { d: { f: 456 } } } } }
+
+这个 accessNestedObject  函数接受三个参数：一个对象，一个包含要访问的属性的路径，以及一个要设置的值。该函数将路径拆分成键的数组，然后逐个访问这些键，并在每个级别创建一个新的对象，如果路径中还有更多的键。当到达最深层的键时，该函数会设置给定的值。然后该函数返回修改后的对象。
+在上面的例子中，我们首先创建了一个名为 expression  的对象，然后使用 accessNestedObject  函数将 f  属性的值设置为 456 。然后我们打印出 expression ，可以看到 f  的值已经被成功更改。"
+V026,26,233,3965,https://segmentfault.com/q/1010000044417730,3,0,怎么解决React useEffect 执行顺序导致设置 loading 状态错误的问题？,"下面的代码，如果 count 连续发生两次变化，那么 loading 的状态就会被错误的提前设置为 false，怎么解决这个问题？
+useEffect(() =&gt; {
+    console.log(""set loading: true"");
+    setLoading(true);
+    const ac = new AbortController();
+    new Promise<void>((resolve, reject) =&gt; {
+      const timer = setTimeout(() =&gt; {
+        console.log(""resolve"");
+        resolve();
+      }, 3000);
+      ac.signal.addEventListener(""abort"", () =&gt; {
+        clearTimeout(timer);
+        reject(""abrted"");
+      });
+    })
+      .then(() =&gt; {
+        setLazyCount(count);
+      })
+      .catch((err) =&gt; {
+        console.log(""error:"", err);
+      })
+      .finally(() =&gt; {
+        console.log(""finally set loading: false"");
+        setLoading(false);
+      });
+
+    return () =&gt; {
+      ac.abort();
+      console.log(""abort"");
+    };
+  }, [count]);</void>
+
+
+
+我尝试过把设置 loading 为true 的代码用 setTimeout 包裹起来，这样可以正确设置 loading，但是，当 Promise 立即完成的时候，顺序就又错误了。
+useEffect(() =&gt; {
+    setTimeout(() =&gt; {
+        console.log(""set loading: true"");
+        setLoading(true);
+    });
+    const ac = new AbortController();
+    new Promise<void>((resolve, reject) =&gt; {
+      const timer = setTimeout(() =&gt; {
+        console.log(""resolve"");
+        resolve();
+// ...</void>
+
+然后把这个部分全部放在 settimeout 中才可以，但是这样写也太别扭了
+useEffect(() =&gt; {
+    const ac = new AbortController();
+    setTimeout(() =&gt; {
+      console.log(""set loading: true"");
+      setLoading(true);
+      new Promise<void>((resolve, reject) =&gt; {
+        const timer = setTimeout(() =&gt; {
+          console.log(""resolve"");
+          resolve();
+        }, 3000);
+        ac.signal.addEventListener(""abort"", () =&gt; {
+          clearTimeout(timer);
+          reject(""abrted"");
+        });
+      })
+        .then(() =&gt; {
+          setLazyCount(count);
+        })
+        .catch((err) =&gt; {
+          console.log(""error:"", err);
+        })
+        .finally(() =&gt; {
+          console.log(""finally set loading: false"");
+          setLoading(false);
+        });
+    });
+
+    return () =&gt; {
+      ac.abort();
+      console.log(""abort"");
+    };
+  }, [count]);</void>
+
+
+在线测试 https://codesandbox.io/p/sandbox/use-effect-loading-fshhvm?fi...",content_full_text_question,"useEffect(() =&gt; {
+  let isActive = true; 
+  console.log(""set loading: true"");
+  setLoading(true);
+
+  const ac = new AbortController();
+  new Promise<void>((resolve, reject) =&gt; {
+    const timer = setTimeout(() =&gt; {
+      console.log(""resolve"");
+      if (isActive) {
+        resolve();
+      }
+    }, 3000);
+    ac.signal.addEventListener(""abort"", () =&gt; {
+      clearTimeout(timer);
+      if (isActive) {
+        reject(""aborted"");
+      }
+    });
+  })
+    .then(() =&gt; {
+      if (isActive) {
+        setLazyCount(count);
+      }
+    })
+    .catch((err) =&gt; {
+      if (isActive) {
+        console.log(""error:"", err);
+      }
+    })
+    .finally(() =&gt; {
+      if (isActive) {
+        console.log(""finally set loading: false"");
+        setLoading(false);
+      }
+    });
+
+  return () =&gt; {
+    ac.abort();
+    isActive = false; 
+    console.log(""abort"");
+  };
+}, [count]);
+</void>"
+V027,27,233,2648,https://segmentfault.com/q/1010000044536981,2,0,这段代码怎么编译通过?,"fn sum<t>(array: &amp;[T]) -&gt; T {
+     let mut sum: T = 0;
+     for i in array {
+       sum = sum + i;
+     }
+     return sum;
+  }</t>
+
+大概功能就是计算一个数组内的元素的和,怎么约束 T 让这段程序编译通过",content_full_text_question,"use std::ops::Add;
+
+fn sum<t: add="""" t=""""> + Default + Copy&gt;(array: &amp;[T]) -&gt; T {
+    let mut sum: T = T::default();
+    for i in array {
+        sum = sum + *i;
+    }
+    return sum;
+}
+
+fn main() {
+    let array = [7, 2, 3, 4, 12];
+    println!(""Result: {}"", sum(&amp;array))
+    // Result: 28
+}</t:>"
+V028,28,233,1794,https://segmentfault.com/q/1010000044624245,1,0,这段for..in代码的报错原因是?,"import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'rxc-dashboard',
+  templateUrl: './dashboard.component.html',
+  styleUrls: ['./dashboard.component.scss']
+})
+export class DashboardComponent implements OnInit {
+  obj = { text: null };
+
+  ngOnInit(): void {
+    for (let key in this.obj) {
+      console.log(key) // text
+      console.log(this.obj[key]); // error
+    }
+  }
+
+}
+
+
+
+不是很理解为什么会报错? 在js当中这类代码是可以正常执行的
+obj = {
+    text: null
+};
+
+for (let key in this.obj) {
+    console.log(key) // text
+    console.log(this.obj[key]); // null
+}
+
+后续
+加了类型的定义any, 报错就消失了..
+
+但是为什么会有这种情况出现呢?我在 ts 中不给类型直接赋值, 难道程序识别不出 this.obj 是一个对象吗?",content_full_text_question,"因为 TS 推断出来的 this.obj  只有一个确切的键 'text' ，而 for...in  遍历出来的键 key ，类型被推断为 string ，所以 TS 认为 key  不是 this.obj  的键。虽然不知道 TS 为啥会这样“睁着眼睛说瞎话”，但事情就是这么个事情。可以对key 作类型断言：
+for(const key in this.obj){
+  console.log(this.obj[key as keyof typeof this.obj]);
+}
+
+但是这样的方法显然不甚讨喜，如果仅仅是把 this.obj  作为键值对容器使用的话，可以将其类型定义为Record ：
+{
+  obj:Record<string unkown=""""> = { text: null }
+}</string>"
+V029,29,233,716,https://segmentfault.com/q/1010000044449938,1,1,elementplus的el-row和el-col布局遇到问题?,"这是写的布局
+
+这是样式 图表和排行的高度
+
+xl屏幕下的响应式效果 可以看到分为左右两列, 左列有2行2列, 右列有1行1列
+
+md屏幕下因为charts图表不能太窄,所以做了个占满一行,这样就会导致1 2 行的高度加起来正好等于右列排行的高度, 3 4图表就掉下去了, 可以让3 4 图表跨row占满右边排行col占的列吗?
+
+我有想过用屏幕监听,去动态设置排行的高度, 但是那样实在太长..",content_full_text_question,"看起来你遇到了使用 Element Plus 的 el-row  和 el-col  布局的问题，并且你希望在 md 屏幕下实现一种效果，让图表跨行以占满右边的排行，同时让图表的高度与右边的排行高度相同。
+首先，Element Plus 是一个基于 Vue 3.0 的桌面端组件库，el-row  和 el-col  是其中的布局组件，用于实现栅格布局。
+要解决你的问题，我建议采用动态计算列宽和动态设置图表高度的策略。这需要在 Vue 中使用 ref  和 nextTick  函数。以下是一个基本的示例：
+<template>
+  <el-row :gutter=""20"">
+    <el-col :gutter=""0"" :span=""12"">
+      <div class=""box"" ref=""chart1""></div>
+    </el-col>
+    <el-col :gutter=""0"" :span=""12"">
+      <div class=""box"" ref=""chart2""></div>
+    </el-col>
+  </el-row>
+</template>
+
+<script>
+import { ref, nextTick } from 'vue';
+
+export default {
+  data() {
+    return {
+      boxWidth: 0,
+    };
+  },
+  mounted() {
+    this.boxWidth = this.$refs.chart1.$el.offsetWidth; // ，
+    this.adjustChartHeight(); // 
+  },
+  watch: {
+    '$refs.chart1.$el.offsetWidth': {
+      handler() { // ，
+        this.boxWidth = this.$refs.chart1.$el.offsetWidth;
+        this.adjustChartHeight();
+      },
+      deep: true, //  deep， watcher
+    },
+  },
+  methods: {
+    adjustChartHeight() { // ，，
+      const totalWidth = this.$refs.chart1.$el.offsetWidth + this.$refs.chart2.$el.offsetWidth; // 
+      const boxWidth = this.boxWidth; // （）
+      const span = Math.round(totalWidth / boxWidth); // （）
+      this.$refs.chart1.$el.style.width = `${boxWidth * span}px`; // ，
+    },
+  },
+};
+</script>
+
+以上代码只是一个基本的示例，具体实现可能需要根据你的需求进行调整。例如，你可能需要根据屏幕大小动态调整图表的宽度和高度，或者根据不同的布局需求动态调整图表的列宽和行高等。希望这个示例能够帮到你。"
+V030,30,233,2407,https://segmentfault.com/q/1010000044559640,2,0,请问小红书的banner滚动的指示器效果如何实现的？,请问小红书的banner滚动的指示器效果如何实现的，有没有巨佬提供一下思路。效果可以看一下这个帖子https://blog.csdn.net/tijjyire/article/details/124668962,content_full_text_question,"看 swiper https://www.swiper.com.cn/demo/index.html 分页器 / 动态指示点(040)
+测试传送门，swiper 是开源的，直接看源码就行"
+V031,31,233,3994,https://segmentfault.com/q/1010000044416205,2,0,Vue3移除了v-show？,可是官方最新的文档里还有这个指令的，文心靠不靠谱啊,content_full_text_question,没有移除，肯定要以官方文档)为准，顺带吐槽一下，现阶段AI回答的准确性还是有很大的进步空间的，很多时候它都会给你乱说
+V032,32,233,4335,https://segmentfault.com/q/1010000044384856,4,0,手写 useLocalStorage 时发现的问题？,"/**
+         *  localStorage , 
+         *
+         * @param {String} key---localStoragekey
+         * @return {String} value---localStoragevalue
+         * @return {Function} setValue---,localStorage,,
+         *
+         * @example
+         * const { value: nameValue, setValue: setNameValue } = useLocalStorage('name')
+         * console.log(nameValue)
+         * setNameValue('uni-app')
+         * console.log(nameValue)
+         */
+        function useLocalStorage(key) {
+            // 
+            const ref = {}
+            Object.defineProperty(ref, key, {
+                get() {
+                    const storage = JSON.parse(localStorage.getItem(key) ?? '')
+                    return storage
+                },
+            })
+
+            function setValue(newVal) {
+                localStorage.setItem(key, JSON.stringify(newVal))
+            }
+
+            return {
+                get value() {
+                    return ref[key]
+                },
+                setValue,
+            }
+        }
+
+        localStorage.setItem('name', JSON.stringify('uni-app'))
+        const { value: nameValue, setValue: setNameValue } = useLocalStorage('name')
+
+        console.log(nameValue) // 'uni-app'
+        setNameValue('JavaScript')
+        console.log(nameValue) //  'JavaScript',  'uni-app'
+
+问题就是代码段最后一个输出，不知道为什么还是 ""uni-app""",content_full_text_question,"我发现修改一下使用方式可以达到目标效果，但会给使用增加麻烦
+function useLocalStorage(key) {
+            // 
+            const ref = {}
+            Object.defineProperty(ref, 'value', {
+                get() {
+                    const storage = JSON.parse(localStorage.getItem(key) ?? '')
+                    return storage
+                },
+            })
+
+            function setValue(newVal) {
+                localStorage.setItem(key, JSON.stringify(newVal))
+            }
+
+            return {
+                value: ref,
+                setValue,
+            }
+        }
+
+        localStorage.setItem('name', JSON.stringify('uni-app'))
+        const { value: nameValue, setValue: setNameValue } = useLocalStorage('name')
+
+        console.log(nameValue.value) // 'uni-app'
+        setNameValue('JavaScript')
+        console.log(nameValue.value) //  'JavaScript'
+
+而且如果解构的话，好像是无法触发 get 的：
+const obj = {
+                count: 1,
+                get value() {
+                    return obj.count++
+                },
+            }
+
+            const { count, value } = obj
+
+            console.log(value) // 1
+            console.log(value) // 1
+
+            console.log(obj.value) // 2
+            console.log(obj.value) // 3"
+V033,33,233,5200,https://segmentfault.com/q/1010000044318989,2,0,"uniapp遇到一个奇葩问题,uni.request在浏览器可以，支付宝app却不行？","同样的代码，如下:
+uni.request({
+                url: api_url + ""/ZFB/GetAuthCode"",
+                method: ""POST"",
+                success: (res) =&gt; {
+                        console.log(""==========3=========="")
+                        console.log(res)
+                        console.log(""==========3=========="")
+                        if (res.data.Code == 0) {
+                                console.log(res.data.Msg);
+                                window.location.href = res.data.Msg
+                        } else {
+                            next();
+                            return;
+                        }
+                    
+                },
+                fail:(err)=&gt;{
+                    console.log(""ZFB/GetAuthCode。。。。。"")
+                    console.log(err)
+                }
+            })
+
+在浏览器上就请求成功了，如下：可在支付宝app上确失败了，如下：有人遇到这问题没？uni.request手册上也没这样的兼容性问题呀。",content_full_text_question,"之前社区内大佬 @熊的猫 写过一篇文章 你惨了，你的 Http Status = 0 了里面提到了你现在的状况，发起的HTTP请求状态码为 0 。
+最后排查是网关问题，OP也可以按照他的这篇文章一点一点排查下去，看是不是一样的原因。"
+V034,34,233,1228,https://segmentfault.com/q/1010000044342146,1,1,前端的图片标签如何设置两个地址？如果前者存在就用前者，否则用后者？,"<img/>  标签好像只能指定一个 src
+但是我有一个需求，就是如果图片存在我们的oss，就显示我们oss 上的图片；如果oss不存在，就用直接保存的原始来源链接。相当于「备用链接」
+所以有什么简单又优雅的方式吗？
+并不像让后端判断是否 oss 存在图片，因为这样有点慢",content_full_text_question,"你可以使用 JavaScript 来实现这个需求。你可以在前端检查图片是否存在于 OSS，如果存在则使用 OSS 的 URL，否则使用原始的 URL。
+以下是一个示例代码：
+
+
+    <img alt=""Image"" id=""myImage"" src=""""/>
+    <script>
+        var imageName = 'your-image-name'; // 
+        var ossUrl = 'your-oss-url'; //  OSS URL
+        var originalUrl = 'your-original-url'; //  URL
+
+        //  AJAX  OSS
+        var xhr = new XMLHttpRequest();
+        xhr.open('HEAD', ossUrl + imageName, true);
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState == 4 && xhr.status == 200) {
+                //  OSS， OSS  URL  src
+                document.getElementById('myImage').src = ossUrl + imageName;
+            } else {
+                //  OSS， URL  src
+                document.getElementById('myImage').src = originalUrl;
+            }
+        };
+        xhr.send();
+    </script>
+
+
+
+在这个示例中，我们首先通过 AJAX 发送一个 HEAD 请求到 OSS URL，如果图片存在，服务器会返回一个状态码 200。如果返回的状态码是 200，我们将 OSS 的 URL 设置为 img 标签的 src。否则，我们将原始的 URL 设置为 src。"
+V035,35,233,5020,https://segmentfault.com/q/1010000044334312,1,0,Java 怎么把大写金额挨个截取出来！？,"如图，左侧是小写的金额，需求是把小写金额转成大写金额，并且把大写金额拆开，分别填入到右侧表格中，因为这是我后端生成PDF，需要把值写到PDF中去。 我试了好多种截取字符串的方式都行不通，还请各位给指点指点！
+这是数字金额转大写金额的方法
+public static String changeCH(BigDecimal money) {
+        double v = money.doubleValue();
+        if (!(v &lt; 0.0D) &amp;&amp; !(v &gt; 9.99999999999999E12D)) {
+            long l = Math.round(v * 100.0D);
+            if (l == 0L) {
+                return """";
+            } else {
+                String strValue = l + """";
+                int i = 0;
+                int j = """".length() - strValue.length();
+                String rs = """";
+
+                for(boolean isZero = false; i &lt; strValue.length(); ++j) {
+                    char ch = strValue.charAt(i);
+                    if (ch == '0') {
+                        isZero = true;
+                        if ("""".charAt(j) == 20159 || """".charAt(j) == 19975 || """".charAt(j) == 20803) {
+                            rs = rs + """".charAt(j);
+                            isZero = false;
+                        }
+                    } else {
+                        if (isZero) {
+                            rs = rs + """";
+                            isZero = false;
+                        }
+
+                        rs = rs + """".charAt(ch - 48) + """".charAt(j);
+                    }
+
+                    ++i;
+                }
+
+                if (!rs.endsWith("""")) {
+                    rs = rs + """";
+                }
+
+                rs = rs.replaceAll("""", """");
+                return rs;
+            }
+        } else {
+            return ""!"";
+        }
+    }",content_full_text_question,"看下我这结果是不是你要的
+public class Main {
+    public static void main(String[] args) {
+        String bigNumberStr = """";
+        String string = ""123465456"";
+        double number = new Double(string);
+        string = String.format(""%.2f"", number).toString();
+        string = string.replace(""."", """");
+        String result = """";
+        for(int i = 0; i &lt; string.length(); i++) {
+            char ch = string.charAt(i);
+            int num = Integer.valueOf(String.valueOf(ch));
+            result = result.concat(String.valueOf(bigNumberStr.charAt(num)));
+        }
+        System.out.println(result);
+    }
+}"
+V036,36,233,5817,https://segmentfault.com/q/1010000044267937,2,0,vue2上传多个文件？,"<template>
+  <el-upload :auto-upload=""true"" :file-list=""fileList"" :http-request=""uploadFile"" :mulitiple=""true"" :on-change=""handleChange"" :show-file-list=""false"" actions=""#"">
+    <el-button></el-button>
+  </el-upload>
+</template>
+<script>
+export default {
+  data() {
+    return {
+      fileList: []
+    }
+  },
+  methods: {
+    handleChange(file, fileList) {
+      this.fileList = fileList
+    },
+    uploadFile(file) {
+      const formData = new FormData()
+      this.fileList.map((file) => {
+        formData.append('file', file.raw)
+      })
+      // axios
+    }
+  },
+}
+</script>
+
+上面是代码现在的问题是 上传多个文件的时候回调用多次接口，比如上传三个文件就回调用三次axios请求现在需要解决的是 上传多个文件只执行一次axios请求",content_full_text_question,"不要将发送后台请求的axios方法写在自定义上传方法如:http-request=""uploadFile""中,否则将会按文件数量发送，造成多次请求，不符合预期提交一次上传多个文件。按照你的写法应该是：在uploadFile方法中可以将所有文件添加在一个变量中，然后使用其他按钮去调用axios接口。
+以下是我们经常导入多个文件的写法，仅供参考
+         <el-upload :auto-upload=""false"" :file-list=""fileList"" :limit=""50"" :on-change=""handleFileChange"" :on-exceed=""handleFileExceed"" :on-remove=""handleFileRemove"" accept="".xls, .xlsx"" action="""" drag="""" multiple="""">
+              <i class=""el-icon-upload""></i>
+              <div class=""el-upload__text"">
+                ，<em></em>
+                </div>
+              
+              <div class=""el-upload__tip"" slot=""tip"" style=""text-align: center; color: #e6a23c"">
+                ，xls/xlsx
+              </div>
+            </el-upload>
+            <div class=""mt20 text-c"" v-if=""fileList.length &gt; 0"">
+              <el-button :disabled=""uploadLoading"" class=""mt10"" icon=""el-icon-upload"" size=""mini"" type=""success""></el-button>
+              <el-button :disabled=""uploadLoading"" class=""mt10"" icon=""el-icon-refresh-right"" size=""mini"" type=""warning""></el-button>
+            </div>
+
+data() {
+   return {
+      file: {},
+      // loading
+      uploadLoading: false,
+      // 
+      fileList: [],
+    }
+}
+methods: {
+   /** */
+    handleFileChange(files, fileList) {
+      this.fileList.push(files.raw);
+    },
+    /** */
+    handleFileRemove(file, fileList) {
+      this.fileList = fileList;
+    },
+    /** */
+    handleFileExceed(files, fileList) {
+      this.$message.warning(
+        ` 50 ， ${
+          files.length + fileList.length
+        } ，`
+      );
+    },
+    /** */
+    handleFileUpload() {
+      let fd = new FormData();
+      this.fileList.forEach((item) =&gt; {
+        fd.append(""files"", item);
+      });
+      this.uploadLoading = true;
+      importFiles(fd).then((res) =&gt; {
+        if (res) {
+          this.$message.success(""。"");
+        }
+        setTimeout(() =&gt; {
+          this.fileList = [];
+          this.uploadLoading = false;
+        }, 100);
+      });
+    },
+}"
+V037,37,233,2758,https://segmentfault.com/q/1010000044527068,5,0,js 调换数组顺序?点击哪一个对象就往上移动一个顺序？,"js 调换数组顺序?
+let arr = [
+ {name: '1', value: '100'}, // （0）
+ {name: '2', value: '200'}, // （1）
+ {name: '3', value: '300'}, // （2）
+ {name: '4', value: '400'}, // （3）
+]
+
+这个是后端返回的数组 循环遍历渲染在页面上，每条数据后面有一个按钮点击下标为3的按钮，需要下标为3的这条数据到第一条点击下标为2的按钮，需要下标为2的这条数据到第二条点击那个数据后需要向上移动一下
+麻烦大佬们帮我看看，这个数组的长度不是固定的4个",content_full_text_question,把点击的那个数组通过下标移除  再插入到下标-1的位置  处理好边界情况即可
+V038,38,233,2571,https://segmentfault.com/q/1010000044538484,1,0,Java中使用Atomic时的线程自旋结束原因？,"java中使用atomic的时候，由于cas机制，获取到的实际值和预期值不一致，会进入自旋状态，也就是卡死状态，但实际开发中，代码却可以正常进入下次循环，为什么不会因为自旋而永远卡死在本次循环呢？
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class AtomicTest {
+    static volatile AtomicInteger num = new AtomicInteger(0);
+
+    public static void main(String[] args) throws InterruptedException {
+        //10
+        for (int i = 1; i &lt;= 10; i++) {
+            new Thread() {
+                @Override
+                public void run() {
+                    // 1，num1
+                    for (int j = 0; j &lt; 10000; j++) {
+                        num.incrementAndGet();//cas，cas，，
+                    }
+                }
+            }.start();
+        }
+        Thread.sleep(3000);//num
+        System.out.println(""num="" + num.get());
+    }
+}",content_full_text_question,"自旋并不是卡死，只是在不断的尝试。一次失败并不意味着以后就一定会一直失败。否则重复尝试就没有意义了。
+尝试成功了自然就结束了。"
+V039,39,233,823,https://segmentfault.com/q/1010000044429929,1,1,php+nginx出现504超时?,"本地开发环境php+nginx出现504超时? 环境:thinkphp6, php7.3,nginx1.15
+放大: nginx的请求超时和加载超时
+补充说明:
+前端点一个按钮通过XHR对一个后端地址发起下载请求, 这个后端地址任务: 导出Excel,Excel某列是图片写入,图片用curl去下载(到本地). 后端地址有一个日期范围参数,若设置的很短(一个月)不会出现504;若设置的很长(2年/2800+条记录)会出现:504. 也不是每条记录的图片列都有写入图片. 2800条目前也只有10多张图片",content_full_text_question,"504 错误通常是由于服务器在尝试处理请求时超时。这可能是由于许多不同的原因，包括：
+
+
+服务器负载过高：如果服务器同时处理太多请求，可能会导致一些请求超时。
+
+网络问题：网络延迟或不稳定可能导致请求超时。
+
+代码问题：你的代码可能在执行一些耗时的操作，如大量数据库查询或长时间运行的脚本，导致请求超时。
+
+服务器配置问题：在 Nginx 的配置中，可能有一些设置导致了请求超时。
+
+对于你的具体情况，以下是一些可能的解决方案：
+
+
+优化代码：检查你的代码，看看是否有任何可以优化的地方。这可能包括减少数据库查询，优化代码逻辑，或者使用缓存。
+
+调整服务器配置：检查你的 Nginx 配置文件，并尝试调整 client_max_body_size 、client_body_timeout 、proxy_connect_timeout 、proxy_send_timeout 、proxy_read_timeout  等参数。
+
+增加服务器资源：如果可能的话，增加服务器的 CPU、内存或网络资源可以帮助处理更多的请求。
+
+使用负载均衡：如果你的服务器无法处理所有的请求，你可能需要考虑使用负载均衡来分发请求到多个服务器。
+
+检查网络连接：如果你的服务器在网络延迟或不稳定的地方，尝试将它移动到一个更稳定的位置。
+
+这只是一些可能的解决方案，具体的解决方案可能取决于你的具体情况。如果你尝试了这些解决方案但仍然遇到问题，你可能需要进一步检查你的服务器和代码以找到问题的根源。"
+V040,40,233,4136,https://segmentfault.com/q/1010000044399964,2,0,mybatis-plus使用静态工具查询时出现语句错误报错？,"两个类，User中包含order
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@ToString
+@Table(name = ""user_order"",charset = MySqlCharsetConstant.UTF8,engine = MySqlEngineConstant.InnoDB)
+public class Order {
+    @Column(name = ""id"",type = MySqlTypeConstant.VARCHAR,length = 3,comment = ""id"")
+    private String user_id;
+    @Column(name = ""address"",type = MySqlTypeConstant.VARCHAR,length = 100,comment = """")
+    private String user_address;
+}
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Accessors(chain = true)
+@ToString
+@Table(name = ""user"",charset = MySqlCharsetConstant.UTF8,engine = MySqlEngineConstant.InnoDB)
+public class User {
+    @Column(name = ""id"",isKey = true,type = MySqlTypeConstant.VARCHAR,length = 100,comment = ""ID"")
+    private String id;
+
+    @TableField(""user_name"")
+    private String name;
+
+    @TableField(""user_age"")
+    private Integer age;
+
+    @TableField(""user_email"")
+    private String email;
+
+    @TableField(exist = false)
+    private List<order> orders;
+}</order>
+
+其中mapper和mapper.xml均用mybatis-plus自动生成UserMapper
+public interface UserServcie extends IService<user> {}</user>
+
+UserMapperImpl
+@Service
+public class UserServcieImp extends ServiceImpl<usermapper> implements UserServcie{}</usermapper>
+
+OrderMapper
+public interface OrderService extends IService<order> {}</order>
+
+OrderMapperImpl
+@Service
+public class OrderServiceImpl extends ServiceImpl<ordermapper order=""""> implements OrderService {}</ordermapper>
+
+测试
+// 
+Db.lambdaQuery(Order.class).in(Order::getUser_id,id).list();
+
+报错如下
+org.apache.ibatis.exceptions.PersistenceException: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order      WHERE  (user_id IN ('3'))' at line 1
+### The error may exist in com/train/spring_mybatis_plus/mapper/OrderMapper.java (best guess)
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT  user_id,user_address  FROM order      WHERE  (user_id IN (?))
+### Cause: java.sql.SQLSyntaxErrorException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order      WHERE  (user_id IN ('3'))' at line 1
+
+    at org.apache.ibatis.exceptions.ExceptionFactory.wrapException(ExceptionFactory.java:30)
+    at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:156)
+    at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:147)
+    at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:142)
+    at com.baomidou.mybatisplus.core.override.MybatisMapperMethod.executeForMany(MybatisMapperMethod.java:166)
+    at com.baomidou.mybatisplus.core.override.MybatisMapperMethod.execute(MybatisMapperMethod.java:77)
+    at com.baomidou.mybatisplus.core.override.MybatisMapperProxy$PlainMethodInvoker.invoke(MybatisMapperProxy.java:148)
+    at com.baomidou.mybatisplus.core.override.MybatisMapperProxy.invoke(MybatisMapperProxy.java:89)
+    at com.sun.proxy.$Proxy80.selectList(Unknown Source)
+    at com.baomidou.mybatisplus.extension.conditions.query.ChainQuery.lambda$list$1d3f6527$1(ChainQuery.java:39)
+    at com.baomidou.mybatisplus.extension.toolkit.SqlHelper.execute(SqlHelper.java:318)
+    at com.baomidou.mybatisplus.extension.conditions.ChainWrapper.execute(ChainWrapper.java:65)
+    at com.baomidou.mybatisplus.extension.conditions.query.ChainQuery.list(ChainQuery.java:39)
+    at com.train.spring_mybatis_plus.service.UserServcieImp.selectUserOrder(UserServcieImp.java:61)
+    at com.train.spring_mybatis_plus.service.UserServcieImp$$FastClassBySpringCGLIB$$ac685e70.invoke(<generated>)
+    at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:218)
+    at org.springframework.aop.framework.CglibAopProxy.invokeMethod(CglibAopProxy.java:386)
+    at org.springframework.aop.framework.CglibAopProxy.access$000(CglibAopProxy.java:85)
+    at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:703)
+    at com.train.spring_mybatis_plus.service.UserServcieImp$$EnhancerBySpringCGLIB$$b8ea8e2d.selectUserOrder(<generated>)
+    at com.train.spring_mybatis_plus.SpringMybatisPlusApplicationTests.testSelectOrderByUserId(SpringMybatisPlusApplicationTests.java:74)
+    at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+    at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+    at java.lang.reflect.Method.invoke(Method.java:498)
+    at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:725)
+    at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+    at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+    at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:149)
+    at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:140)
+    at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:84)
+    at org.junit.jupiter.engine.execution.ExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(ExecutableInvoker.java:115)
+    at org.junit.jupiter.engine.execution.ExecutableInvoker.lambda$invoke$0(ExecutableInvoker.java:105)
+    at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+    at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+    at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+    at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+    at org.junit.jupiter.engine.execution.ExecutableInvoker.invoke(ExecutableInvoker.java:104)
+    at org.junit.jupiter.engine.execution.ExecutableInvoker.invoke(ExecutableInvoker.java:98)
+    at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:214)
+    at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+    at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:210)
+    at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:135)
+    at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:66)
+    at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+    at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+    at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+    at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+    at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+    at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+    at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+    at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+    at java.util.ArrayList.forEach(ArrayList.java:1257)
+    at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+    at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+    at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+    at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+    at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+    at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+    at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+    at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+    at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+    at java.util.ArrayList.forEach(ArrayList.java:1257)
+    at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+    at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+    at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+    at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+    at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+    at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+    at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+    at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+    at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+    at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+    at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+    at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+    at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:107)
+    at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:88)
+    at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:54)
+    at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:67)
+    at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:52)
+    at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+    at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)
+    at org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)
+    at org.junit.platform.launcher.core.SessionPerRequestLauncher.execute(SessionPerRequestLauncher.java:53)
+    at com.intellij.junit5.JUnit5IdeaTestRunner.startRunnerWithArgs(JUnit5IdeaTestRunner.java:57)
+    at com.intellij.rt.junit.IdeaTestRunner$Repeater$1.execute(IdeaTestRunner.java:38)
+    at com.intellij.rt.execution.junit.TestsRepeater.repeat(TestsRepeater.java:11)
+    at com.intellij.rt.junit.IdeaTestRunner$Repeater.startRunnerWithArgs(IdeaTestRunner.java:35)
+    at com.intellij.rt.junit.JUnitStarter.prepareStreamsAndStart(JUnitStarter.java:235)
+    at com.intellij.rt.junit.JUnitStarter.main(JUnitStarter.java:54)
+Caused by: java.sql.SQLSyntaxErrorException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'order      WHERE  (user_id IN ('3'))' at line 1
+    at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
+    at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+    at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:916)
+    at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:354)
+    at com.alibaba.druid.pool.DruidPooledPreparedStatement.execute(DruidPooledPreparedStatement.java:497)
+    at org.apache.ibatis.executor.statement.PreparedStatementHandler.query(PreparedStatementHandler.java:65)
+    at org.apache.ibatis.executor.statement.RoutingStatementHandler.query(RoutingStatementHandler.java:80)
+    at org.apache.ibatis.executor.SimpleExecutor.doQuery(SimpleExecutor.java:65)
+    at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:333)
+    at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:158)
+    at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:110)
+    at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:90)
+    at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:154)
+    ... 88 more</generated></generated>
+
+这种报错是什么造成的呢？如何破",content_full_text_question,Order类字段注解要用@TableField，不是 @Column
+V041,41,233,3719,https://segmentfault.com/q/1010000044434390,1,0,为啥两个type不一样？,为啥两个type不一样,content_full_text_question,"因为Distributive Conditional Types
+//  type res2 = MyExclude<b a=""""> 
+type res2 = ('a' extends a ? never : 'a') | ('b' extends a ? never : 'b') | ('c' extends a ? never : 'c')</b>"
+V042,42,233,6083,https://segmentfault.com/q/1010000044241765,1,0,TS 如何约束一个对象为 CSS 属性？,"function setAttrsToElement(el: HTMLElement, attr: Record<string any="""">) {
+  for (const key in attr) {
+    el.setAttribute(key, attr[key])
+  }
+}</string>
+
+
+第一个参数是一个element 类型。
+第二个参数我想约束为 css 属性。
+
+这个函数接收两个参数，这个函数会遍历第二个参数的 key value 附加给 el 作为属性。
+想达到的目的：在调用这个函数时，代码可以提示自动补全出属性值。
+问题补充，在 ts 4.6.4 下",content_full_text_question,"如果是在 React 项目中最方便的方式是使用 React 提供 CSSProperties  类型：
+import { CSSProperties } from ""react"";
+
+function setAttrsToElement(el: HTMLElement, attr: CSSProperties) {
+    for (const key in attr) {
+        el.setAttribute(key, attr[key]);
+    }
+}
+
+如果不是 React 项目，则可以安装 csstype  库：
+import * as CSS from 'csstype';
+
+function setAttrsToElement(el: HTMLElement, attr: CSS.Properties) {
+    for (const key in attr) {
+        el.setAttribute(key, attr[key]);
+    }
+}"
+V043,43,233,2230,https://segmentfault.com/q/1010000044580201,2,0,pnpm依赖安装不了最新版本？,"{
+  ""name"": ""test1"",
+  ""version"": ""1.0.0"",
+  ""description"": """",
+  ""main"": ""index.js"",
+  ""scripts"": {
+    ""test"": ""echo \""Error: no test specified\"" &amp;&amp; exit 1""
+  },
+  ""keywords"": [],
+  ""author"": """",
+  ""license"": ""ISC"",
+  ""dependencies"": {
+    ""axios"": ""^1.1.3""
+  }
+}
+
+
+我在文件夹只有这个json文件，我npm i的时候他是最新的axios，但是pnpm i的时候他就是1.1.3版本，这是为什么
+这个json文件时通过npm和pnpm分别构建的，我试过清除pnpm的缓存但是没有用，lock文件和node_modules都删除了，但是Pnpm安装的不是最新的",content_full_text_question,你指明的就是就是 1.1.3 版本，所以 pnpm 装 1.1.3 很正常。如果你想装更新的，pnpm update  即可。
+V044,44,233,3388,https://segmentfault.com/q/1010000044435994,1,0,如何通过php生成的js内容，在页面中启作用?,"如何通过php生成的js内容，在页面中启作用
+如下例说明：
+<script src=""//aa.com/api.php""></script>
+
+api.php
+var data={""list"":[{""id"":1,""name"":""""},{""id"":2,""name"":""""}]};
+
+jsvar data？
+
+我就是按以上做的，但是控制台显示如下：Uncaught ReferenceError: data is not defined",content_full_text_question,使用window.data试下
+V045,45,233,297,https://segmentfault.com/q/1010000044554088,1,1,使用 Iframe 跨域访问子页面无法获取 子页面的localstorage？,"关于使用 Iframe 进行跨域访问 localstorage 的问题。A 页面：http://127.0.0.1:5173/localstorage. 新窗口打开进行 localstorage.setItem(""token"", ""test"")B页面：http://localhost:7456/localstorage.html 中想要访问 A 页面的 localstorage.
+方法尝试使用 iframe和 postMessage进行传递。在 B 页面使用 iframe 打开 A 页面，进行消息传递这些都没有问题。关键问题：单独使用新窗口打开 A 页面localstorage.getItem(""token"")是有值的，但是使用 iframe 中打开 A 页面，就无法获取他的 localstorage。查看源是没有问题的啊浏览器环境：Chrome，不是无痕模式。
+希望有大佬帮忙解决一下这个问题。
+如果把 A 页面的地址换成 http://localhost:5173/localstorage或者把 B 页面的地址换成http://127.0.0.1:7456/localstorage.html一切正常，但是这不就是同源了吗
+添加截图和代码
+这是单独窗口打开 A 页面，使用 127.0.0.1 打开。可以获取 localstorage
+
+这是 B 页面，使用 localhost:80802 打开。使用 iframe 打开 http://127.0.01:80801/a.html 却不能访问 A 的 localstorage
+如果将 B 使用 http://127.0.0.1:8082/b.html 打开，就可以获取的到
+代码部分：a.html
+
+<header>
+  A Page
+</header>
+
+
+  <script type=""text/JavaScript"">
+    window.addEventListener('message', function (event) {
+        if (event.origin === ""http://127.0.0.1:8081"")
+            return;
+
+        const localStorage = window.localStorage.getItem(""test"")
+        console.log(""localStorage data is: "" + localStorage)
+
+        // post
+        const data = event.data
+        console.log(event)
+        const localData = window.localStorage.getItem('test')
+        console.log(localData)
+        window.parent.postMessage(localData, ""*"");
+    }, false)
+</script>
+
+
+
+
+B.html
+
+<header>
+  B Page
+</header>
+
+
+<script type=""text/JavaScript"">
+    const iframe = document.createElement('iframe')
+    iframe.src = 'http://127.0.0.1:8081/a.html'
+    document.body.appendChild(iframe)
+
+    window.addEventListener(""message"", function (event) {
+        if (event.origin !== ""http://127.0.0.1:8081"")
+            return;
+
+        const data = event.data;
+        console.log(event);
+    }, false);
+
+    // window.onload = function () {
+    //     window.frames[0].postMessage(""hello"", 'http://127.0.0.1:8081')
+    // }
+    setTimeout(() => {
+        iframe.contentWindow.postMessage(""hello"", 'http://127.0.0.1:8081')
+    }, 3000)
+</script>",content_full_text_question,"这个问题的关键在于浏览器的同源策略。同源策略是一种安全机制，它阻止了不同源的网页之间的某些类型的交互。当两个页面的协议、主机和端口都相同时，它们就被认为是同源的，可以自由地交互。
+在你的例子中，A页面和B页面在不同的域上，因此它们被视为跨域。由于跨域限制，B页面无法访问A页面的localStorage。
+但是，当你将A页面的地址改为http://localhost:5173/localstorage ，或者将B页面的地址改为http://127.0.0.1:7456/localstorage.html 时，它们都在相同的域上，因此不再被视为跨域，从而绕过了同源策略的限制。
+为了解决这个问题，你可以尝试以下几种方法：
+
+
+使用服务器代理：你可以设置一个服务器代理，将A页面和B页面都放在同一个域上，通过代理服务器进行通信。这样，B页面就可以访问A页面的localStorage了。
+
+使用JSONP：JSONP是一种绕过同源策略的方法。你可以在A页面设置一个JSONP回调函数，并在B页面调用这个函数来获取数据。但是，请注意，JSONP只适用于GET请求，并且有一些安全风险。
+
+使用CORS：CORS（跨来源资源共享）是一种更安全和更灵活的方法。你可以在服务器端设置适当的CORS头，允许B页面访问A页面的localStorage。但是，这需要服务器端的支持。
+
+在你的情况下，使用服务器代理可能是最简单和最直接的方法。"
+V046,46,233,3303,https://segmentfault.com/q/1010000044469270,2,0,created中调用数据源获取方法，在mounted中调用操作数据源的方法，这样mounted中存放的方法会获取不到初始值？,"在created钩子函数调用获取数据源的方法getData(),在getData()中再调用updateData()方法来更新某些数据源数据，并且再mounted()函数中调用了upDataData()函数。控制台报错在mounted钩子函数中获取不到在updateData()中操作数据源的属性：
+ async getData() {
+      const data = await getChartOne();
+      this.allData=data
+      console.log('',data);
+      this.updateChart()
+    },
+    updateChart() {
+      const text=this.allData.title
+      const data=JSON.parse(JSON.stringify(this.allData))
+      // console.log(data,11111);
+      const fault=data.data[0]
+      console.log(fault,111111);
+}
+
+打印出来都有数据，但是控制台照样报错，这是什么原因？
+把updateData()函数从mounted钩子中删掉，报错解决。",content_full_text_question,"同楼上。
+需要注意的是，created 钩子和 mounted 钩子并没有严格的执行时序，无法保证 mounted 钩子执行完毕时 created 钩子执行完成"
+V047,47,233,6063,https://segmentfault.com/q/1010000044243840,2,0,chrome控制台debug 堆栈和 源码位置对不上，如何处理？,"debug的时候 定位不到 正确的代码位置。第一张图是 应该 定位的位置。
+第二张图 是实际调试时定位的位置。
+这个该如何处理？",content_full_text_question,1、项目配置要生成源码文件source-map2、看下浏览器控制台有没有打开源码映射
+V048,48,233,1485,https://segmentfault.com/q/1010000044283931,1,1,工具软件问题？,"问题描述
+为什么进入IDEA之后运行、调试按钮是灰显？运行配置没问题，插件也没问题
+问题出现的平台版本及自己尝试过哪些方法
+IDEA 2022.2.2
+相关代码
+无
+你期待的结果是什么？实际看到的错误信息又是什么？
+已得到解决，创建的项目不正确，并且编码不合适。",content_full_text_question,"问题描述
+在 IntelliJ IDEA 2022.2.2 版本中，我发现我的运行和调试按钮都是灰色的，即使我已经配置了正确的运行配置和插件。
+问题出现的平台版本及自己尝试过哪些方法
+
+问题出现在 IntelliJ IDEA 2022.2.2 版本中。
+
+我尝试了以下几种方法，但都没有解决问题：
+
+重新启动 IntelliJ IDEA。
+清理并重新构建项目。
+检查并更新插件。
+重新配置运行/调试配置。
+
+
+
+相关代码
+粘贴代码文本（请勿用截图）
+你期待的结果是什么？实际看到的错误信息又是什么？
+我期待的结果是能够正常使用运行和调试功能。但是，我没有收到任何特定的错误信息，只是看到运行和调试按钮处于灰色状态。"
+V049,49,233,453,https://segmentfault.com/q/1010000044485088,1,1,IDE开发C++的时候，5个阶段在IDE中，是否会归纳为更少的几个呢，比如预处理-编译-链接会合并为一个吗？,"我们知道C++开发流程，有：1、编辑阶段2、预处理阶段3、编译阶段4、链接阶段5、运行与调试阶段
+请问下，1）大家如果在macOS下使用什么IDE进行开发C++程序呢？2）以上的5个阶段在IDE中，是否会归纳为更少的几个呢，比如预处理-编译-链接会合并为一个吗？ 
+没有找到对应的问题。",content_full_text_question,"在IDE（集成开发环境）中，C++开发流程的五个阶段通常不会合并为更少的阶段。每个阶段都有其特定的任务和操作，IDE通常会将其分开显示和操作。
+1）在macOS下进行C++程序开发的IDE（集成开发环境）有很多选择，例如Xcode、Visual Studio Code、CLion等。其中，Xcode是Apple官方提供的IDE，适用于C++等多种语言开发。
+2）在IDE中，C++开发流程的五个阶段通常不会合并为更少的几个阶段。每个阶段都有其特定的任务和操作。预处理阶段主要是对源代码进行宏替换、头文件引入等操作；编译阶段将源代码转化为机器码；链接阶段将各个编译单元组合成一个可执行文件；运行与调试阶段则执行程序并对其进行调试。尽管有些IDE可能会有自动化流程或者一键式操作来简化开发过程，但是这并不意味着五个阶段被合并或者省略。
+例如，在Xcode中，你可以通过点击""Run""按钮来自动完成编译、链接和运行程序的操作，但是这并不意味着这些阶段被合并成一个步骤。实际上，Xcode仍然会分别进行预处理、编译、链接等操作，只是在用户界面上提供了一个方便的方式来自动执行这些步骤。
+总的来说，尽管IDE可能会提供一些自动化功能来简化开发过程，但是C++开发流程的五个阶段通常不会合并为更少的几个阶段。每个阶段都有其特定的任务和操作，IDE通常会将其分开显示和操作。"
+V050,50,233,6187,https://segmentfault.com/q/1010000044220207,4,0,在js发展的今天，Lodash的学习是必要的吗？或者说Lodash是否是前端需要了解的库？,js发展到了现在，很多东西用js都可以实现，而Lodash本身也是一个js库，也是用来实现一些代码逻辑，我想知道Lodash对于前端的便利性有多少，它是否是前端必须了解的？各位对Lodash的看法如何？,content_full_text_question,首先，lodash确实封装了好多方法，但是包太大了，而且平时项目中使用的方法就那么几个，所以可以用来学习，但是项目中还是自己封装比较好，一方面是加强js知识练习，一方面可以完善自己封装方法欠缺的地方
+V051,51,233,525,https://segmentfault.com/q/1010000044495113,1,1,chrome扩展的background.js 文件无法调用同文件中的函数?,"chrome扩展的background.js 文件无法调用同文件中的函数，我基于 manifest v3 创建了一个 chrome extension，具体代码如下
+manifest.json
+{
+  ""manifest_version"": 3,
+  ""name"": ""achromeextension"",
+  ""version"": ""1.0"",
+  ""description"": """",
+  ""permissions"": [""contextMenus"", ""activeTab"", ""scripting""],
+  ""background"": {
+    ""service_worker"": ""background.js""
+  },
+  ""icons"": {
+    ""48"": ""icon.png""
+  }
+}
+
+background.js 的代码如下
+chrome.runtime.onInstalled.addListener(() =&gt; {
+  chrome.contextMenus.create({
+    id: ""chromeextensiondemo"",
+    title: ""chromeextensiondemo"",
+    contexts: [""selection""]
+  });
+});
+
+chrome.contextMenus.onClicked.addListener((info, tab) =&gt; {
+  if (info.menuItemId === ""chromeextensiondemo"") {
+    chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      function: callmenow,
+      args: [info.selectionText]
+    });
+  }
+});
+
+function showcontentpop(input) {
+  return output;
+}
+
+function callmenow(selectedText) {
+  const resultText = showcontentpop(selectedText);
+  alert(resultText);
+}
+
+但现在遇到的问题是，提示错误，错误信息是 showcontentpop is not defined.
+请问这个该怎么处理？
+能正常调用函数 showcontentpop",content_full_text_question,"在您的代码中，您试图在 chrome.scripting.executeScript  中调用 callmenow  函数，这个函数中又调用了 showcontentpop  函数。然而，由于 chrome.scripting.executeScript  是在扩展的上下文之外执行的，它无法访问到 background.js  文件中定义的 showcontentpop  函数。这就是为什么您看到 ""showcontentpop is not defined"" 的错误。
+为了解决这个问题，您需要确保 showcontentpop  函数在 chrome.scripting.executeScript  可以访问的范围内。一种方法是，将 showcontentpop  函数定义在全局作用域中，这样它就可以被 chrome.scripting.executeScript  访问。
+修改后的 background.js  代码如下：
+chrome.runtime.onInstalled.addListener(() =&gt; {
+  chrome.contextMenus.create({
+    id: ""chromeextensiondemo"",
+    title: ""chromeextensiondemo"",
+    contexts: [""selection""]
+  });
+});
+
+chrome.contextMenus.onClicked.addListener((info, tab) =&gt; {
+  if (info.menuItemId === ""chromeextensiondemo"") {
+    chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      function: callmenow,
+      args: [info.selectionText]
+    });
+  }
+});
+
+window.showcontentpop = function(input) {
+  return output;
+}
+
+function callmenow(selectedText) {
+  const resultText = showcontentpop(selectedText);
+  alert(resultText);
+}
+
+这样，showcontentpop  函数现在是在全局作用域中定义的，可以被 chrome.scripting.executeScript  访问。"
+V052,52,233,6431,https://segmentfault.com/q/1010000044471964,1,0,如何修改json中的key？,"如何修改JSON中的key?
+let obj = {
+  A: '1A',
+  B: '1B',
+}
+for (let k in obj) {
+  if (k == 'A') {
+    obj[k] = obj[k].replace(k, 'F')
+    k = 'F'
+  }
+}
+console.log('obj', obj)
+
+打印出来的结果是key没改成功，value修改成功了
+我想要的结果是
+newObj = {
+  F: '1F',
+  B: '1B',
+}",content_full_text_question,"方式1:
+let obj = {
+  A: '1A',
+  B: '1B',
+};
+let newObj = {};
+for (let k in obj) {
+  if (k === 'A') {
+    newObj['F'] = obj[k];
+  } else {
+    newObj[k] = obj[k];
+  }
+}
+console.log('obj', newObj);
+
+
+方式2:
+let obj = {
+  A: '1A',
+  B: '1B',
+};
+console.log('obj', JSON.parse(JSON.stringify(obj).replace(/A/g, ""F"")));"
+V053,53,233,6297,https://segmentfault.com/q/1010000044222469,2,0,图片跨域问题？,"阿里云的图片，例如https://syx-hzy5200.oss-cn-shenzhen.aliyuncs.com/c17ed98cdb36...(不同图片这个不一样c17ed98cdb36418498caf32f95c0666f)，前端项目中需要有一个需求是将url转图片代码是
+
+        const imageBlob = await fetch(urls, { mode: 'cors' }).then(res =&gt; res.blob())
+
+但是ccess to fetch at 'https://syx-hzy5200.oss-cn-shenzhen.aliyuncs.com/c17ed98cdb36...' from origin 'http://xxx' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.报跨域问题，测试环境的时候让后端在阿里云那边加上了测试环境地址，使得跨域问题解决了，到正式环境也让后端一模一样的操作，但是依旧存在跨域问题，这应该怎么解决？",content_full_text_question,这个不应该找运维么
+V054,54,233,950,https://segmentfault.com/q/1010000044401404,1,1,如何筛选查询所有git commit 的文件有包含某个字串?,"不是 commit log 而是，筛选出每个 commit 的文件更新/新增/删除内容有包含 NNN 的字串的commit
+举例 : 2023-11-20 commit message = ""更新订单功能2""files:
+
+A.txt insert: update customer_order ....... 2023-11-19 commit message = ""更新订单功能1""files:
+A.txt modify: insert order ....... 
+
+
+想要能找出有 customer_order 字串的 2023-11-20 commit",content_full_text_question,"您可以使用git 命令行工具结合grep 命令来完成此任务。具体步骤如下：
+
+首先，进入您的Git仓库所在的目录。
+然后，使用以下命令来筛选出所有包含特定字符串（例如，""NNN""）的commit：
+
+git log --grep=""NNN""
+
+这个命令会返回所有包含""NNN""字符串的commit log。
+如果您想要查看这些commit所修改的具体文件和内容，可以结合git show 命令：
+git show --grep=""NNN""
+
+这个命令会显示所有包含""NNN""字符串的commit的文件变更内容和相关信息。
+需要注意的是，以上命令是基于您在本地已经有了一份克隆下来的Git仓库。如果您是在远程仓库上操作，可能需要先使用git clone 命令将仓库克隆到本地。"
+V055,55,233,1747,https://segmentfault.com/q/1010000044218027,1,1,nginx 如何配置指向带有hash值的index.html文件？,"现场景如下： react 项目中打包生成的index.html 文件，包含有一个哈希值： index.as23fs.html 类似这种。 在nginx 中配置指向的时候，不知道如何指向index.**.html,
+location / {
+           
+            root   html/demo;
+            index  index.html index.html; // index.as23fs.html
+            try_files $uri $uri/ /index.html;
+        }
+
+请教各位老铁们了",content_full_text_question,"可以使用正则表达式来匹配包含哈希值的文件。下面是修改后的nginx配置：
+location / {
+    root   html/demo;
+    index  index.html;
+    try_files $uri $uri/ /index.html;
+    
+    location ~ ^/index\.[0-9a-f]+\.html$ {
+        try_files $uri $uri/ /index.html;
+    }
+}
+
+以上配置中，使用了location ~ ^/index\.[0-9a-f]+\.html$ 来匹配以index. 开头，后面跟着一串由0-9和a-f组成的哈希值的文件名。其中\ 用于转义. 字符，以保证正则表达式的正确性。匹配成功后，会尝试访问该文件，如果不存在则会继续尝试访问/index.html 。这样就可以指向带有哈希值的index.html 文件了。"
+V056,56,233,1316,https://segmentfault.com/q/1010000044323904,1,1,怎么实现两个滚动条，当内部滚动条滚动到底部时外部滚动条立刻向下滚动？,现在的情况是：当内部滚动条滚动到底部时如果继续滚动，外部滚动条不会滚动，需要停顿或者移动鼠标滚动才能触发外层滚动条,content_full_text_question,"<div style=""overflow:auto; height:200px;"">
+  <div style=""overflow:auto; height:100%; white-space:nowrap;"">
+    <!--  -->
+  </div>
+</div>
+
+解释：这个问题可以通过设置外层 div 的 overflow  属性为 auto  来解决。overflow: auto  会使得如果内容溢出 div 的高度或宽度时，会自动出现滚动条。在这种情况下，将内部 div 的 height  设置为 100% ，意味着它会占据整个外部 div 的高度。然后，将内部 div 的 white-space  属性设置为 nowrap ，这样内容就不会自动换行，而是会在一行中显示。这样就可以实现两个滚动条的联动效果。"
+V057,57,233,2913,https://segmentfault.com/q/1010000044508268,1,0,数组组装，求大佬指导？,"let arrayData = [
+  {
+    name: 'k1',
+    percentage: '0%'
+  },
+  {
+    name: 'k2',
+    percentage: '0%'
+  },
+  {
+    name: 'k3',
+    percentage: '1%'
+  },
+  {
+    name: 'k4',
+    percentage: '2%'
+  },
+  {
+    name: 'k5',
+    percentage: '0%'
+  },
+  {
+    name: 'k6',
+    percentage: '3%'
+  }
+]
+
+我想要的结果：相同进度的不要叠加一起，让它往前走一格，第2个0%让它往前走+1变成1%，第3个0%让它往前走2格+2变成2%，若1%，2%已存在，在前面的基础2%，加+1，变成3%，4%，以此类推！
+备注：一般只有0%和100%才会出现多个相同的，最多4个相同的数据
+newArrayData = [
+  {
+    name: 'k1',
+    percentage: '0%'
+  },
+  {
+    name: 'k2',
+    percentage: '1%'
+  },
+  {
+    name: 'k5',
+    percentage: '2%'
+  },
+  {
+    name: 'k3',
+    percentage: '3%'
+  },
+  {
+    name: 'k4',
+    percentage: '4%'
+  },
+  {
+    name: 'k6',
+    percentage: '5%'
+  }
+]",content_full_text_question,"let arrayData = [
+  {
+    name: ""k1"",
+    percentage: ""0%"",
+  },
+  {
+    name: ""k2"",
+    percentage: ""0%"",
+  },
+  {
+    name: ""k3"",
+    percentage: ""1%"",
+  },
+  {
+    name: ""k4"",
+    percentage: ""2%"",
+  },
+  {
+    name: ""k5"",
+    percentage: ""0%"",
+  },
+  {
+    name: ""k6"",
+    percentage: ""3%"",
+  },
+  {
+    name: ""k7"",
+    percentage: ""11%"",
+  },
+  {
+    name: ""k8"",
+    percentage: ""3%"",
+  },
+  {
+    name: ""k9"",
+    percentage: ""3%"",
+  },
+  {
+    name: ""k10"",
+    percentage: ""3%"",
+  },
+];
+let list = [];
+arrayData.forEach((item) =&gt; {
+  let count = item.percentage.replace(""%"", """");
+  if (!list[count]) {
+    list[count] = count;
+  } else {
+    let newCount = list.findIndex((el) =&gt; el === undefined);
+    if (newCount &lt; 0) {
+      newCount = list.length;
+    }
+    item.percentage = newCount + ""%"";
+    list[newCount] = newCount;
+  }
+});
+console.log(arrayData);"
+V058,58,233,2633,https://segmentfault.com/q/1010000044536925,3,0,"vite 项目启动时打开chrome 浏览器, 报错Request path contains unescaped characters?","vite 项目启动时打开chrome 浏览器, 报错,怎么改呢？
+node:_http_client:160
+      throw new ERR_UNESCAPED_CHARACTERS('Request path');
+      ^
+
+TypeError [ERR_UNESCAPED_CHARACTERS]: Request path contains unescaped characters
+
+
+import { fileURLToPath, URL } from 'node:url'
+
+import { defineConfig, loadEnv } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import vueJsx from '@vitejs/plugin-vue-jsx'
+
+// https://vitejs.dev/config/
+export default defineConfig((command, mode) =&gt; {
+  const env = loadEnv(mode, process.cwd());
+  console.log(env.VITE_BROWSER)
+  return {
+    plugins: [
+      vue(),
+      vueJsx(),
+    ],
+    resolve: {
+      alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url))
+      }
+    },
+    server: {
+      host: ""0.0.0.0"",
+      open: env.VITE_BROWSER
+    }
+  }
+}
+
+)
+
+
+
+.env
+VITE_BROWSER='C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'",content_full_text_question,看了看官网，应该是直接直接写浏览器名字就行
+V059,59,233,4255,https://segmentfault.com/q/1010000044382488,3,0,go select case 问题？,"ticker1 := time.NewTicker(3 * time.Second)
+    ticker2 := time.NewTicker(3 * time.Second)
+    fmt.Println("":"", time.Now())
+    go func() {
+        for {
+            select {
+            case &lt;-ticker1.C:
+                t := &lt;-ticker1.C
+                fmt.Println(""=1=:"", t)
+            }
+        }
+    }()
+    go func() {
+        for {
+
+            //
+            t := &lt;-ticker2.C
+            fmt.Println(""=2=:"", t)
+
+        }
+    }()
+
+如代码所示目的都是像间隔3s执行一次但是实际执行的时候 1 执行一次要比 2 间隔更久因为最近在弄一个线上项目 这个周期本来是设定10s的最后变成了  一分多钟才执行一次好奇是什么问题导致的？",content_full_text_question,ticker1.C 是一个管道，select case &lt;- ticker1.C  实际上就已经读取了一次管道了。下面的t := &lt;- ticker1.C  是读取第二次。定时器每隔3s向ticker1.C 写入一次时间。你等待第二次读，不就是6s才会输出ticker1 的时间吗。
+V060,60,233,4279,https://segmentfault.com/q/1010000044388412,2,0,element-plus，请问如何对一行el-form-item内多个el-input输入框的校验？,"请问大佬们，如何对一行el-form-item内多个el-input输入框的进行只能输入整数或者小数的校验？
+<li>
+            <el-form :model=""RtkForm"" :rules=""rules"" label-width=""120px"" ref=""ruleFormRef"">
+              <div class=""OverView_header"">
+                <h1>rtk</h1>
+              </div>
+              <div class=""OverView_SerialConfig_Part"">
+                <div>
+                  <el-form-item label=""(mm):"">
+                    <el-input v-model.number=""RtkForm.x""></el-input>
+                    <el-input v-model.number=""RtkForm.y""></el-input>
+                    <el-input v-model.number=""RtkForm.z""></el-input>
+                  </el-form-item>
+                </div>
+                <div>
+                  <el-form-item label=""(mm):"">
+                    <el-input v-model.number=""RtkForm.mis_x""></el-input>
+                    <el-input v-model.number=""RtkForm.mis_y""></el-input>
+                    <el-input v-model.number=""RtkForm.mis_z""></el-input>
+                  </el-form-item>
+                </div>
+                <div>
+                  <el-form-item label=""(mm):"">
+                    <el-input v-model.number=""RtkForm.x_s""></el-input>
+                    <el-input v-model.number=""RtkForm.y_s""></el-input>
+                    <el-input v-model.number=""RtkForm.z_s""></el-input>
+                  </el-form-item>
+                </div>
+                <div>
+                  <el-form-item label=""(mm):"">
+                    <el-input v-model.number=""RtkForm.mis_x_s""></el-input>
+                    <el-input v-model.number=""RtkForm.mis_y_s""></el-input>
+                    <el-input v-model.number=""RtkForm.mis_z_s""></el-input>
+                  </el-form-item>
+                </div>
+                <!-- rtk -->
+                <el-button></el-button>
+              </div>
+            </el-form>
+          </li>",content_full_text_question,"我只写一个主天线的示例，经过验证可以，你就续写下去就可以:
+<div>
+    <el-form-item label=""(mm):"" prop=""mainTx"">
+        <el-input prop=""x"" v-model.trim=""RtkForm.x""></el-input>
+        <el-input prop=""y"" v-model.trim=""RtkForm.y""></el-input>
+        <el-input prop=""z"" v-model.trim=""RtkForm.z""></el-input>
+    </el-form-item>
+</div>
+
+const RtkForm = reactive({
+    mainTx: """",
+    x: """",
+    y: """",
+    z: """",
+    //...
+})
+
+function isIntegerOrDecimal(str) {
+    let num = parseFloat(str);
+    return Number.isInteger(num) || Number.isFinite(num);
+}
+
+const checkNumber = (rule, value, callback) =&gt; {
+    if (!RtkForm.x || !isIntegerOrDecimal(RtkForm.x)) {
+        callback(new Error(''));
+    } else if (!RtkForm.y || !isIntegerOrDecimal(RtkForm.x)) {
+        callback(new Error(''));
+    } else if (!RtkForm.z || !isIntegerOrDecimal(RtkForm.z)) {
+        callback(new Error(''));
+    } else {
+        callback();
+    }
+}
+
+更新:我发现这样写更简单粗暴,只不过没提示了
+<el-form-item label=""(mm):"">
+<el-input> (RtkForm.x = v.replace(/[^\d.]/g, ''))"" v-model=""RtkForm.x"" /&gt;
+<el-input> (RtkForm.y = v.replace(/[^\d.]/g, ''))"" v-model=""RtkForm.y"" /&gt;
+<el-input> (RtkForm.z = v.replace(/[^\d.]/g, ''))"" v-model=""RtkForm.z"" /&gt;
+</el-input></el-input></el-input></el-form-item>"
+V061,61,233,3695,https://segmentfault.com/q/1010000044435985,1,0,请问公司130台电脑备份方案、费用?,"请问公司130台电脑备份方案
+目前想要防止用户把数据给删除或是乱改，想要做到备份机制每台电脑C大小为250GB，D为500GB大约130台电脑
+请问前辈们大概需要花费多少钱，有哪些推荐的方案",content_full_text_question,"我想到的就两种1、系统自带的备份还原，弊端就是你得搞130次。
+2、肯定买个管理软件，类似于局域网管理软件，拿到电脑权限统一管理，自动备份磁盘。
+支撑设备：1、肯定有服务器24小时开着。2、老板大气直接上管理软件，你就舒服了。
+其实我有点不理解，不了解你们需求为什么要备份个人电脑那个量太大了。其实如果是：搞业务类（搞个业务系统）如果是：搞设计院工程文件（拉个专线配个服务器，在公司直接访问库，出差或家里vpn访问服务器仓库自己文件赋予只读权限），这样重要文件总在公司服务器里。
+不过不了解你们需求，个人想法仅参考。"
+V062,62,233,1088,https://segmentfault.com/q/1010000044373594,1,1,git 使用 cherry-pick 之后再进行合并，出现重复的 commit，有什么替代的方法吗？,"具体到操作和描述可以参考这个文章http://www.360doc.com/content/22/0417/14/532901_1026935422.shtml
+所以我要如何才能避免这个问题，同时能达到这个效果呢？
+使用场景
+
+已经上线的分支A
+新版本开发分支B
+分支A上依旧会进行线上bug或者紧急需求的提交
+
+
+因为分支A除了线上bug或者紧急需求的提交，其他的代码都是落后于分支B的
+如果我使用 merge 或者 rebase 又容易出现大量的冲突
+所以我采用了 cherry-pick 来实现，但是又容易显示重复提交的问题
+所以开发分支B的时候，采取什么方式将线上分支A部分提交合并到分支B，是最好的方式呢？",content_full_text_question,"很遗憾，根据您提供的信息，避免使用 git cherry-pick  后再进行合并可能导致重复提交的最佳方法并不明确。
+在 Git 中，cherry-pick  命令用于选择某个提交进行应用，而不是将整个分支的内容合并到当前分支。这可能会导致在合并过程中出现重复的提交，特别是当您已经从目标分支中拉取了这些提交的情况下。
+在操作上，您可能需要进行以下步骤以避免出现重复提交：
+
+确保您的本地仓库是最新的，以避免在合并过程中出现冲突。
+在合并之前，使用 git fetch  命令更新您的本地仓库，以确保您拥有最新的提交信息。
+使用 git merge  命令而不是 git cherry-pick  来将目标分支的内容合并到当前分支。这将确保您的合并操作不会产生重复提交。
+如果您的目标分支已经包含您刚刚 cherry-pick  的提交，那么您可能需要使用 git revert  命令来创建一个新的提交，以撤销该提交并恢复您的更改。
+最后，使用 git push  命令将您的更改推送到远程仓库。
+
+请注意，这些步骤可能会根据您的具体需求和情况而有所不同。如果您需要更详细的指导或帮助，请提供更多关于您的项目结构和提交历史的信息。"
+V063,63,233,217,https://segmentfault.com/q/1010000044575648,1,1,为什么在router文件夹下的index.js文件里面，一开始的时候需要注册VueRouter？,"为什么在router文件夹下的index.js文件里面，一开始的时候需要注册VueRouter？
+import Vue from ""vue"";
+import VueRouter from ""vue-router"";
+// VueRouter？
+Vue.use(VueRouter);
+
+最后不是会把router实例对象export出去然后在main.js里面Vue.use(router)吗？为什么要注册两次？",content_full_text_question,"在router文件夹下的index.js文件中，一开始的时候需要注册VueRouter，是为了确保VueRouter能够被正确地使用和实例化。
+VueRouter是Vue.js的官方路由管理器，用于构建单页面应用。在Vue应用中使用路由，需要先安装并注册VueRouter。在index.js文件中，通过import 语句导入VueRouter，并使用Vue.use(VueRouter) 来注册VueRouter插件。
+注册VueRouter的目的是为了在Vue应用中全局地启用路由功能。通过注册VueRouter，你可以在应用中使用this.$router 来访问路由实例，并在组件中定义路由组件、路由参数、路由守卫等。
+而在main.js文件中再次使用Vue.use(router) ，是为了将自定义的router实例挂载到Vue应用上。这是因为在创建router实例时，可能需要一些额外的配置选项，如添加路由守卫、定义路由参数等。将这些配置应用到router实例上后，再将该实例挂载到Vue应用上，以便在整个应用中访问和使用路由功能。
+因此，虽然看起来像是在两个地方都注册了VueRouter，但实际上它们的作用是不同的。在index.js文件中注册VueRouter是为了启用路由功能，而在main.js文件中再次使用Vue.use(router) 是为了挂载自定义的router实例。"
+V064,64,233,3835,https://segmentfault.com/q/1010000044271886,2,0,springboot自动装配扫描mapper失效？,"使用springboot集成mybatis时，在配置文件中配置了扫描xml文件路径，但是运行的时候告诉我找不到对应的mapper这个bean，这貌似没有给我进行自动装配，如果所示：
+
+yml配置如下
+
+这个是mapper对应路径，在mapper接口上加上@Mapper注解或者启动类MapperScan后就可以正常使用，但是想知道为什么，在yml中不是配置的扫描路径没有生效，不会给我自动去扫描
+
+尝试着打断点 ，还没有到装配环节就出现了错误
+路径没有问题,示例如下 只有加mapper注解或者手动mapperscan扫描才行，很奇怪 有大佬能解答吗：",content_full_text_question,确认一下 mapper 的路径到底是 mapper.service，还是 mapper/service
+V065,65,233,966,https://segmentfault.com/q/1010000044395679,1,1,poi设置下拉列表报错?,"前端请求文件模板,代码生成excel模板。其中有一列数据要做成下拉的模式。功能也实现了。但是如果下拉列表的下拉项过多。下载出的文件模板，下拉项点击无法展示出来。20多个下拉选项是可以正确下拉的，40多个就不行了。这个如果解决？？
+            //
+            String[] departList = list.subList(0,35).stream().map(v-&gt;{
+                return v.getDepartName();
+            }).distinct().toArray(String[]::new);
+            //
+            XSSFDataValidationHelper helper = new XSSFDataValidationHelper(sheet);
+            DataValidationConstraint constraint = helper.createExplicitListConstraint(departList);
+            //
+            CellRangeAddressList addressList = new CellRangeAddressList(1, 300, 2, 2);
+            //
+            DataValidation validation = helper.createValidation(constraint, addressList);
+            validation.setSuppressDropDownArrow(true);
+            validation.setShowErrorBox(true);
+            validation.setErrorStyle(DataValidation.ErrorStyle.STOP);
+            validation.createErrorBox("""",""!"");
+            sheet.addValidationData(validation);",content_full_text_question,"这个问题可能是由于数据验证的行和列范围设置不正确导致的。在代码中，您设置了数据验证的行范围为1到300，列范围为2到2。这可能意味着，如果您的Excel表格的行或列超过这个范围，那么下拉列表将无法正常工作。
+解决方案是将数据验证的行和列范围设置为包含所有需要数据验证的单元格。例如，如果您的Excel表格的行和列范围都大于300，那么您需要将行和列范围设置得更大一些。
+此外，数据验证的错误提示信息也可能需要调整。在代码中，您设置了一个名为""提示""的错误提示框，并显示""部门不存在!""的信息。如果下拉列表无法正常工作，您可以尝试修改错误提示信息，以帮助用户更好地理解问题所在。
+以下是修改后的代码示例：
+//
+String[] departList = list.subList(0,35).stream().map(v-&gt;{
+    return v.getDepartName();
+}).distinct().toArray(String[]::new);
+//
+XSSFDataValidationHelper helper = new XSSFDataValidationHelper(sheet);
+DataValidationConstraint constraint = helper.createExplicitListConstraint(departList);
+//
+CellRangeAddressList addressList = new CellRangeAddressList(1, sheet.getLastRowNum(), 2, 2);
+//
+DataValidation validation = helper.createValidation(constraint, addressList);
+validation.setSuppressDropDownArrow(true);
+validation.setShowErrorBox(true);
+validation.setErrorStyle(DataValidation.ErrorStyle.STOP);
+validation.createErrorBox("""",""!"");
+sheet.addValidationData(validation);
+
+在这个示例中，我们将数据验证的行和列范围设置为从1到sheet.getLastRowNum() 和从2到2，这样就可以覆盖所有需要数据验证的单元格了。"
+V066,66,233,5783,https://segmentfault.com/q/1010000044270891,2,0,flask 报错求解？,"服务端
+from flask import Flask, request
+app = Flask(__name__)
+
+@app.route(""/"")
+def index():
+    pass
+
+def login(user):
+    if request.method==""get"":
+        
+         return f""Hello {user}""
+
+app.add_url_rule(""/login/<user>"", view_func=login,methods=['POST', 'GET'])
+
+if __name__ == ""__main__"":
+    app.run(debug=True)
+</user>
+
+客户端请求
+url = ' http://*******/login/yyy'
+res = requests.get(url=url,headers=headers)
+
+请求报错如下TypeError: The view function for 'login' did not return a valid response. The function either returned None or ended without a return statement.",content_full_text_question,"flask.Request.method
+是 ""GET"" 不是 ""get"""
+V067,67,233,2856,https://segmentfault.com/q/1010000044516615,3,0,请问这种水滴形状用css怎么画呢？,请问这种水滴形状用css怎么画呢？,content_full_text_question,"建议使用svg和canvas。如果只学过短时间内搞不定的，那么可以试试以下两种：
+
+让UI给你出图，没错，这是最快的，别总想着自己画，很多东西人家UI随便点点鼠标就可以解决，你坑次坑次半天都出不来。
+我刚去iconfont看了一下，里面就有很多雨滴的图标，你可以去看看有没有合适的。iconfont 直接搜这个就好了。"
+V068,68,233,5920,https://segmentfault.com/q/1010000044260836,1,0,曲线积分问题?,求教大佬 ， 第三步是怎么化出来的啊？ 我用极坐标代入也没算出这个结果啊。。,content_full_text_question,"这不是极坐标，就是换元。
+y=sin(t), y 在 (0,1) 对应 t 在 (0,pi/2) ，在这个区间，sin(t), cos(t) 都是正的。
+直接做 y=sin(t) 的换元：
+$$
+\int_0^1 \frac{y^2}{\sqrt{1-y^2}}dy \\
+=\int_0^{\frac{\pi}{2}}\frac{\sin^2t}{\sqrt{1-\sin^2t}}d\sin t\\
+=\int_0^{\frac{\pi}{2}}\frac{\sin^2t}{\sqrt{\cos^2t}}\cos tdt\\
+=\int_0^{\frac{\pi}{2}}\sin^2tdt\\
+$$"
+V069,69,233,5447,https://segmentfault.com/q/1010000044298100,2,0,css在不改变背景图的高度的情况下，让被遮挡的部分显示出来？,".video-wrapper.video-5 {
+    height: 633px;
+    display: flex;
+    align-items: center;
+}
+.video-wrapper.video-4 {
+    position: relative;
+    overflow: hidden;
+}
+.video-wrapper .font-weight-bold {
+    font-size: 45px !important;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+.book-appointment {
+    padding-bottom: 80px;
+    margin-top: -150px;
+    overflow: visible;
+}
+.tj-inner {
+    position: relative;
+    padding: 55px 55px 10px 55px;
+    background-image: url('../img/home/bg-shape.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 0 0;
+}
+.heading-appointment {
+    margin-bottom: 50px;
+}
+.heading-appointment h5 {
+    color: #ea1826;
+}
+.heading-appointment h2 {
+    margin-bottom: 20px;
+}
+.heading-appointment p {
+    color: #fff;
+    max-width: 500px;
+    width: 100%;
+}
+.book-appointment .progress_bar {
+    max-width: 510px;
+    margin-top: 40px;
+    margin-bottom: 25px;
+}
+.popular-causes__progress {
+    margin-bottom: 20px;
+}
+.popular-causes__progress .popular-causes__goals p {
+    color: #111;
+    font-weight: 900;
+    margin-bottom: 0;
+}
+.popular-causes__progress .bar {
+    position: relative;
+    width: 100%;
+    height: 7px;
+    background: #d9d9d9;
+    border-radius: 3px;
+    margin-bottom: 15px;
+}
+.popular-causes__progress .bar-inner {
+    position: relative;
+    display: block;
+    width: 0;
+    height: 7px;
+    margin: 10px 0;
+    border-radius: 3px;
+    background: #ea1826;
+}
+.heading-appointment .action-call {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.heading-appointment .action-call .icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 400px;
+    background-color: #fff;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    justify-content: center;
+    overflow: hidden;
+    align-items: center;
+    color: #ea1826;
+    border: 1px solid #fff;
+    transition: all .4s ease-in;
+}
+.heading-appointment .action-call .icon i {
+    font-size: 18px;
+    line-height: 0;
+}
+.heading-appointment .action-call:hover .icon {
+    border: 1px solid #ea1826;
+    background: #ea1826;
+    color: #fff;
+}
+
+.heading-appointment .action-call .content h6 {
+    text-align: start;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 0;
+}
+.heading-appointment .action-call .content span {
+    font-style: normal;
+    text-align: start;
+    font-weight:900;
+    font-size: 16px;
+    line-height: 26px;
+    color: #fff;
+}
+.tj__frome__widget {
+    background: #fff;
+    box-shadow: 0 0 45px 0 #0000001a;
+    margin-bottom: -110px;
+}
+.tj__frome__head {
+    padding: 20px 20px 50px 20px;
+    background-color: #ea1826;
+    clip-path: polygon(200% 0,100% 60%,50% 100%,0 60%,0 0);
+    text-align: center;
+}
+.tj__frome__head .tj__frome_sub-title {
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 0;
+}
+.tj__frome__body {
+    padding: 35px 40px 50px 40px;
+}
+.tj__frome__body .form-group {
+    position: relative;
+}
+.tj__frome__body .form-group {
+    margin-bottom: 20px;
+}
+.tj__frome__body input {
+    height: 55px;
+    border-radius: 0;
+    font-size: 14px;
+}
+.tj__frome__body textarea {
+    font-size: 14px;
+    border-radius: 0;
+}
+.form-control {
+    border-radius: 2px;
+}
+.tj__frome__body i {
+    padding: 20px 20px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: #bbb;
+}
+.tj__frome__body .form-group.tj_form__submit {
+    width: 100%;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+.tj__frome__body button {
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    background-color: #ea1826;
+    color: #fff;
+    font-style: normal;
+    font-weight: 900;
+    font-size: 18px;
+    border-radius: 2px;
+    line-height: 28px;
+    -webkit-transition: all .4s ease-out 0s;
+    -moz-transition: all .4s ease-out 0s;
+    -ms-transition: all .4s ease-out 0s;
+    -o-transition: all .4s ease-out 0s;
+    transition: all .4s ease-out 0s;
+}
+.tj__frome__body .form-control:focus {
+    border-color: #ea1826;
+    outline: 0;
+    box-shadow: none;
+}
+
+<section class=""section video-wrapper video-4 video-5 section-padding bg-cover"" data-bg-image=""assets/img/video/video-2.jpg"" style=""background-image: url('./img/home/video-2.jpg');"">
+        <div class=""container"">
+            <div class=""row"">
+                <div class=""col-12 text-center"">
+                    <div class=""text-white font-weight-bold wow fadeInUp""> <br/>&amp; </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class=""book-appointment"">
+        <div class=""container"">
+            <div class=""tj-inner wow fadeInUp"">
+                <div class=""row"">
+                    <div class=""col-md-7"">
+                        <div class=""heading-appointment"">
+                            <h5 class=""section_sub__title""></h5>
+                            <h2 class=""text-white section_title""><br/></h2>
+                            <p>，，，</p>
+                            <div class=""progress_bar"">
+                                <div class=""popular-causes__progress"">
+                                    <div class=""popular-causes__goals d-flex justify-content-between align-items-center"" style=""width: 75%;"">
+                                        <p class=""text-white""></p>
+                                        <p class=""text-white text-end"">80%</p>
+                                    </div>
+                                    <div class=""bar"">
+                                        <div class=""bar-inner count-bar counted"" data-percent=""70%"" style=""width:70%;"">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><a class=""action-call d-flex"" href=""#"">
+                                <div class=""call-icon"">
+                                    <div class=""icon""><i class=""fa-solid fa-phone""></i></div>
+                                </div>
+                                <div class=""content"">
+                                    <h6></h6><span>+41 44 281 9558</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class=""col-md-5"">
+                        <div class=""tj__frome__widget"">
+                            <div>
+                            <div class=""tj__frome__head"">
+                                <h6 class=""tj__frome_sub-title""></h6>
+                            </div>
+                            <div class=""tj__frome__body"">
+                                <form class=""needs-validation"" id=""inspection-form"" novalidate=""novalidate"">
+                                    <div class=""row"">
+                                        <div class=""col-12"">
+                                            <div class=""form-group"">
+                                                <input class=""form-control"" id=""name"" placeholder="":"" required="""" type=""text""/>
+                                                <div class=""invalid-feedback"">
+                                                    
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class=""col-12"">
+                                            <div class=""form-group"">
+                                                <input class=""form-control"" id=""email"" placeholder="":"" required="""" type=""text""/>
+                                                <div class=""invalid-feedback"">
+                                                    
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class=""col-12"">
+                                            <div class=""form-group"">
+                                                <input class=""form-control"" id=""phone"" placeholder="":"" required="""" type=""text""/>
+                                                <div class=""invalid-feedback"">
+                                                    
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class=""col-12"">
+                                            <div class=""form-group"">
+                                                <textarea class=""form-control"" cols=""5"" name=""message"" placeholder="":"" rows=""2""></textarea>
+                                            </div>
+                                        </div>
+                                        <div class=""col-12"">
+                                            <div class=""form-group tj_form__submit"">
+                                                <button type=""submit""></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>",content_full_text_question,"给的 CSS 和 HTML 代码没办法复现页面效果，只能盲猜一下可能性：
+
+父级或者父级的父级上有 overflow: hidden;  在高度不够的时候，导致被裁切了；
+
+body  的高度没有被完全撑开，也就是页面内容的高度不够导致的；
+如果下面有内容，那么可能就是层叠的层级不够，那么就要通过改变父级（与下面内容元素相同级别的标签）层级了，添加 position: relative; z-index: []; 
+
+其他的，就不知道了……"
+V070,70,233,825,https://segmentfault.com/q/1010000044429681,1,1,vue3项目打包上传hostinger跨域失败?,"vue3项目我在本地成功配置了跨域进行axios请求成功,我需要对文件进行打包上传到hostinger地址中,hostinger项目跨域请求失败,出现问题405
+希望可以解决",content_full_text_question,"这个问题可能是由于你的 Vue3 项目在 Hostinger 服务器上没有正确配置跨域策略导致的。以下是可能的解决方案：
+
+配置 CORS (跨域资源共享)：你需要在 Hostinger 服务器上配置 CORS，以允许你的 Vue3 应用程序发出跨域请求。这通常需要在服务器端进行配置，具体的步骤可能因服务器类型和框架而异。
+*  Express.js， `cors`  CORS。 Express  `var cors = require('cors');`， `app.use(cors());`  CORS。
+*  Apache， `.htaccess`  CORS：
+```
+apache`Header set Access-Control-Allow-Origin ""*""
+Header set Access-Control-Allow-Methods ""GET, POST, PUT, DELETE, OPTIONS""
+Header set Access-Control-Allow-Headers ""Content-Type, Authorization""`
+```
+：，。， `Access-Control-Allow-Origin`  Vue3 。
+
+
+
+检查请求方法：在你的 Vue3 应用程序中，你可能正在使用一些不允许的 HTTP 方法。例如，GET 和 DELETE 请求通常不需要 CORS 策略，而 POST 和 PUT 请求则需要正确的请求头。请确保你的请求方法与服务器上设置的 CORS 策略匹配。
+
+检查请求头：某些请求头可能需要在服务器上特别配置。例如，如果你正在使用 Vue3 的 Axios 插件进行身份验证，你可能需要将 Authorization  头添加到你的请求中。在服务器上配置 CORS 时，确保包含这些可能需要配置的请求头。
+
+检查代理设置：如果你正在使用 Vue3 的内建开发服务器（例如 vue-cli-service serve ）或某些构建工具（例如 Webpack）的代理功能，确保代理设置正确并且支持跨域请求。你可能需要为你的 Hostinger 服务器配置一个反向代理，以便将所有跨域请求转发到你的 Vue3 应用程序。
+
+使用 JSONP：如果你的 Hostinger 服务器不支持 CORS，你可能会遇到困难。在这种情况下，你可以考虑使用 JSONP 来绕过这个问题。JSONP 是通过在 <script></code> ， JSON 。，，，（XSS）。</li>
+<li>
+<strong> Hostinger </strong>：， Hostinger ，。。</li>
+</ol></article>
+</script>"
+V071,71,233,5743,https://segmentfault.com/q/1010000044224626,4,0,请问如何进行antd的组件的内部的修改进而二次开发它，修改antd/tree内部的代码给item添加点击事件？,"在参考antd/tree的时候，我想要关闭checkable 和selectable ，然后想要有点击的功能。但是我看文档是没有这个功能的。
+1、所以很想基于antd/tree进行二次封装做到可点击。请问有什么可以指导一下可以做到此需求呢？
+2、因为我看组件是这样，不知怎么修改内部内容
+<directorytree classname=""{styles.customAntTreeSwitcher}"" defaultexpandall="""" multiple="""" onexpand=""{onExpand}"" onselect=""{onSelect}"" treedata=""{props.data}""></directorytree>
+
+如何才能做到修改antd/tree内部的代码给每个item添加点击事件呢。
+传输的数据都是如下：
+const treeData: DataNode[] = [
+  {
+    title: 'test-01',
+    key: '0-0',
+    children: [
+      { title: 'test001', key: '0-0-0', isLeaf: true, selectable: false },
+      { title: 'test002', key: '0-0-1', isLeaf: true, selectable: false },
+      { title: 'test003', key: '0-0-2', isLeaf: true, selectable: false },
+    ],
+    selectable: false,
+    icon: false,
+  },
+  {
+    title: 'test-02',
+    key: '0-1',
+    children: [
+      { title: 'test004', key: '0-1-0', isLeaf: true, selectable: false },
+      { title: 'test005', key: '0-1-1', isLeaf: true, selectable: false },
+    ],
+    selectable: false,
+    icon: false
+  },
+];
+
+不知道如何进行二次开发请各位老师指导一下呢。",content_full_text_question,是的，@白水 的方法就行，自己 render 出来，在 render 节点上添加你需要的事件就行了 ~
+V072,72,233,666,https://segmentfault.com/q/1010000044462074,1,1,"A, B, C的正确性确认？","我试了一下A,B,C都正确，大家看一下是这样吗
+B,C是否都正确",content_full_text_question,"。，A、B、C，。
+
+，A、B、C，，。
+
+，，，。"
+V073,73,233,4659,https://segmentfault.com/q/1010000044359887,1,0,前端拿到UI给的蓝湖设计稿，该如何开始写？,"因为之前一直写的后台系统的简单业务，这次改别的项目的UI，需要自己写css还有一些布局，还涉及到大屏，有用到echarts,所以有一些问题想请教下大家：
+问题1: 设计稿是1920*1080的，我画页面的时候，宽高怎么去写呢，比如一些很细节的宽200px，边距40px,我要去写固定值么，但这样在我笔记本上看着元素就很大·· 不太知道怎么去布局写
+问题2:echarts我之前没写过，刚刚看了下文档，很多参数需要配置，UI给的图有一些很细节的间距，或者大小，要怎么去处理呢？有没有经验或者注意事项可以给我参考一下呢
+其他暂时还没想到，自己对样式这块太菜了，就是很难受哇",content_full_text_question,"1.布局可以考虑rem或者百分比。可参考下面的文章
+基于等比缩放的大屏自适应方案
+2.echart给你几个参考网站，找到一个合适的自己微调一下https://www.makeapie.cn/echartshttp://echarts.zhangmuchen.top/#/index"
+V074,74,233,2970,https://segmentfault.com/q/1010000044503513,3,0,vue.config.js 配置了proxy 后竟然触发了 websocket 请求，应该从哪里入手排查？,"项目线上运行没问题，在本地没有配置代理，通过关闭浏览器同源策略的方式运行时也没问题，但是在vue.config.js 配置了proxy代理后，除了原本的正常的请求可以被转发外，还多出了许多发往本机IP的 websocket 请求(不清除是请求失败不断重试还是在不断发发请求)，而且这个现象只在浏览器第一次访问没有执行过登录并退出的时候出现，如果浏览器登录并退出过之后再重新访问就不会出现了。如图：
+
+可是印象中项目里并没有使用到 websocket ，而且排查 package.json 文件，依赖中也没有直接引入  websocket，全局检索websocket，也是只在 package-lock.json，yarn.lock，pnpm-lock.yaml 三个文件中找到了相关内容，包含webpack 的依赖树分支结构如下：
+cli-service
+    webpack-dev-server
+        sockjs
+            websocket-driver
+            faye-websocket
+                websocket-driver
+
+但cli-service 不是脚手架吗？为什么会有 websocket 请求？proxy 配置既然可以正常转发axios 的请求，应该也是没问题的，配置如下：
+    port: 8000,
+    proxy: {
+      '/': {
+        target: process.env.VUE_APP_API_BASE_URL,
+        changeOrigin: true,
+        cookieDomainRewrite: 'localhost',
+        ws: true
+      }
+    }
+
+但是不清楚为什么会触发 websocket 请求，接下来我应该怎么排查？",content_full_text_question,"刚刚尝试 ws: false  可以解决
+真正的原因不确定，个人推测思路如下：
+webpack-dev-serve4r 是在开发时提供实时重新加载、热模块替换(HMR)和代理等功能,通过 GPT 的回答得知，webpack-dev-serve4r 依赖 websocket 就是为了实现实时响应：
+也就是说，配置了proxy后即便业务代码里没有使用到 websocket，webpack 也需要使用webpack 也会发送 websocket 请求的，但这个请求是发给本地代理服务器本身的，是不需要代理转发的。
+而前面配置的代理中地址是“/” 也就是所有请求，ws:true 也就是代理包含 ws 请求，可能就是这个地方导致了原本配置代理后发给代理服务器本身的ws请求，结果也被转发到了后端接口从而导致失败。所以配置ws: false 后 websocket 就不再被转发问题也就被解决了。"
+V075,75,233,511,https://segmentfault.com/q/1010000044499709,1,1,vue components传值，在组件里页面使用 slot-scope，scope.row，报错？,"<rightcolumn :equipattrubute=""equipAttrubute"" :equipmentlist=""equipmentList"" :modeltabsname=""rightColumnTabsName"" :pipediameterlenghlist=""pipeDiameterLenghList"" :pipelenghhighdifflist=""pipeLenghHighDiffList"" :systemwarninginfo=""systemWarningInfo"" :unitlist=""unitList"" :urlparams=""urlParams""></rightcolumn>
+
+vue3的版本我用的vue2写法，我在1个components里传了多个值，在rightColumn页面使用 slot-scope，
+报错信息：Property ""scope"" was accessed during render but is not defined on instance. 
+很多警告信息：Unhandled error during execution of scheduler flush. This is likely a Vue internals bug.
+            <el-table :data=""pipeLenghHighDiffList"" style=""width: 100%"">
+              <!-- prop=""checkItem"" -->
+              <el-table-column :label=""`${$t('glsj.checkItem')}`"">
+                <template slot-scope=""scope"">
+                  <span>{{ scope.row.checkItem }}</span>
+                </template>
+              </el-table-column></el-table>
+
+我尝试只传1个值，使用slot-scope=""scope""，取值scope.row，也报错。
+<rightcolumn :pipelenghhighdifflist=""pipeLenghHighDiffList""></rightcolumn>",content_full_text_question,"这个问题涉及到Vue.js组件之间的数据传递和作用域。
+首先，关于报错信息：TypeError: Cannot read properties of undefined (reading 'row')，这个错误通常发生在尝试访问未定义对象的属性时。在你的代码中，你尝试访问scope.row.checkItem ，如果scope.row 是未定义的，那么就会抛出这个错误。
+其次，关于Unhandled error during execution of scheduler flush. This is likely a Vue internals bug. 这个警告信息通常表示在Vue的调度器刷新过程中发生了未处理的错误。这可能是由于Vue内部的一个bug，但也可能与你的代码有关。
+解决方案：
+
+检查传入的参数：确保你传递给rightColumn 组件的所有属性（如pipeLenghHighDiffList ）都是有效的，并且没有缺失任何必要的值。
+使用v-slot替代slot-scope：在Vue 2中，你可以使用slot-scope 来获取作用域插槽的数据。但在Vue 3中，slot-scope 已被废弃，取而代之的是使用v-slot 指令。你可以尝试将slot-scope=""scope"" 替换为v-slot=""scope"" 。
+检查数据类型：确保你传递的数据类型是正确的。例如，如果pipeLenghHighDiffList 是一个数组，那么在模板中你应该直接使用scope.row.checkItem 而不是通过模板字符串。
+检查el-table-column的属性：确保你正确使用了el-table-column 的属性。在你的代码中，你使用了:label="" ${$t('glsj.checkItem')}"" ，这里使用了模板字符串和变量插值。确保你正确使用了变量插值语法。
+检查组件之间的数据传递：如果你尝试传递多个值并且遇到问题，考虑将这些值包装在一个对象中，然后传递该对象。这样可以避免混淆每个值的来源和用途。
+
+示例代码：
+<template>
+  <right-column :data=""myData""></right-column>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      myData: {
+        pipeLenghHighDiffList: [/* your data here */],
+        // other properties...
+      }
+    };
+  }
+};
+</script>
+
+在rightColumn 组件中：
+<template>
+  <el-table :data=""pipeLenghHighDiffList"" style=""width: 100%"">
+    <el-table-column label=""$t('glsj.checkItem')"">
+      <template v-slot=""scope"">
+        <span>{{ scope.row.checkItem }}</span>
+      </template>
+    </el-table-column>
+    <!-- other columns... -->
+  </el-table>
+</template>
+
+请根据你的具体情况调整代码，并确保所有组件都已正确定义和导入。希望这可以帮助解决你的问题！如果还有其他问题，请随时提问。"
+V076,76,233,3226,https://segmentfault.com/q/1010000044476311,2,0,Dockerfile 安装 Redis 和 MongoDB 常见问题？,"dockerfile 安装不上redis mongdb
+我试过换镜像源但是还是一样的错误",content_full_text_question,"你用的应该是php的官方镜像为基础镜像吧, 他的redis安装是有个问题,你可以尝试这样解决
+FROM php:7-fpm
+
+RUN apt-get update \
+    &amp;&amp; apt-get install -y libmcrypt-dev mysql-client \
+    &amp;&amp; apt-get install -y zip unzip git \
+    &amp;&amp; apt-get install -y vim
+
+RUN git clone -b php7 https://github.com/phpredis/phpredis.git /usr/src/php/ext/redis
+
+RUN docker-php-ext-install mcrypt pdo_mysql session json mbstring redis
+
+RUN curl -sS https://getcomposer.org/installer | php \
+    &amp;&amp; mv composer.phar /usr/local/bin/composer
+
+WORKDIR /var/www"
+V077,77,233,2460,https://segmentfault.com/q/1010000044554241,1,0,node版本14.18.1为啥用vite build打包失败?,"node版本14.18.1为啥用vite build打包失败?
+这些是我的配置信息切换到16就可以正常打包到dist，使用14.18.1会抛出一个这个错误",content_full_text_question,"报错信息里面已经说的很清楚了，不支持 ??= 这个逻辑空赋值操作。
+NodeJS的版本太低了，升级就好了。NodeJS 15 才开始支持的，所以你16没问题，但是14不行。"
+V078,78,233,4468,https://segmentfault.com/q/1010000044373557,3,0,会议预定记录钟表盘展示功能怎么实现？,类似于图片这种效果，总共24个刻度。某个时间段有会议，则显示图片中橙色部分的样式。每场会议以30分钟为基本单位。请各位大佬指教,content_full_text_question,"我觉得可以用 SVG 画。
+
+首先是画饼图，可以参考我这篇博客 使用 SVG 制作扇形
+
+然后给外环加上边框 stroke  即可"
+V079,79,233,326,https://segmentfault.com/q/1010000044544550,1,1,Ant Design Table 表格的无缝滚动怎么实现啊？,"基于AntdTable表格无缝滚动怎么实现啊？或者有什么插件吗？
+...........",content_full_text_question,"对于Ant Design的Table组件，无缝滚动功能目前并没有直接提供。但是，你可以通过自定义滚动条样式，结合css来模拟无缝滚动效果。具体做法是将你的表格固定在一个高度，并让滚动条滚动到底部后立即回到顶部，这样看起来就像一个无缝的滚动效果。
+不过要注意的是，这并不是真正的无缝滚动，因为实际上滚动条还是会在滚动到底部后停止，只是视觉效果上看起来像是无缝的。
+如果你需要更复杂的功能，例如真正的无缝滚动或者分页加载数据等，可能需要使用第三方的插件或者自己开发相应的功能。
+对于插件，你可以在GitHub等开源代码库中搜索相关的插件，看看是否有符合你需求的。你也可以尝试自己开发，使用React的hooks和生命周期函数来控制滚动条的滚动位置和加载数据等。"
+V080,80,233,5017,https://segmentfault.com/q/1010000044335303,4,0,css如何设置背景图片自适应？,"图片宽是1920px，高度100px在大屏幕下显示为这样：横向不拉伸，两边就会留白
+background-position: center;
+background-repeat: no-repeat;
+background-size: auto 100%;
+
+
+如果铺满屏幕，那么图片会被裁剪
+background-position: center;
+background-repeat: no-repeat;
+background-size: cover;
+
+
+想要实现的效果是图片高度不变，仅横向拉伸铺满屏幕，请问要使用什么属性设置，或者对于这种标题背景使用什么方式解决？",content_full_text_question,"{
+background-position: center;
+background-repeat: no-repeat;
+background-size: 100% 100%;
+
+}
+
+就这样就行了"
+V081,81,233,4143,https://segmentfault.com/q/1010000044400641,1,0,为什么会出现异常？,为什么会出现异常？,title_fallback,"你的score 是字符串,你应该进行一下转换Integer.parseInt(score) &lt;60"
+V082,82,233,3807,https://segmentfault.com/q/1010000044429059,1,0,推荐几个比较好的国外的短信验证平台（SMS verification platform）？,"推荐几个比较好的国外的短信验证平台（SMS verification platform）
+推荐几个比较好的国外的短信验证平台（SMS verification platform）",content_full_text_question,"汇总
+https://zhuanlan.zhihu.com/p/612327073"
+V083,83,233,3316,https://segmentfault.com/q/1010000044451559,4,0,怎么用java将 xlsx文件 转换成 csv 格式？,"怎么用java将 xlsx文件 转换成 csv 格式
+我想通过java后台将一个xlsx格式的文件转为csv文件，并且可以导出，有推荐的工具或方案吗？如果有代码示例就更好了",content_full_text_question,"可以参考下面的代码，其基于 GcExcel，GcExcel打开和保存对xlsx 和 csv 格式支持的很好，用起来非常简单。
+public void SaveAsCSV(){
+    Workbook wb = new Workbook();
+    wb.open(""resources/1w.xlsx"");
+    wb.save(""output/SaveAsCsv.csv"");
+}
+
+如果有更多特定的需求，也可以参考 导入和导出CSV文件 - GcExcel 中文文档Java版 | 服务端高性能表格组件 - 葡萄城"
+V084,84,233,5943,https://segmentfault.com/q/1010000044258325,4,0,域名过期，ssl证书有效，如何防止被攻击？,https是需要证书的，如果我申请的一个证书，申请通过后域名过期被其他人购买并搭建https服务，那我的证书是否可用，没有任何一个检测机制来检验我的证书是否不可信，那我是否相当于伪造了一份受信任的并且是对应网站的证书用来中间人攻击，拿这种情况应该如何防范呢,content_full_text_question,"你的意思是你有一个域名比如 example.com，2023-12-31 到期，但是你在 2023-10-01 的时候向 CA 申请了一个一年有效期的 SSL 证书，然后 2024-01-01 的时候 example.com 被别人买走了，可你此时手里有一份 2024-10-01 才过期的证书。那么在这期间你就能伪造一个 example.com 站点、并且可以使用 SSL 通信、让用户误以为自己处在“安全协议”之下。是这个意思吧？
+确实存在这样的可能。这也是为啥这些国际 CA 签发的有效时间越来越短的原因之一。
+@joelin 所提到的“主动向 CA 申请吊销之前的证书”，在实践中几乎是不可能的，因为你压根不知道前一个域名持有人是在哪家 CA 申请过的证书，毕竟这个东西是没有公开查询的方式的。除了大企业有能力挨个向全球的 CA 都申请一遍，其他人你连有哪些 CA 都未必知道、更遑论去主动申请吊销了。
+那么是不是就无法避免这个问题了呢？是，也不是。首先 SSL 证书也是分级别的，从低到高分别是 DV、IV、OV、EV，它们的区别就不在这里展开了。其中 OV、EV 这两个高级别证书，CA 是会主动定期验证持有人的有效身份的。一旦发现持有人发生变化，就会吊销无效的证书，并可通过 OCSP（在线证书状态协议）“通知”客户端。
+那为什么前面又说“是否无法避免”时说了“是”呢？因为这毕竟不能覆盖到 DV、IV 级别的证书，而且这也未必可靠。毕竟 CA 定期检查它也是有时间差的，不可能是实时的，那这就有了时间差。再一个对于大多数客户端来说 OCSP 都并非强制的，完全可以有办法被绕过、让客户端无法得知之前的证书已经被吊销了。
+不过话又说回来了，OV、EV 级别的证书，都贵的离谱，一般也只有大型企业才会买了。自己的域名到期了不续费、还被别人抢注了，这是 IT 部门的失职。不过历史上倒确实出现过这种乌龙，比如 2014 年索尼的域名就到期忘记续费结果被回收了 😂"
+V085,85,233,56,https://segmentfault.com/q/1010000044613576,1,1,axios怎么连续调用？,"多个axios请求怎么按顺序实现？我写的是哪里出问题了，打印的res值都是来自第一个post请求的返回结果，第二个get请求里的res值没有获取到？
+axios({
+        method: 'POST',
+        url: 'https://openspeech.bytedance.com/api/v1/tts_async/submit',
+        headers: {
+            'Content-Type': 'application/json',
+            'Resource-Id': 'volc.tts_async.default',
+            'Authorization': 'Bearer;CiWImuQXN_xzNTZ5YyC5r'
+        },
+        data: {
+            ""appid"": ""5565218"",
+            ""reqid"": nanoid(30),
+            ""text"": '！',
+            ""format"": ""wav"",
+            ""voice_type"": ""BV705_streaming""
+        }
+    }).then(function (res) {
+        console.log('post', res.data)
+        return axios({
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Resource-Id': 'volc.tts_async.default',
+                'Authorization': 'Bearer;CiWI1f4XN_xzNTZ5YyC5r'
+            },
+            url: `https://openspeech.bytedance.com/api/v1/tts_async/query?appid=5568&amp;task_id=${res.data.task_id}`
+        })
+    }).then(function (res) {
+        console.log('get', res.data)
+    }).catch(err =&gt; {
+            console.log('get:err')
+    })
+
+把第二个then放里面也是一样，
+axios({
+        method: 'POST',
+        url: 'https://openspeech.bytedance.com/api/v1/tts_async/submit',
+        headers: {
+            'Content-Type': 'application/json',
+            'Resource-Id': 'volc.tts_async.default',
+            'Authorization': 'Bearer;CiWImuQZhWXN_xzNTZ5YyC5r'
+        },
+        data: {
+            ""appid"": ""556218"",
+            ""reqid"": nanoid(30),
+            ""text"": '！',
+            ""format"": ""wav"",
+            ""voice_type"": ""BV705_streaming""
+        }
+    }).then(function (res) {
+        console.log('post', res.data)
+        axios({
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Resource-Id': 'volc.tts_async.default',
+                'Authorization': 'Bearer;CiWImuQC1f4XN_xzNTZ5YyC5r'
+            },
+            url: `https://openspeech.bytedance.com/api/v1/tts_async/query?appid=556218&amp;task_id=${res.data.task_id}`
+        }).then(function (res) {
+            console.log('get', res.data)
+        })
+    }).catch(function (err) {
+        console.log(err)
+    })
+
+前端新手，请多指教",content_full_text_question,"从你提供的代码中，我看到了一个可能的问题。你在第二个 .then()  中，将第二个 axios 请求的返回值赋给了 res ，这是错误的。你应该直接调用第二个 axios 请求，而不是赋值给 res 。正确的代码应该是这样的：
+axios({
+    method: 'POST',
+    url: 'https://openspeech.bytedance.com/api/v1/tts_async/submit',
+    headers: {
+        'Content-Type': 'application/json',
+        'Resource-Id': 'volc.tts_async.default',
+        'Authorization': 'Bearer;CiWImuQXN_xzNTZ5YyC5r'
+    },
+    data: {
+        ""appid"": ""5565239218"",
+        ""reqid"": nanoid(30),
+        ""text"": '！',
+        ""format"": ""wav"",
+        ""voice_type"": ""BV705_streaming""
+    }
+}).then(function (res) {
+    console.log('post', res.data)
+    return axios({
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+            'Resource-Id': 'volc.tts_async.default',
+            'Authorization': 'Bearer;CiWI1f4XN_xzNTZ5YyC5r'
+        },
+        url: `https://openspeech.bytedance.com/api/v1/tts_async/query?appid=5568&amp;task_id=${res.data.task_id}`
+    })
+}).then(function (res) {  //  axios 。
+    console.log('get', res.data)
+}).catch(err =&gt; {
+    console.log('get:err')
+})
+
+这样，你的代码就可以按照预期的顺序执行两个 axios 请求，并分别打印出它们的返回值。"
+V086,86,233,597,https://segmentfault.com/q/1010000044478246,1,1,"进行修改操作的时候  修改的值没有实时改变,该怎么做呢？","<categoryselect :type=""0"" v-model=""formData.categoryId""></categoryselect>
+
+
+<template>
+  <div>
+    <!--  -->
+    <el-select :modelvalue=""modelValue"" clearable="""" placeholder="""">
+      <el-option :label=""item.categoryName"" :value=""item.categoryId"" v-for=""item in categoryList""></el-option>
+    </el-select>
+  </div>
+</template>
+
+<script setup="""">
+import { ref, reactive, getCurrentInstance, onMounted, nextTick } from ""vue"";
+const { proxy } = getCurrentInstance();
+
+const props = defineProps({
+  modelValue: {
+    type: [Number,String],
+  },
+  type: {
+    type: Number,
+  },
+});
+
+const api = {
+  loadCategory: ""/category/loadAllCategory4Select"",
+};
+
+const categoryList = ref([]);
+
+const loadCategory = async () => {
+  let result = await proxy.Request({
+    url: api.loadCategory,
+    params: {
+      type: props.type,
+    },
+  });
+  if (!result) {
+    return;
+  }
+  categoryList.value = result.data;
+};
+
+loadCategory();
+
+const emit = defineEmits([""update:modelValue"", ""change""]);
+const onChange = (e) => {
+  emit(""update:modelValue"", e);
+  emit(""change"");
+};
+</script>
+
+进行修改操作的时候  修改的值没有实时改变,该怎么做呢？
+进行修改操作的时候  修改的值没有实时改变,该怎么做呢？",content_full_text_question,"你的问题似乎是关于 Vue.js 中的双向数据绑定。在 Vue.js 中，我们通常使用 v-model  指令来实现表单输入和应用状态之间的双向绑定。然而，有时候，即使我们尝试修改绑定的值，它也不会实时更新。
+这个问题可能有几个原因：
+
+
+响应式数据初始化：确保你在组件的 setup  函数中正确地初始化了你的响应式数据。
+
+异步数据加载：在你的例子中，你正在从 API 加载数据，这可能会在组件挂载后的一段时间内发生。如果你试图在数据加载完成之前修改 modelValue ，那么可能不会看到任何变化。你需要确保在数据加载完成后再进行修改。
+
+Vue 的异步更新队列：Vue 可能会将多次相同的值更新合并为一次，这可能会导致你看到的值没有实时更新。你可以尝试调用 nextTick  来确保你的更新在 DOM 更新后立即执行。
+
+对于你的具体问题，你可以尝试以下解决方案：
+在 onChange  方法中，使用 nextTick  来确保你的更新在 DOM 更新后立即执行：
+const onChange = (e) =&gt; {
+  emit(""update:modelValue"", e);
+  emit(""change"");
+  nextTick(() =&gt; {
+    // 
+  });
+};
+
+如果以上方法不能解决问题，那么可能需要进一步检查你的代码，或者考虑使用 Vue 的开发者工具来调试你的问题。"
+V087,87,233,3961,https://segmentfault.com/q/1010000044418195,6,0,解决前端vue每次修改ip地址的问题？,"前端vue遇到了私有化部署，ip地址不是唯一的，每次都修改完ip地址再打包再重新部署，很繁琐？
+我尝试在public文件夹下面创建一个config.js文件，然后再去index.html内引入，但是当我再去封装的axios里面去使用时 就会报错（提示找不到VUE_APP_URL），然后我去使用imort导入导出时，虽然不在报错，但是在打包部署了的情况下，再去修改config.js文件内的ip地址，是没有任何响应的？请问大佬们这该如何解决呢？",content_full_text_question,用你的第一种方法报错的话，那别 const  了，你直接挂在 window  下，window.VUE_APP_URL
+V088,88,233,2956,https://segmentfault.com/q/1010000044496646,2,0,用vue2+chatGPT如何实现流式输出？,"我是使用EventSource去实现的，可显示的话和访问普通接口一样是全部一次性显示出来，以下是我的代码
+<div :class=""item.user==='bot'? 'chat-reply':'chat-question'"" :key=""index"" v-for=""(item,index) in items"">
+            <div v-html=""item.html? item.html : item.message || ''""></div>
+</div>
+
+let sse = new EventSource(`http://localhost:8080/api/openai/completions/stream?user=${this.user}&amp;prompt=${this.message}`)
+let this_ = this
+this_.items.push({user: 'user', messageType: 'TEXT', message: this_.message})
+this_.message = ''
+sse.addEventListener('open', (function () {
+  this_.generating = true
+  this_.items.push({user: 'bot', messageType: 'TEXT', message: ''})
+                        }))
+sse.addEventListener('message', function (res) {
+      let resJson = JSON.parse(res.data)
+      if (resJson.code !== 0) {
+          this_.generating = false
+          alert("":"" + resJson.msg)
+          sse.close()
+          return
+      }
+      resJson = resJson.data
+
+      if (resJson.messageType === 'TEXT') {
+          if (resJson.end === true) {
+
+              sse.close()
+              this_.generating = false
+          } else {
+            let index = this_.items.length - 1
+            let obj = {
+              user: 'bot',
+              messageType: 'TEXT',
+              message: this_.items[index].message + resJson.message,
+              html: ''
+            };
+            this_.$set(this_.items, index, obj)
+          }
+          //
+      } else {
+          
+      }
+
+  }
+)
+        
+  sse.addEventListener('error', function () {
+      alert('，')
+  })
+
+请问要如何才可以实现和chatGPT一样效果的流式输出tips：我自己用网页访问接口数据是一条一条输出的，可是在控制台看的话也是一瞬全部出来，虽然是分很多条",content_full_text_question,可以使用event-source-polyfill这个插件，这个需要后端来配合，可以实现流式输出
+V089,89,233,3127,https://segmentfault.com/q/1010000044488265,1,0,scrapy 爬虫，始终获取不到数据，如何解决呢?,"求助 scrapy 爬取数据失败，排查了好久都没有找到问题了，实在找不到了
+目标：爬取欣欣旅游网的某一城市 各大景点的基本信息
+这是我的 sipder 以及 item 代码
+spider:
+from scrapy import Request
+from scrapy.spiders import Spider
+from XXtourism.items import XxtourismItem
+
+
+class TourismSpider(Spider):
+    name = ""tourism""
+
+    # 
+    def start_requests(self):
+        url = ""https://tianjin.cncn.com/jingdian/""
+        yield Request(url,dont_filter=True)
+
+
+
+    # 
+    def parse(self, response,*args,**kwargs):
+        spots_list = response.xpath('//div[@class=""city_spots_list""]/ul/li')
+        for i in spots_list:
+            try:
+                #
+                name = i.xpath('./a/div[@class=""title""]/b/text()').extract_first()
+                #
+                introduce = i.xpath('./div[@class=""text_con""]/p/text()').extract_first()
+
+                item = XxtourismItem()
+                item[""name""] = name
+                item[""introduce""] = introduce
+                #
+                url = i.xpath(""./a/@href"").extract_first()
+                yield Request(url,meta={""item"":item},callback=self.pif_parse,dont_filter=True)
+            except:
+                pass
+
+    def pif_parse(self,response):
+        try:
+            address = response.xpath(""//div[@class='type']/dl[1]/dd/text()"").extract_first()
+            time = response.xpath(""//div[@class='type']/dl[4]/dd/p/text()"").extract_first()
+            ticket = response.xpath(""//div[@class='type']/dl[5]/dd/p/text()"").extract_first()
+            response.find_element_by_xpath(""//div[@class='type']/dl[3]//dd/a/text()"")
+            type = response.xpath(""//div[@class='type']/dl[3]//dd/a/text()"").extract_first()
+            if type:
+                type = type
+            else:
+                type = ' '
+
+            item = response.meta[""item""]
+            item[""address""] = address
+            item[""time""] = time
+            item[""ticket""] = ticket
+            item[""type""] = type
+            yield item
+
+            # url = response.xpath(""//div[@class='spots_info']/div[@class='type']/div[@class='introduce']/dd/a/@href"").extract_first()
+            # yield Request(url,meta={""item"":item},callback=self.fin_parse)
+        except:
+            type = ' '
+
+
+    # def fin_parse(self,response):
+    #     try:
+    #         traffic = response.xpath(""//div[@class='type']/div[@class='top']/div[3]/text()"").extract()
+    #
+    #         item = response.meta[""item""]
+    #         item[""traffic""] = traffic
+    #
+    #         yield item
+    #
+    #     except:
+    #         pass
+
+
+item:
+# Define here the models for your scraped items
+#
+# See documentation in:
+# https://docs.scrapy.org/en/latest/topics/items.html
+
+import scrapy
+
+
+class XxtourismItem(scrapy.Item):
+    # define the fields for your item here like:
+    # 
+    name = scrapy.Field()
+    # 
+    address = scrapy.Field()
+    # 
+    introduce = scrapy.Field()
+    # 
+    type = scrapy.Field()
+    # 
+    time = scrapy.Field()
+    # 
+    ticket = scrapy.Field()
+    # 
+    traffic = scrapy.Field()
+
+这是执行日志:
+PS D:\Python\XXtourism\XXtourism&gt; scrapy crawl tourism -o tourism.csv
+2023-12-20 18:16:56 [scrapy.utils.log] INFO: Scrapy 2.8.0 started (bot: XXtourism)
+2023-12-20 18:16:56 [scrapy.utils.log] INFO: Versions: lxml 4.9.3.0, libxml2 2.10.4, cssselect 1.1.0, parsel 1.6.0, w3lib 1.21.0, Twisted 22.10.0, Python 3.9.18 (main, Sep 11 2023, 14:09:26) [MSC v.1916 64 bit (AMD64)], pyOpenSSL 23
+.2.0 (OpenSSL 3.0.12 24 Oct 2023), cryptography 41.0.7, Platform Windows-10-10.0.19045-SP0
+2023-12-20 18:16:56 [scrapy.crawler] INFO: Overridden settings:
+{'BOT_NAME': 'XXtourism',
+ 'COOKIES_ENABLED': False,
+ 'DOWNLOAD_DELAY': 3,
+ 'NEWSPIDER_MODULE': 'XXtourism.spiders',
+ 'SPIDER_MODULES': ['XXtourism.spiders'],
+ 'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+               '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'}
+2023-12-20 18:16:56 [py.warnings] WARNING: D:\Ana\lib\site-packages\scrapy\utils\request.py:232: ScrapyDeprecationWarning: '2.6' is a deprecated value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting.
+
+It is also the default value. In other words, it is normal to get this warning if you have not defined a value for the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting. This is so for backward compatibility reasons, but it will change
+ in a future version of Scrapy.
+
+See the documentation of the 'REQUEST_FINGERPRINTER_IMPLEMENTATION' setting for information on how to handle this deprecation.
+  return cls(crawler)
+
+2023-12-20 18:16:56 [scrapy.utils.log] DEBUG: Using reactor: twisted.internet.selectreactor.SelectReactor
+2023-12-20 18:16:56 [scrapy.extensions.telnet] INFO: Telnet Password: c388126d14d4b80a
+2023-12-20 18:16:56 [scrapy.middleware] INFO: Enabled extensions:
+['scrapy.extensions.corestats.CoreStats',
+ 'scrapy.extensions.telnet.TelnetConsole',
+ 'scrapy.extensions.feedexport.FeedExporter',
+ 'scrapy.extensions.logstats.LogStats']
+2023-12-20 18:16:57 [scrapy.middleware] INFO: Enabled downloader middlewares:
+['scrapy.downloadermiddlewares.httpauth.HttpAuthMiddleware',
+ 'scrapy.downloadermiddlewares.downloadtimeout.DownloadTimeoutMiddleware',
+ 'scrapy.downloadermiddlewares.defaultheaders.DefaultHeadersMiddleware',
+ 'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware',
+ 'scrapy.downloadermiddlewares.retry.RetryMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.MetaRefreshMiddleware',
+ 'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware',
+ 'scrapy.downloadermiddlewares.redirect.RedirectMiddleware',
+ 'scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware',
+ 'scrapy.downloadermiddlewares.stats.DownloaderStats']
+2023-12-20 18:16:57 [scrapy.middleware] INFO: Enabled spider middlewares:
+['scrapy.spidermiddlewares.httperror.HttpErrorMiddleware',
+ 'scrapy.spidermiddlewares.offsite.OffsiteMiddleware',
+ 'scrapy.spidermiddlewares.referer.RefererMiddleware',
+ 'scrapy.spidermiddlewares.urllength.UrlLengthMiddleware',
+ 'scrapy.spidermiddlewares.depth.DepthMiddleware']
+2023-12-20 18:16:57 [scrapy.middleware] INFO: Enabled item pipelines:
+[]
+2023-12-20 18:16:57 [scrapy.core.engine] INFO: Spider opened
+2023-12-20 18:16:57 [scrapy.extensions.logstats] INFO: Crawled 0 pages (at 0 pages/min), scraped 0 items (at 0 items/min)
+2023-12-20 18:16:57 [scrapy.extensions.telnet] INFO: Telnet console listening on 127.0.0.1:6023
+2023-12-20 18:16:57 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:17:01 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get http:=""""></get>
+2023-12-20 18:17:05 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get http:=""""></get>
+2023-12-20 18:17:10 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get http:=""""></get>
+2023-12-20 18:17:13 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get http:=""""></get>
+2023-12-20 18:17:18 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get http:=""""></get>
+2023-12-20 18:17:21 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get http:=""""></get>
+2023-12-20 18:17:25 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get http:=""""></get>
+2023-12-20 18:17:28 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get http:=""""></get>
+2023-12-20 18:17:32 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get http:=""""></get>
+2023-12-20 18:17:36 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get hijie="""" http:=""""></get>
+2023-12-20 18:17:40 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get http:=""""></get>
+2023-12-20 18:17:45 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get http:=""""></get>
+2023-12-20 18:17:49 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get http:=""""></get>
+2023-12-20 18:17:53 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get http:=""""></get>
+2023-12-20 18:17:57 [scrapy.extensions.logstats] INFO: Crawled 1 pages (at 1 pages/min), scraped 0 items (at 0 items/min)
+2023-12-20 18:17:57 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get http:=""""></get>
+2023-12-20 18:18:01 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get http:=""""></get>
+2023-12-20 18:18:06 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:18:08 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:18:11 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:18:14 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:18:18 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:18:22 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:18:26 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:18:29 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:18:33 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:18:36 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:18:40 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:18:44 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:18:47 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:18:51 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:18:55 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:18:57 [scrapy.extensions.logstats] INFO: Crawled 16 pages (at 15 pages/min), scraped 0 items (at 0 items/min)
+2023-12-20 18:19:00 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:19:03 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get http:=""""></get>
+2023-12-20 18:19:06 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get http:=""""></get>
+2023-12-20 18:19:10 [scrapy.downloadermiddlewares.redirect] DEBUG: Redirecting (301) to <get https:=""""></get> from <get http:=""""></get>
+2023-12-20 18:19:14 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:19:17 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:19:20 [scrapy.core.engine] DEBUG: Crawled (200) <get https:=""""></get> (referer: None)
+2023-12-20 18:19:20 [scrapy.core.engine] INFO: Closing spider (finished)
+2023-12-20 18:19:20 [scrapy.statscollectors] INFO: Dumping Scrapy stats:
+{'downloader/request_bytes': 12810,
+ 'downloader/request_count': 39,
+ 'downloader/request_method_count/GET': 39,
+ 'downloader/response_bytes': 151805,
+ 'downloader/response_count': 39,
+ 'downloader/response_status_count/200': 20,
+ 'downloader/response_status_count/301': 19,
+ 'elapsed_time_seconds': 142.80337,
+ 'finish_reason': 'finished',
+ 'finish_time': datetime.datetime(2023, 12, 20, 10, 19, 20, 220207),
+ 'httpcompression/response_bytes': 458357,
+ 'httpcompression/response_count': 20,
+ 'log_count/DEBUG': 40,
+ 'log_count/INFO': 12,
+ 'log_count/WARNING': 1,
+ 'request_depth_max': 1,
+ 'response_received_count': 20,
+ 'scheduler/dequeued': 39,
+ 'scheduler/dequeued/memory': 39,
+ 'scheduler/enqueued': 39,
+ 'scheduler/enqueued/memory': 39,
+ 'start_time': datetime.datetime(2023, 12, 20, 10, 16, 57, 416837)}
+2023-12-20 18:19:20 [scrapy.core.engine] INFO: Spider closed (finished)
+
+跟着老师讲的一步一步来的，自己多爬取了几个信息（打开对应的详细网页进行爬取）始终获取不到任何信息，301重定向错误也试了很多方法，但都没有解决  救救我吧  大佬们",content_full_text_question,"真是气人！
+你这边代码有问题，然后就去exception那块了，那边没有yield item就导致中断了。其实你没必要做那个判断。
+修改后就可以了
+
+
+scrapy跑代码有些麻烦，用下面的吧。
+import requests as r
+from lxml.etree import HTML
+
+
+def main():
+    resp = r.get('https://tianjin.cncn.com/jingdian/')
+    content = resp.content.decode('gb2312')
+    #
+    html = HTML(content)
+    nodes = html.xpath('//div[@class=""city_spots_list""]/ul/li')
+    for n in nodes:
+        title = n.xpath('./a/div[@class=""title""]//b//text()')
+        print(title)
+    x = 3
+    pass
+
+
+if __name__ == '__main__':
+    main()
+
+
+
+['']
+['']
+['']
+['']
+['']
+['']
+['']
+['']
+['']
+['']
+['']
+['']
+['']
+['']
+['']
+['']
+['']
+['']
+['']"
+V090,90,233,1051,https://segmentfault.com/q/1010000044379764,1,1,get请求为什么有的请求参数放到链接后面有的放到请求参数中？,"今天调用了一个接口，接口要求传一个日期过去，当时没仔细看(因为文档也没写请求参数和相应参数)，以为是传一个data，里面有条件查询的参数之类的，结果第一次报错。
+    export function todayUserNum(data){
+        return request({
+            url:'/system/home/todayNum',
+            method:'get',
+            data:data
+        })
+    }
+
+Required request parameter 'date' for method parameter type String is not present(“”) 
+后面第二次调用的时候注意到了文档上的参数说明，于是就改成了这个样子
+    export function todayUserNum(date){
+        return request({
+            url:'/system/home/todayNum',
+            method:'get',
+            params:date
+        })
+    }
+
+同样接口给我抛出了上述的错误，并且我的请求参数值被分割了，我意识到可能是框架的某块公用请求将参数值分割了。我又更换了一次写法
+    export function todayUserNum(date){
+        return request({
+            url:'/system/home/todayNum?date='+date,
+            method:'get'
+        })
+    }
+
+这次接口成功获取到了数据，但是我又试了试另一种写法
+    export function todayUserNum(date){
+        return request({
+            url:'/system/home/todayNum'+date,
+            method:'get'
+        })
+    }
+
+这时候接口抛出了404异常
+Error: Request failed with status code 404 
+我又又尝试了一下其他写法，这一次，我将请求参数放在了请求体里面
+    export function todayUserNum(date){
+        return request({
+            url:'/system/home/todayNum'+date,
+            method:'get',
+            params:{
+                date:date
+            }
+        })
+    }
+
+接口请求成功
+但是有的接口的get请求方式就用上述的某种方法可以走通，比如：
+    1. export function getCheck(id) {
+          return request({
+            url: '/system/check/' + id,
+            method: 'get'
+          })
+       }
+    2. export function listCheck(query) {
+          return request({
+            url: '/system/check/list',
+            method: 'get',
+            params: query
+          })
+       }
+
+我不太懂这种写在链接后的和写在请求体上的区别在哪里，而且也不太懂为什么有的参数可以直接将值放上去，有的要规定请求参数名和值，希望大佬可以解答一下",content_full_text_question,"这个问题涉及到 HTTP 请求和 API 设计的一些基本概念。
+首先，要理解 HTTP GET 请求的格式。GET 请求通常会将参数放在 URL 中，这些参数通常被称为查询字符串（query string）。查询字符串是以 '?' 字符分隔 URL 和参数的，参数本身是由 '&' 字符分隔的键值对。例如：/system/home/todayNum?date=2023-07-06 。
+在你的例子中，接口 /system/home/todayNum  要求一个名为 'date' 的参数。这个参数可以是 URL 中的查询字符串参数，也可以是请求体中的内容。但是，这取决于你使用的 API 和框架，以及你尝试实现的功能。
+
+在你的第一个尝试中，你将参数放在了请求体中：export function todayUserNum(data){...} 。这是 POST 和 PUT 请求的常见做法，而不是 GET 请求。GET 请求的数据通常放在 URL 中，而不是请求体中。所以，你的接口抛出了 404 异常，因为服务器没有找到以 '/system/home/todayNum' 开头的路径。
+在你的第二个尝试中，你将参数放在了 URL 的查询字符串中：export function todayUserNum(date){...} 。这是正确的 GET 请求做法。在这种情况下，你的接口成功获取了数据，因为服务器可以正确解析查询字符串中的 'date' 参数。
+在你的第三个尝试中，你将参数直接放在了 URL 中，没有使用查询字符串：export function todayUserNum(date){...} 。这也是可以的，只要你的服务器能够解析出 '/system/home/todayNum2023-07-06' 中的 '2023-07-06'。但是，这种方法可能会让其他开发者混淆，因为并不是所有的 API 都支持这种格式。
+在你的第四个尝试中，你将参数放在了请求体中，但是使用了 'params' 属性：export function todayUserNum(date){...} 。这也是可以的，只要你的服务器能够解析出请求体中的 'date' 参数。但是，这并不是 GET 请求的标准做法。
+
+总的来说，你应该将 GET 请求的参数放在 URL 的查询字符串中，除非你明确知道你的 API 支持将参数放在请求体中。对于 POST 和 PUT 请求，你应该将参数放在请求体中。"
+V091,91,233,5164,https://segmentfault.com/q/1010000044313638,1,0,请问大家，做一个新的vue项目，平时有什么用的比较多的基于axios的封装请求插件库吗？,有现成的 封装好的axios 的请求插件库 可以拿来就用吗？,content_full_text_question,axiso 二次封装解决方案
+V092,92,233,3684,https://segmentfault.com/q/1010000044353994,3,0,如何禁用h5页面在UC浏览器上长按弹出菜单复制功能?,"input框禁用粘贴功能,同时禁用页面长按出现复制菜单",content_full_text_question,长按复制是浏览器 甚至 某些手机的功能，从代码层面不好解决，简单一点的办法把这一部分改成图片。
+V093,93,233,2880,https://segmentfault.com/q/1010000044514336,1,0,服务CPU使用没有超过100%，报GC错误根原因是什么？,"GC报错的根原因是？
+服务内部报错持久层异常然后一个sql也陆续报错这是这个sql代码中的mybatis-push的构造函数（这张表数据才189条）这是其它接口的报错，同样是构造函数的报错
+查询了报错信息的原因，可能是查询的数据量过大，导致内存不足，触发了垃圾回收，但垃圾回收效果不佳，最终导致了 GC overhead limit exceeded 错误。可是程序就最近出现问题，用户数量没有增加很多，查看报错服务的运行情况 就5分钟内cpu的使用率最高为85%。没有内存溢出。",content_full_text_question,"内存不够用不关 cpu 的事情，解决方法：
+
+把 Xmx 之类的参数调大
+dump 一份内存，分析内存泄漏情况"
+V094,94,233,2451,https://segmentfault.com/q/1010000044550847,2,0,vue能对没上传到服务器的视频文件进行预览么？,"vue能对没上传到服务器的视频文件进行预览么？视频文件是mp4各式的。没上传到服务器的意思就是没有src。需要预览的视频文件如图中所示格式
+望大佬们能给我个答案，我目前感觉没有src是不能预览滴，但是不确定是否是正确滴。
+暂时感觉不上传到服务器上生成src的视频文件是不能预览的",content_full_text_question,"没上传到服务器也可以有链接的，把file转成Blob或者base64都可以当video的src用
+ const video = document.createElement('video')
+video.src = URL.createObjectURL(file)"
+V095,95,233,4981,https://segmentfault.com/q/1010000044296562,1,0,为什么刚刚拉取的 docker 镜像的 digest 镜像和 docker hub 上的不一致？,"https://hub.docker.com/_/python/tags?page=1&name=3.10-bullseye
+
+上面是 docker hub 中，python:3.10-bullseye 的 digest 信息
+下面是刚刚执行 docker pull python:3.10-bullseye 输出的 digest 信息
+╰─➤  docker pull python:3.10-bullseye           
+3.10-bullseye: Pulling from library/python
+ddf874abf16c: Pull complete 
+5c1459d3ab8b: Pull complete 
+29ab00e7798a: Pull complete 
+7883a473306c: Pull complete 
+c3ab175b762c: Pull complete 
+9f11cb399571: Pull complete 
+cfb416449119: Pull complete 
+1365a3c2b71e: Pull complete 
+Digest: sha256:e917e3e93525f97fc343135efc2b3295a11b02450ff8d4eeaff25323c73caf6b
+Status: Downloaded newer image for python:3.10-bullseye
+docker.io/library/python:3.10-bullseye
+
+
+可以看到，本地拉取的 Digest 是 e917e3e93525f97fc343135efc2b3295a11b02450ff8d4eeaff25323c73caf6b",content_full_text_question,"是不是用了源？
+可以在拉取镜像时候指定digest，如果找不到镜像。就用中转服务器自己push一个最新版的到国内仓库，然后再去拉取。"
+V096,96,233,6082,https://segmentfault.com/q/1010000044242143,1,0,html<code>标签，浏览器将换行代码解析到了外边成了text节点，如何解决？,"问题：代码放在code标签中，但是浏览器将其解析到了外边成了text节点。
+通过在txt文件中存储文章正文，使用时读取txt文件显示。测试文件（txt文件）
+前端发起请求，后端读取文件返回正文，前端显示
+$(""#article-content"").html(article_content);
+
+结果如下
+原始代码引用了highlight.js、并添加了显示行号和语言的功能，去除掉以上功能结果如下
+
+这一问题如何解决？非常感谢！",content_full_text_question,问题的原因其实很简单。后端返回来的数据是一个数组，因为逐行读取形成了数组。将数组拼接成一整个字符串即可，在前端与后端操作皆可。jq的html() 方法甚至能直接塞进去一个数组...
+V097,97,233,5938,https://segmentfault.com/q/1010000044257944,3,0,ajax判断链接是否有效?,"字符串'2'为什么会显示有效(哈希模式)
+希望用户点击查看按钮时，如何去判断文献网址的有效性，有效即跳转到该网址",content_full_text_question,"因为这是个有效的相对路径啊，甚至空字符串 ''  它也是合法的。
+
+没明白你这个业务需求是要干啥。是打算判断 URL 是否格式合法？还是必须可访问？
+如果是判断格式合法，那用正则表达式判断啊，用 AJAX 是什么鬼？
+如果是判断必须可访问，用 AJAX 也很奇怪。你们这些链接都是你们自己的吗？如果不是的话，那就跨域了啊，对方没对你们开放 CORS 的话你用 AJAX 一样是访问不了的啊。"
+V098,98,233,1108,https://segmentfault.com/q/1010000044369499,1,1,webpack可以结合node express使用吗？,"如果一个前端代码，使用webpack可以
+
+设置路径别名 比如src可以用@代替
+使用import 引用
+兼容各种文件名 .js .jsx .ts等等
+
+而后端node express的项目就没听说有人用webpack,我知道，以上的东西可以手动在node express项目中进行设置，但是如果有一个类似webpack的工具那就更好了。
+请问有类似的工具吗，不想要一个一个找解决方案进行配置啊。就仅仅一个路径别名就找了很多方案，有的好用，有的不好用，很浪费时间。
+感谢大佬的指点。",content_full_text_question,"当然，Webpack 确实可以与 Node.js 和 Express 一起使用。Webpack 是一个模块打包器，它可以将多个文件和模块打包成一个或多个 bundle。Node.js 是一个 JavaScript 运行环境，而 Express 是一个基于 Node.js 的 web 应用程序框架。
+对于你的问题，答案是肯定的。你可以在 Node.js 和 Express 项目中使用类似 webpack 的功能。有几种工具和方案可供你选择：
+
+
+Express矢量化：Express.js 有一个插件叫做 express-vector-routing ，它允许你在 Express 应用中设置路径别名。
+
+动态导入：在 Node.js 中，你可以使用动态导入语法 import()  来实现异步加载模块，这与 webpack 的 import()  功能类似。
+
+使用Babel转译：你可以在 Node.js 项目中使用 Babel 来转译 .jsx  或 .ts  文件。Babel 是一个 JavaScript 编译器，它可以将 ES6+ 代码转译为 ES5 代码。
+
+使用 require  代替 import ：Node.js 支持 CommonJS 模块系统（使用 require ），而 webpack 支持 ES6 模块系统（使用 import ）。虽然 import  在 Node.js 中不是原生支持的，但你可以使用像 Babel 这样的工具来转译 import  语句。
+
+不过，请注意，Webpack 的主要优势在于其强大的模块打包和代码分割功能，这些功能在 Node.js 中可能不是必需的，因为 Node.js 可以直接使用源代码。然而，如果你需要处理大量的源文件和复杂的依赖关系，那么使用类似 webpack 的工具可能会很有帮助。
+另外，Webpack 的配置相对复杂，可能需要花费一些时间来学习。在 Node.js 和 Express 项目中，你可能会发现使用 Webpack 的收益并不大，因为这些项目通常不需要复杂的模块打包和代码分割。
+如果你想继续使用类似 webpack 的工具，但又不希望在配置上花费太多时间，可以考虑使用一些提供开箱即用功能的工具，如 Parcel 或 Rollup。这些工具在配置上相对简单，但仍然提供了类似 webpack 的功能。"
+V099,99,233,1686,https://segmentfault.com/q/1010000044226260,1,1,vue3版的uniapp在路由这块有好的方案吗？,"uniapp在vue2版本的时候用的uni-simple-router,几乎都是用的这样，可以在vue3的时候uni-simple-router变成收费的了？那现在uniapp vue3在路由这块有其它好的解决方案吗？",content_full_text_question,"uniapp在vue3版本时，可以考虑使用vue-router作为路由解决方案。vue-router是一个由Vue.js官方提供的路由库，可以很好地与Vue.js框架配合使用。同时，vue-router也提供了丰富的路由功能和配置选项，可以满足不同场景下的需求。
+至于uni-simple-router在vue3版本变成收费的情况，目前尚不清楚官方是否会提供相应的支持和服务。如果需要使用uni-simple-router，建议先咨询官方是否提供相应的支持和服务，或者考虑使用其它免费的路由解决方案。
+综上所述，使用vue-router作为uniapp在vue3版本的路由解决方案是一个不错的选择。"
+V100,100,233,4038,https://segmentfault.com/q/1010000044410367,1,0,鼠标滚动动画实现？,"我想写个动画。比如说鼠标向上滚动，一个div往上运动。当我鼠标向下的时候，div往下运动。
+有没有这种动画库？我以前的做法是判断滚动方向。然后分别执行不同的动画函数。当然了我的一个动画里面，肯定是包含好几个运动元素的。",content_full_text_question,css属性：scroll-timeline
